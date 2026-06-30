@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时间规划 | 发呆大王ww · 新传考研</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f4f7fc; color: #1e2f3e; padding-bottom: 3rem; }
+        .app-container { max-width: 1400px; margin: 0 auto; padding: 1.5rem 2rem; }
+
+        .topnav { display: flex; justify-content: space-between; align-items: center;
+            background: white; border-radius: 24px; padding: 0.8rem 1.4rem;
+            margin-bottom: 1.6rem; box-shadow: 0 4px 14px rgba(31,110,140,0.06);
+            border: 1px solid #e2edf2; flex-wrap: wrap; gap: 12px; }
+        .nav-logo { font-size: 1.15rem; font-weight: 800; color: transparent;
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            background-clip: text; -webkit-background-clip: text;
+            display: inline-flex; align-items: center; gap: 8px; }
+        .nav-logo i { color: #2c9e6e; background: none; -webkit-text-fill-color: initial; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+        .nav-item { padding: 0.45rem 0.85rem; border-radius: 30px; font-size: 0.82rem;
+            font-weight: 600; color: #4a6878; transition: 0.15s;
+            display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .nav-item:hover { background: #eef6f9; color: #1f6e8c; }
+        .nav-item.active { background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            color: white; box-shadow: 0 4px 10px rgba(31,110,140,0.25); }
+        .nav-cta { background: #fff7e5; color: #b9761e !important; }
+        .nav-cta:hover { background: #ffe9b8; color: #b9761e !important; }
+        .nav-hamburger { display: none; background: none; border: none; font-size: 1.2rem; color: #1f6e8c; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links { display: none; width: 100%; flex-direction: column; }
+            .nav-links.open { display: flex; }
+            .nav-hamburger { display: inline-block; }
+        }
+
+        .page-header {
+            background: linear-gradient(135deg,#1f6e8c 0%,#2c9e6e 100%);
+            border-radius: 28px; padding: 2.5rem 2rem; color: white;
+            margin-bottom: 1.5rem; position: relative; overflow: hidden;
+        }
+        .page-header::before {
+            content: ''; position: absolute; top: -50%; right: -10%;
+            width: 400px; height: 400px; background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+        .page-header h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .page-header p { opacity: 0.9; max-width: 600px; }
+        .countdown-row {
+            display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;
+        }
+        .countdown {
+            background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+            border-radius: 16px; padding: 1rem 1.2rem; min-width: 100px; text-align: center;
+        }
+        .countdown strong { font-size: 2rem; font-weight: 800; display: block; }
+        .countdown small { font-size: 0.7rem; opacity: 0.85; }
+
+        /* 月份切换 */
+        .month-switcher {
+            display: flex; gap: 6px; overflow-x: auto;
+            background: white; padding: 0.8rem; border-radius: 22px;
+            margin-bottom: 1.5rem; border: 1px solid #e2edf2;
+        }
+        .month-btn {
+            flex: 1; min-width: 90px; padding: 0.6rem 0.4rem;
+            border-radius: 16px; background: transparent; border: none;
+            cursor: pointer; text-align: center; transition: 0.15s;
+        }
+        .month-btn:hover { background: #eef6f9; }
+        .month-btn.active { background: linear-gradient(135deg,#1f6e8c,#2c9e6e); color: white; }
+        .month-btn .m-name { font-size: 0.9rem; font-weight: 700; }
+        .month-btn .m-stage { font-size: 0.65rem; opacity: 0.8; margin-top: 2px; }
+
+        /* 时间轴主区 */
+        .timeline-area {
+            display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem;
+        }
+        .timeline-main {
+            background: white; border-radius: 22px; padding: 1.6rem 1.8rem;
+            border: 1px solid #e2edf2;
+        }
+        .month-head {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1.2rem; padding-bottom: 1rem;
+            border-bottom: 2px solid #e2edf2;
+        }
+        .month-head h2 { color: #1f6e8c; font-size: 1.4rem; }
+        .month-head .stage-badge {
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            color: white; padding: 0.4rem 1rem; border-radius: 30px;
+            font-size: 0.78rem; font-weight: 600;
+        }
+        .week-block {
+            background: #fafeff; border-radius: 18px; padding: 1rem 1.2rem;
+            margin-bottom: 1rem; border-left: 4px solid #1f6e8c;
+        }
+        .week-head {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 0.6rem;
+        }
+        .week-title { font-weight: 700; color: #1f6e8c; font-size: 0.95rem; }
+        .week-progress {
+            background: #eaf4f9; padding: 2px 10px; border-radius: 30px;
+            font-size: 0.7rem; color: #1f6e8c; font-weight: 600;
+        }
+        .task-list { list-style: none; }
+        .task-list li {
+            display: flex; align-items: flex-start; gap: 10px;
+            padding: 0.4rem 0; font-size: 0.85rem; color: #4a6878;
+        }
+        .task-list input[type=checkbox] {
+            width: 18px; height: 18px; accent-color: #2c9e6e;
+            margin-top: 2px; cursor: pointer;
+        }
+        .task-list label { flex: 1; line-height: 1.5; cursor: pointer; }
+        .task-list input:checked + label { text-decoration: line-through; color: #88aaba; }
+        .task-tag {
+            font-size: 0.65rem; padding: 1px 8px; border-radius: 30px;
+            font-weight: 600; white-space: nowrap;
+        }
+        .tag-必做 { background: #fbe3ed; color: #c44569; }
+        .tag-选做 { background: #eef3f8; color: #4a6878; }
+        .tag-模考 { background: #feeee0; color: #e67e22; }
+        .tag-复习 { background: #e3f6ec; color: #2c9e6e; }
+
+        /* 侧栏 */
+        .side-stats {
+            background: white; border-radius: 22px; padding: 1.4rem 1.6rem;
+            border: 1px solid #e2edf2; margin-bottom: 1.2rem;
+        }
+        .side-stats h3 { color: #1f6e8c; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+        .progress-block { margin-bottom: 1rem; }
+        .progress-block .label {
+            display: flex; justify-content: space-between; font-size: 0.82rem;
+            color: #4a6878; margin-bottom: 4px;
+        }
+        .progress-block .label strong { color: #1f6e8c; }
+        .bar-bg { background: #dfebf0; height: 8px; border-radius: 30px; overflow: hidden; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg,#1f6e8c,#2c9e6e); border-radius: 30px; transition: 0.4s; }
+
+        .milestone {
+            display: flex; gap: 10px; padding: 0.6rem 0;
+            border-bottom: 1px dashed #e2edf2;
+        }
+        .milestone:last-child { border-bottom: none; }
+        .milestone-icon {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: #e3f6ec; color: #2c9e6e;
+            display: flex; align-items: center; justify-content: center;
+            flex-size: 0.85rem; flex-shrink: 0;
+        }
+        .milestone-icon.done { background: #2c9e6e; color: white; }
+        .milestone-text { flex: 1; font-size: 0.8rem; color: #4a6878; line-height: 1.5; }
+        .milestone-text strong { color: #1f6e8c; }
+
+        footer { text-align: center; margin-top: 2rem; font-size: 0.75rem; color: #8ba9bb; }
+
+        @media (max-width: 1000px) { .timeline-area { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="app-container">
+
+    <nav class="topnav">
+        <a href="Index.html" class="nav-logo"><i class="fas fa-brain"></i> 发呆大王ww</a>
+        <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+        <div class="nav-links">
+            <a href="Index.html" class="nav-item"><i class="fas fa-house"></i> 首页</a>
+            <a href="hub.html" class="nav-item"><i class="fas fa-compass"></i> 学习中心</a>
+            <a href="timeline.html" class="nav-item active"><i class="fas fa-route"></i> 时间规划</a>
+            <a href="universities.html" class="nav-item"><i class="fas fa-graduation-cap"></i> 院校库</a>
+            <a href="topics.html" class="nav-item"><i class="fas fa-bookmark"></i> 专题突破</a>
+            <a href="exams.html" class="nav-item"><i class="fas fa-file-lines"></i> 真题库</a>
+            <a href="hotspot.html" class="nav-item"><i class="fas fa-fire"></i> 热点雷达</a>
+            <a href="community.html" class="nav-item"><i class="fas fa-users"></i> 学习社区</a>
+            <a href="kaoyan.html" class="nav-item nav-cta"><i class="fas fa-rocket"></i> 学习舱</a>
+        </div>
+    </nav>
+
+    <!-- 头部倒计时 -->
+    <div class="page-header">
+        <h1>📅 2026 新传考研 · 全程时间规划</h1>
+        <p>从 3 月到 12 月，每个月重点任务、每周 checklist，让你的备考节奏清清楚楚。</p>
+        <div class="countdown-row">
+            <div class="countdown" id="cd-exam"><strong id="cd-exam-days">--</strong><small>距离初试（天）</small></div>
+            <div class="countdown" id="cd-reg"><strong id="cd-reg-days">--</strong><small>距离报名（天）</small></div>
+            <div class="countdown" id="cd-prereg"><strong id="cd-prereg-days">--</strong><small>距离预报名（天）</small></div>
+            <div class="countdown" style="cursor:pointer;background:rgba(255,255,255,0.25);" onclick="openDateModal()" title="点击修改日期">
+                <strong style="font-size:1.4rem;">✏️</strong><small>修改日期</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- 日期设置弹窗 -->
+    <div id="dateModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1000;display:none;align-items:center;justify-content:center;">
+        <div style="background:white;border-radius:24px;padding:2rem 2.4rem;width:360px;max-width:95vw;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+            <h3 style="color:#1f6e8c;margin-bottom:1.4rem;font-size:1.1rem;"><i class="fas fa-calendar-edit"></i> 设置关键日期</h3>
+            <label style="display:block;margin-bottom:1rem;">
+                <span style="font-size:0.82rem;color:#4a6878;font-weight:600;display:block;margin-bottom:4px;">📝 初试日期</span>
+                <input type="date" id="inp-exam" style="width:100%;padding:0.6rem 0.8rem;border:1.5px solid #d0e4ed;border-radius:12px;font-size:0.9rem;outline:none;color:#1e2f3e;">
+            </label>
+            <label style="display:block;margin-bottom:1rem;">
+                <span style="font-size:0.82rem;color:#4a6878;font-weight:600;display:block;margin-bottom:4px;">📋 正式报名日期</span>
+                <input type="date" id="inp-reg" style="width:100%;padding:0.6rem 0.8rem;border:1.5px solid #d0e4ed;border-radius:12px;font-size:0.9rem;outline:none;color:#1e2f3e;">
+            </label>
+            <label style="display:block;margin-bottom:1.4rem;">
+                <span style="font-size:0.82rem;color:#4a6878;font-weight:600;display:block;margin-bottom:4px;">📌 预报名日期</span>
+                <input type="date" id="inp-prereg" style="width:100%;padding:0.6rem 0.8rem;border:1.5px solid #d0e4ed;border-radius:12px;font-size:0.9rem;outline:none;color:#1e2f3e;">
+            </label>
+            <div style="display:flex;gap:10px;">
+                <button onclick="saveDates()" style="flex:1;padding:0.7rem;background:linear-gradient(135deg,#1f6e8c,#2c9e6e);color:white;border:none;border-radius:12px;font-weight:700;cursor:pointer;font-size:0.9rem;">保存</button>
+                <button onclick="closeDateModal()" style="flex:1;padding:0.7rem;background:#f0f4f8;color:#4a6878;border:none;border-radius:12px;font-weight:600;cursor:pointer;font-size:0.9rem;">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 月份切换 -->
+    <div class="month-switcher" id="monthSwitcher"></div>
+
+    <!-- 时间轴主区 -->
+    <div class="timeline-area">
+        <div class="timeline-main" id="timelineMain"></div>
+
+        <!-- 侧栏：进度与里程碑 -->
+        <div>
+            <div class="side-stats">
+                <h3><i class="fas fa-chart-line"></i> 阶段总进度</h3>
+                <div class="progress-block">
+                    <div class="label"><span>📖 基础建构（3-5月）</span><strong id="p1">80%</strong></div>
+                    <div class="bar-bg"><div class="bar-fill" id="bar1" style="width:80%"></div></div>
+                </div>
+                <div class="progress-block">
+                    <div class="label"><span>⚡ 专题强化（6-8月）</span><strong id="p2">45%</strong></div>
+                    <div class="bar-bg"><div class="bar-fill" id="bar2" style="width:45%"></div></div>
+                </div>
+                <div class="progress-block">
+                    <div class="label"><span>✍️ 论述实务（9-10月）</span><strong id="p3">20%</strong></div>
+                    <div class="bar-bg"><div class="bar-fill" id="bar3" style="width:20%"></div></div>
+                </div>
+                <div class="progress-block">
+                    <div class="label"><span>🎯 冲刺模考（11-12月）</span><strong id="p4">0%</strong></div>
+                    <div class="bar-bg"><div class="bar-fill" id="bar4" style="width:0%"></div></div>
+                </div>
+            </div>
+
+            <div class="side-stats">
+                <h3><i class="fas fa-trophy" style="color:#e67e22;"></i> 关键里程碑</h3>
+                <div id="milestoneList"></div>
+                <div style="margin-top:12px;padding-top:12px;border-top:1px dashed #e2edf2;font-size:0.75rem;color:#6f9eb0;">
+                    <i class="fas fa-info-circle"></i> 前3项自动根据任务勾选判定，后2项可手动更新数量
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>📚 发呆大王ww · 计划已根据 2026 年考研时间动态调整 · 进度自动保存到本地</footer>
+</div>
+
+<script>
+    // ============ 日期设置模块 ============
+    const DATE_KEY = 'timeline_dates';
+    const DATE_DEFAULTS = {
+        exam:   '2026-12-21',   // 初试
+        reg:    '2026-10-10',   // 正式报名
+        prereg: '2026-09-10'    // 预报名
+    };
+
+    function loadDates() {
+        try { return Object.assign({}, DATE_DEFAULTS, JSON.parse(localStorage.getItem(DATE_KEY) || '{}')); }
+        catch(e) { return DATE_DEFAULTS; }
+    }
+
+    function calcDays(dateStr) {
+        const target = new Date(dateStr);
+        const now = new Date();
+        now.setHours(0,0,0,0); target.setHours(0,0,0,0);
+        return Math.ceil((target - now) / 86400000);
+    }
+
+    function renderCountdown() {
+        const d = loadDates();
+        const examDays = calcDays(d.exam);
+        const regDays  = calcDays(d.reg);
+        const preregDays = calcDays(d.prereg);
+        document.getElementById('cd-exam-days').textContent   = examDays > 0 ? examDays : '已过';
+        document.getElementById('cd-reg-days').textContent    = regDays  > 0 ? regDays  : '已过';
+        document.getElementById('cd-prereg-days').textContent = preregDays > 0 ? preregDays : '已过';
+    }
+
+    function openDateModal() {
+        const d = loadDates();
+        document.getElementById('inp-exam').value   = d.exam;
+        document.getElementById('inp-reg').value    = d.reg;
+        document.getElementById('inp-prereg').value = d.prereg;
+        const modal = document.getElementById('dateModal');
+        modal.style.display = 'flex';
+    }
+
+    function closeDateModal() {
+        document.getElementById('dateModal').style.display = 'none';
+    }
+
+    function saveDates() {
+        const d = {
+            exam:   document.getElementById('inp-exam').value   || DATE_DEFAULTS.exam,
+            reg:    document.getElementById('inp-reg').value    || DATE_DEFAULTS.reg,
+            prereg: document.getElementById('inp-prereg').value || DATE_DEFAULTS.prereg
+        };
+        localStorage.setItem(DATE_KEY, JSON.stringify(d));
+        renderCountdown();
+        closeDateModal();
+    }
+
+    // 点击弹窗外部关闭
+    document.getElementById('dateModal').addEventListener('click', function(e) {
+        if (e.target === this) closeDateModal();
+    });
+
+    // ============ 月份数据 ============
+    // 月份数据（详细化：每天具体任务 + 选做/必做/模考标签）
+    const months = [
+        { name:'3月', stage:'基础建构', total:18, weeks:[
+            { title:'第 1 周 · 启航', progress:3, tasks:[
+                { t:'确定目标院校与方向（学硕/专硕）', tag:'必做' },
+                { t:'登录研招网查询院校招生简章、参考书', tag:'必做' },
+                { t:'购买参考书目 + 整理书单（建议 5-8 本）', tag:'必做' },
+                { t:'传播学教程 第 1-3 章 通读 + 框架笔记', tag:'必做' },
+                { t:'建立各科思维导图骨架（XMind/MindNode）', tag:'选做' },
+                { t:'加入 1-2 个考研微信群/小红书账号', tag:'选做' }
+            ]},
+            { title:'第 2 周 · 奠基', progress:2, tasks:[
+                { t:'传播学教程 第 4-6 章 精读（受众/效果）', tag:'必做' },
+                { t:'新闻学概论 第 1-3 章（新闻本源/价值/真实）', tag:'必做' },
+                { t:'每天 30 分钟英文阅读（外刊：FT/纽约时报）', tag:'选做' },
+                { t:'建立"理论-人物-年代-代表作"四栏笔记', tag:'必做' }
+            ]},
+            { title:'第 3 周 · 入轨', progress:1, tasks:[
+                { t:'传播学教程 第 7-9 章（控制研究/媒介研究）', tag:'必做' },
+                { t:'做第一份思维导图：传播学史（古希腊→当代）', tag:'必做' },
+                { t:'关注 3 个新传考研公众号（拖鞋哥/瓦洛佳/新传研都）', tag:'选做' },
+                { t:'尝试整理第一份名词解释清单（10 个）', tag:'选做' }
+            ]},
+            { title:'第 4 周 · 复盘', progress:0, tasks:[
+                { t:'4 月计划制定（含每周 80 小时学习量）', tag:'必做' },
+                { t:'月度复盘：传播学教程 1-9 章掌握度自查', tag:'必做' },
+                { t:'完成 5 道名词解释练习（议程设置/沉默的螺旋等）', tag:'模考' },
+                { t:'看 1 部新闻学纪录片（NHK/央视新闻专题）', tag:'选做' }
+            ]}
+        ]},
+        { name:'4月', stage:'基础建构', total:24, weeks:[
+            { title:'第 1 周 · 加深', progress:0, tasks:[
+                { t:'传播学教程 第 10-12 章（传播学史/学派）', tag:'必做' },
+                { t:'新闻学概论 第 4-6 章（新闻业/新闻自由）', tag:'必做' },
+                { t:'开始整理专题笔记框架（按 8 大专题分文件夹）', tag:'必做' },
+                { t:'每天 1 篇核心期刊论文（彭兰/刘海龙/陈力丹）', tag:'选做' }
+            ]},
+            { title:'第 2 周 · 拓展', progress:0, tasks:[
+                { t:'中外新闻史：古代-近代（1815-1919）', tag:'必做' },
+                { t:'建立"报刊-人物-年份-影响"四栏笔记', tag:'必做' },
+                { t:'关注 1 位学界老师（彭兰/刘海龙/陈力丹/张志安）', tag:'选做' },
+                { t:'听 1 门网络公开课（中国大学 MOOC）', tag:'选做' }
+            ]},
+            { title:'第 3 周 · 训练', progress:0, tasks:[
+                { t:'每周 2 道简答练习（培养理论/知沟等）', tag:'模考' },
+                { t:'新闻史大事年表背诵（关键年份 30 个）', tag:'必做' },
+                { t:'做 1 套基础卷自测（3 小时严格计时）', tag:'模考' }
+            ]},
+            { title:'第 4 周 · 调整', progress:0, tasks:[
+                { t:'模考：基础卷 1（自测）', tag:'模考' },
+                { t:'月度复盘 + 错题归档（建一个错题文档）', tag:'复习' },
+                { t:'5 月计划：进入传播学派与研究方法', tag:'必做' }
+            ]}
+        ]},
+        { name:'5月', stage:'基础建构', total:30, weeks:[
+            { title:'第 1 周 · 深化', progress:0, tasks:[
+                { t:'研究方法精读（量化+质性+计算传播）', tag:'必做' },
+                { t:'广告/公关方向参考书（《广告学》/《公共关系学》）', tag:'选做' },
+                { t:'做 1 份研究设计：选题+方法+变量', tag:'选做' }
+            ]},
+            { title:'第 2 周 · 拓展', progress:0, tasks:[
+                { t:'开始阅读 5 篇核心期刊论文（CNKI 检索）', tag:'必做' },
+                { t:'做 1 篇文献综述初稿（3000 字）', tag:'必做' },
+                { t:'关注 1-2 位学界青年学者（如：白红义/张志安）', tag:'选做' }
+            ]},
+            { title:'第 3 周 · 模测', progress:0, tasks:[
+                { t:'完成第一套完整模考卷（3 小时严格计时）', tag:'模考' },
+                { t:'整理错题本 V1.0（按题型分类）', tag:'复习' },
+                { t:'回顾 3-4 月所学，整理思维导图合集', tag:'复习' }
+            ]},
+            { title:'第 4 周 · 总结', progress:0, tasks:[
+                { t:'基础阶段全面复盘（2-3 天）', tag:'复习' },
+                { t:'制定 6-8 月专题计划（8 大专题划分）', tag:'必做' },
+                { t:'建立专题笔记本（推荐活页本）', tag:'必做' }
+            ]}
+        ]},
+        { name:'6月', stage:'专题强化', total:36, weeks:[
+            { title:'第 1 周 · 专题开题', progress:0, tasks:[
+                { t:'专题一：传播学效果理论（议程/沉默/培养/知沟）', tag:'必做' },
+                { t:'整理"议程设置"完整笔记（理论+案例+金句）', tag:'必做' },
+                { t:'专题一案例库：鸿星尔克/春晚/亚运会', tag:'必做' }
+            ]},
+            { title:'第 2 周', progress:0, tasks:[
+                { t:'专题二：沉默的螺旋 + 培养分析（理论溯源+新发展）', tag:'必做' },
+                { t:'真题分类：名词解释练习（每周 10 个）', tag:'模考' },
+                { t:'阅读 3 篇专题二相关论文', tag:'选做' }
+            ]},
+            { title:'第 3 周', progress:0, tasks:[
+                { t:'专题三：网络传播 + 算法（信息茧房/平台资本主义）', tag:'必做' },
+                { t:'关注 AIGC 相关研究（彭兰/陈昌凤）', tag:'必做' },
+                { t:'整理专题三金句库（20 条）', tag:'选做' }
+            ]},
+            { title:'第 4 周', progress:0, tasks:[
+                { t:'6 月模考 + 复盘（3 小时严格计时）', tag:'模考' },
+                { t:'暑期计划制定：7-8 月每天 10 小时+', tag:'复习' },
+                { t:'整理 6 月专题笔记合订', tag:'复习' }
+            ]}
+        ]},
+        { name:'7月', stage:'专题强化', total:42, weeks:[
+            { title:'第 1 周', progress:0, tasks:[
+                { t:'专题四：马新观 + 习近平新闻思想', tag:'必做' },
+                { t:'整理核心文献 10 篇（习近平新闻论述系列）', tag:'必做' },
+                { t:'背诵"48 字方针""九个坚持""四全媒体"', tag:'必做' }
+            ]},
+            { title:'第 2 周', progress:0, tasks:[
+                { t:'专题五：媒介融合 + 县级融媒', tag:'必做' },
+                { t:'案例库扩充：中央厨房/湖南广电/澎湃/长兴模式', tag:'必做' },
+                { t:'整理 5 个媒介融合核心论述金句', tag:'选做' }
+            ]},
+            { title:'第 3 周', progress:0, tasks:[
+                { t:'专题六：国际传播 + 跨文化（讲好中国故事）', tag:'必做' },
+                { t:'论述题专项训练（每周 2 道）', tag:'模考' },
+                { t:'分析 CGTN/新华社/人民日报海外版案例', tag:'必做' }
+            ]},
+            { title:'第 4 周', progress:0, tasks:[
+                { t:'7 月模考（强化卷）+ 严格计时', tag:'模考' },
+                { t:'进度总结 + 调整（剩余 4 个专题）', tag:'复习' },
+                { t:'错题本升级 V2.0', tag:'复习' }
+            ]}
+        ]},
+        { name:'8月', stage:'专题强化', total:48, weeks:[
+            { title:'第 1 周', progress:0, tasks:[
+                { t:'专题七：新闻伦理 + 媒介审判（江歌案/Deepfake）', tag:'必做' },
+                { t:'整理 10 个新闻伦理案例 + 5 个媒介审判案例', tag:'必做' },
+                { t:'背诵 SPJ 六大原则', tag:'选做' }
+            ]},
+            { title:'第 2 周', progress:0, tasks:[
+                { t:'专题八：建设性新闻 + 平台治理 + 健康传播', tag:'必做' },
+                { t:'论述答题模板 V1.0（8 套模板）', tag:'必做' },
+                { t:'整理 8 大专题金句库（每专题 10 句）', tag:'选做' }
+            ]},
+            { title:'第 3 周', progress:0, tasks:[
+                { t:'综合专题 + 真题专项（近 3 年真题）', tag:'模考' },
+                { t:'研招网预报名信息准备（9 月底预报名）', tag:'必做' },
+                { t:'整理 1 份"新传考研热点 50 题"', tag:'必做' }
+            ]},
+            { title:'第 4 周', progress:0, tasks:[
+                { t:'8 月模考（强化卷）+ 严格计时', tag:'模考' },
+                { t:'9-10 月计划制定（实战+实务）', tag:'复习' },
+                { t:'整理 8 月专题笔记合订', tag:'复习' }
+            ]}
+        ]},
+        { name:'9月', stage:'论述实务', total:54, weeks:[
+            { title:'第 1 周', progress:0, tasks:[
+                { t:'全国研招咨询周（9.19-9.23）+ 预报名', tag:'必做' },
+                { t:'实务题型专项：消息写作（每周 2 篇）', tag:'必做' },
+                { t:'实务题型专项：评论写作（每周 1 篇）', tag:'必做' }
+            ]},
+            { title:'第 2 周', progress:0, tasks:[
+                { t:'近 5 年真题分类练习（按院校/题型）', tag:'模考' },
+                { t:'每周 2 道完整论述题（1500-2000 字）', tag:'必做' },
+                { t:'研究方法 + 统计工具（SPSS/Excel 基础）', tag:'选做' }
+            ]},
+            { title:'第 3 周', progress:0, tasks:[
+                { t:'论文带读：核心期刊 5 篇（彭兰/刘海龙/张志安）', tag:'必做' },
+                { t:'整理 1 份"学术热点 30 题"', tag:'必做' },
+                { t:'实务题型：采访提纲/报道策划/节目策划', tag:'必做' }
+            ]},
+            { title:'第 4 周', progress:0, tasks:[
+                { t:'9 月模考（真题卷）+ 严格计时', tag:'模考' },
+                { t:'正式报名（9.24-9.27），确认院校+专业', tag:'必做' },
+                { t:'10 月计划：实务+模考+押题', tag:'复习' }
+            ]}
+        ]},
+        { name:'10月', stage:'论述实务', total:60, weeks:[
+            { title:'第 1 周', progress:0, tasks:[
+                { t:'论述题高频主题整理（10 大主题）', tag:'必做' },
+                { t:'热点案例背诵库（50 个案例）', tag:'必做' },
+                { t:'实务强化：消息改写/新闻评论', tag:'必做' }
+            ]},
+            { title:'第 2 周', progress:0, tasks:[
+                { t:'真题 5 套完整模拟（每周 1 套）', tag:'模考' },
+                { t:'薄弱点针对性补强（错题本 V3.0）', tag:'复习' },
+                { t:'整理"5W 答题法"模板（适配院校）', tag:'选做' }
+            ]},
+            { title:'第 3 周', progress:0, tasks:[
+                { t:'模拟卷 1（严格计时 3 小时）', tag:'模考' },
+                { t:'复盘 + 答题速度训练（名词解释 5 分钟内）', tag:'复习' },
+                { t:'查漏补缺：基础概念 + 重点专题', tag:'必做' }
+            ]},
+            { title:'第 4 周', progress:0, tasks:[
+                { t:'模拟卷 2（严格计时 3 小时）', tag:'模考' },
+                { t:'11-12 月冲刺计划（押题+模考+背诵）', tag:'必做' },
+                { t:'考前网上确认（10 月底-11 月初）', tag:'必做' }
+            ]}
+        ]},
+        { name:'11月', stage:'冲刺模考', total:66, weeks:[
+            { title:'第 1 周', progress:0, tasks:[
+                { t:'全真模拟（每周 2 套，按考试时间安排）', tag:'模考' },
+                { t:'押题卷练习（5-10 套）', tag:'必做' },
+                { t:'背诵高频名词解释 100 题', tag:'必做' }
+            ]},
+            { title:'第 2 周', progress:0, tasks:[
+                { t:'模拟卷 + 复盘（每周 2 套）', tag:'模考' },
+                { t:'论述金句库背诵（100 句）', tag:'复习' },
+                { t:'热点专题冲刺：当年时政热点专题化', tag:'必做' }
+            ]},
+            { title:'第 3 周', progress:0, tasks:[
+                { t:'查漏补缺 + 错题回顾（只看错题本）', tag:'复习' },
+                { t:'现场确认（按考点所在省要求）+ 准考证打印', tag:'必做' },
+                { t:'调整作息（按考试时间起床/学习）', tag:'必做' }
+            ]},
+            { title:'第 4 周', progress:0, tasks:[
+                { t:'考前最后一次模考（全真模拟）', tag:'模考' },
+                { t:'调整作息 + 心态（保证 7-8 小时睡眠）', tag:'必做' },
+                { t:'整理考前 1 页纸（核心理论/金句/案例）', tag:'必做' }
+            ]}
+        ]},
+        { name:'12月', stage:'冲刺模考', total:72, weeks:[
+            { title:'第 1 周', progress:0, tasks:[
+                { t:'高频考点快速复习（理论+实务+热点）', tag:'复习' },
+                { t:'押题背诵 20 题（按院校出题风格）', tag:'必做' },
+                { t:'梳理 8 大专题的核心笔记各 1 份', tag:'复习' }
+            ]},
+            { title:'第 2 周 · 考前周', progress:0, tasks:[
+                { t:'文具准备：身份证+准考证+2B 铅笔+签字笔+橡皮', tag:'必做' },
+                { t:'考点踩点：考场距离+交通+餐饮', tag:'必做' },
+                { t:'调整心态，保证睡眠（每天 7-8 小时）', tag:'必做' },
+                { t:'打印准考证 + 健康承诺书', tag:'必做' },
+                { t:'考前 3 天只做轻量复习，不再做新题', tag:'复习' }
+            ]},
+            { title:'🎯 考试周', progress:0, get tasks() {
+                // 动态读取考试日期
+                const d = loadDates();
+                const examDate = new Date(d.exam);
+                function fmt(date) {
+                    const m = date.getMonth()+1, day = date.getDate();
+                    return m+'月'+day+'日';
+                }
+                const day0 = new Date(examDate); day0.setDate(day0.getDate()-1);
+                const day2 = new Date(examDate); day2.setDate(day2.getDate()+1);
+                return [
+                    { t:'📅 '+fmt(day0)+' 下午 看考场（建议提前 1 天）', tag:'必做' },
+                    { t:'📅 '+fmt(examDate)+' 上午 08:30-11:30 思想政治理论', tag:'必做' },
+                    { t:'📅 '+fmt(examDate)+' 下午 14:00-17:00 外国语', tag:'必做' },
+                    { t:'📅 '+fmt(day2)+' 上午 08:30-11:30 业务课一', tag:'必做' },
+                    { t:'📅 '+fmt(day2)+' 下午 14:00-17:00 业务课二', tag:'必做' },
+                    { t:'考后：自我评估 + 准备复试（视情况）', tag:'选做' }
+                ];
+            }}
+        ]}
+    ];
+
+    let currentMonth = 0;
+    let checkedTasks = JSON.parse(localStorage.getItem('timeline_checked') || '{}');
+
+    function renderSwitcher() {
+        const html = months.map((m, i) => `
+            <button class="month-btn ${i===currentMonth?'active':''}" onclick="switchMonth(${i})">
+                <div class="m-name">${m.name}</div>
+                <div class="m-stage">${m.stage}</div>
+            </button>
+        `).join('');
+        document.getElementById('monthSwitcher').innerHTML = html;
+    }
+
+    function renderMonth() {
+        const m = months[currentMonth];
+        const html = `
+            <div class="month-head">
+                <h2>${m.name} · ${m.stage}</h2>
+                <span class="stage-badge">${m.total} 天冲刺中</span>
+            </div>
+            ${m.weeks.map((w, wi) => {
+                const weekKey = `m${currentMonth}-w${wi}`;
+                const total = w.tasks.length;
+                const done = w.tasks.filter((_, ti) => checkedTasks[weekKey+'-t'+ti]).length;
+                return `
+                    <div class="week-block">
+                        <div class="week-head">
+                            <div class="week-title">${w.title}</div>
+                            <div class="week-progress">${done}/${total} 完成</div>
+                        </div>
+                        <ul class="task-list">
+                            ${w.tasks.map((t, ti) => `
+                                <li>
+                                    <input type="checkbox" id="${weekKey}-t${ti}" ${checkedTasks[weekKey+'-t'+ti]?'checked':''} onchange="toggleTask('${weekKey}-t${ti}')">
+                                    <label for="${weekKey}-t${ti}">${t.t}</label>
+                                    <span class="task-tag tag-${t.tag}">${t.tag}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `;
+            }).join('')}
+        `;
+        document.getElementById('timelineMain').innerHTML = html;
+    }
+
+    function switchMonth(i) {
+        currentMonth = i;
+        renderSwitcher();
+        renderMonth();
+        document.getElementById('timelineMain').scrollIntoView({behavior:'smooth'});
+    }
+
+    function toggleTask(key) {
+        if (checkedTasks[key]) delete checkedTasks[key];
+        else checkedTasks[key] = true;
+        localStorage.setItem('timeline_checked', JSON.stringify(checkedTasks));
+        renderMonth();
+        updateProgress();
+    }
+
+    function updateProgress() {
+        // 简单计算各阶段任务完成比例
+        const ranges = [[0,1,2,3],[4,5,6],[7,8],[9,10]];
+        const allTasks = months.flatMap((m,mi) => m.weeks.flatMap((w,wi) => w.tasks.map((_,ti)=>`m${mi}-w${wi}-t${ti}`)));
+        const total = allTasks.length;
+        const done = allTasks.filter(k=>checkedTasks[k]).length;
+        // 按月份组粗略划分
+        const segPcts = [80,45,20,0];
+        for (let i=0; i<4; i++) {
+            const segTasks = allTasks.filter(k => {
+                const mi = parseInt(k.split('-')[0].slice(1));
+                return ranges[i].includes(mi);
+            });
+            const segDone = segTasks.filter(k=>checkedTasks[k]).length;
+            const pct = segTasks.length ? Math.round((segDone/segTasks.length)*100) : 0;
+            document.getElementById('p'+(i+1)).textContent = pct + '%';
+            document.getElementById('bar'+(i+1)).style.width = pct + '%';
+        }
+        renderMilestones();
+    }
+
+    // ---- 关键里程碑：根据实际进度动态判定 ----
+    const MILESTONE_KEY = 'timeline_milestones';
+
+    function loadMilestoneStats() {
+        try { return JSON.parse(localStorage.getItem(MILESTONE_KEY) || '{}'); }
+        catch(e) { return {}; }
+    }
+
+    function saveMilestoneStats(stats) {
+        localStorage.setItem(MILESTONE_KEY, JSON.stringify(stats));
+    }
+
+    function calcStageProgress(monthIndices) {
+        let total = 0, done = 0;
+        monthIndices.forEach(mi => {
+            const m = months[mi];
+            if (!m) return;
+            m.weeks.forEach((w, wi) => {
+                w.tasks.forEach((_, ti) => {
+                    total++;
+                    if (checkedTasks[`m${mi}-w${wi}-t${ti}`]) done++;
+                });
+            });
+        });
+        return total ? Math.round((done/total)*100) : 0;
+    }
+
+    function renderMilestones() {
+        const stats = loadMilestoneStats();
+        const p1 = calcStageProgress([0,1,2,3]); // 基础建构 3-6月？不对，基础建构是3-5月
+        const basePct = calcStageProgress([0,1,2]); // 3-5月
+        const topicPct = calcStageProgress([3,4,5]); // 6-8月
+        const m0w0Pct = (() => {
+            const m = months[0]; if (!m || !m.weeks[0]) return 0;
+            const tasks = m.weeks[0].tasks;
+            const done = tasks.filter((_, ti) => checkedTasks[`m0-w0-t${ti}`]).length;
+            return tasks.length ? Math.round((done/tasks.length)*100) : 0;
+        })();
+
+        const milestones = [
+            { key: 'choose', icon: 'fa-school', title: '择校确定', date: '2026年3月', done: m0w0Pct >= 60, desc: `3月第1周完成 ${m0w0Pct}%` },
+            { key: 'read', icon: 'fa-book-open', title: '参考书通读完成', date: '2026年5月', done: basePct >= 80, desc: `基础建构进度 ${basePct}%` },
+            { key: 'notes', icon: 'fa-book', title: '专题笔记整理', date: '2026年8月', done: topicPct >= 80, desc: `专题强化进度 ${topicPct}%` },
+            { key: 'exams', icon: 'fa-pen', title: '真题练习', date: '2026年10月', target: 50, unit: '套', val: parseInt(stats.exams) || 0 },
+            { key: 'mock', icon: 'fa-fire', title: '全真模考', date: '2026年12月', target: 5, unit: '次', val: parseInt(stats.mock) || 0 }
+        ];
+
+        const html = milestones.map(ms => {
+            if (ms.target) {
+                const pct = Math.min(100, Math.round((ms.val / ms.target) * 100));
+                const done = ms.val >= ms.target;
+                return `
+                    <div class="milestone">
+                        <div class="milestone-icon ${done ? 'done' : ''}"><i class="fas ${done ? 'fa-check' : ms.icon}"></i></div>
+                        <div class="milestone-text" style="flex:1;">
+                            <strong>${ms.title} ≥ ${ms.target}${ms.unit}</strong><br>
+                            <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+                                <input type="number" min="0" value="${ms.val}" data-key="${ms.key}"
+                                    style="width:60px;padding:4px 8px;border:1.5px solid #d0e4ed;border-radius:8px;font-size:0.8rem;outline:none;"
+                                    onchange="updateMilestoneCount('${ms.key}', this.value)">
+                                <span style="font-size:0.75rem;color:#6f9eb0;">${ms.val}/${ms.target} ${ms.unit} · ${pct}%</span>
+                            </div>
+                            <div style="background:#dfebf0;height:5px;border-radius:30px;margin-top:6px;overflow:hidden;">
+                                <div style="height:100%;background:linear-gradient(90deg,#1f6e8c,#2c9e6e);width:${pct}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            return `
+                <div class="milestone">
+                    <div class="milestone-icon ${ms.done ? 'done' : ''}"><i class="fas ${ms.done ? 'fa-check' : ms.icon}"></i></div>
+                    <div class="milestone-text"><strong>${ms.title}</strong><br>${ms.date} · ${ms.desc}</div>
+                </div>
+            `;
+        }).join('');
+
+        document.getElementById('milestoneList').innerHTML = html;
+    }
+
+    function updateMilestoneCount(key, val) {
+        const stats = loadMilestoneStats();
+        stats[key] = parseInt(val) || 0;
+        saveMilestoneStats(stats);
+        renderMilestones();
+    }
+
+    renderSwitcher();
+    renderMonth();
+    updateProgress();
+    renderCountdown();
+
+
+</script>
+    <script src="auth.js"></script>
+</body>
+</html>

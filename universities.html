@@ -1,0 +1,1436 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>院校库 | 发呆大王ww · 新传考研</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f4f7fc; color: #1e2f3e; padding-bottom: 3rem; }
+        .app-container { max-width: 1400px; margin: 0 auto; padding: 1.5rem 2rem; }
+
+        /* 顶部导航 */
+        .topnav {
+            display: flex; justify-content: space-between; align-items: center;
+            background: white; border-radius: 24px; padding: 0.8rem 1.4rem;
+            margin-bottom: 1.6rem; box-shadow: 0 4px 14px rgba(31,110,140,0.06);
+            border: 1px solid #e2edf2; flex-wrap: wrap; gap: 12px;
+        }
+        .nav-logo { font-size: 1.15rem; font-weight: 800; color: transparent;
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            background-clip: text; -webkit-background-clip: text;
+            display: inline-flex; align-items: center; gap: 8px; }
+        .nav-logo i { color: #2c9e6e; background: none; -webkit-text-fill-color: initial; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+        .nav-item { padding: 0.45rem 0.85rem; border-radius: 30px; font-size: 0.82rem;
+            font-weight: 600; color: #4a6878; transition: 0.15s;
+            display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .nav-item:hover { background: #eef6f9; color: #1f6e8c; }
+        .nav-item.active { background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            color: white; box-shadow: 0 4px 10px rgba(31,110,140,0.25); }
+        .nav-cta { background: #fff7e5; color: #b9761e !important; }
+        .nav-cta:hover { background: #ffe9b8; color: #b9761e !important; }
+        .nav-hamburger { display: none; background: none; border: none; font-size: 1.2rem; color: #1f6e8c; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links { display: none; width: 100%; flex-direction: column; }
+            .nav-links.open { display: flex; }
+            .nav-hamburger { display: inline-block; }
+        }
+
+        /* 页面标题 */
+        .page-header {
+            background: white; border-radius: 28px; padding: 1.8rem 2rem;
+            margin-bottom: 1.5rem; border: 1px solid #e2edf2;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 1rem;
+        }
+        .page-header h1 { font-size: 1.7rem; color: #1f6e8c; font-weight: 800; }
+        .page-header p { color: #5a7b8c; font-size: 0.9rem; margin-top: 4px; }
+        .page-header .stats-mini { display: flex; gap: 1rem; }
+        .stats-mini .sm-item { text-align: center; }
+        .stats-mini .sm-item strong { display: block; font-size: 1.5rem;
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .stats-mini .sm-item small { font-size: 0.7rem; color: #88aaba; }
+
+        /* —— AI 测院校 面板 & 模态 —— */
+        .ai-modal-mask {
+            position: fixed; inset: 0; background: rgba(15,40,55,0.55);
+            z-index: 9999; display: none; align-items: center; justify-content: center;
+            padding: 1rem; backdrop-filter: blur(2px);
+        }
+        .ai-modal-mask.active { display: flex; }
+        .ai-modal {
+            background: #fff; border-radius: 22px; max-width: 780px; width: 100%;
+            max-height: 92vh; overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        }
+        .ai-modal header {
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            color: #fff; padding: 1.2rem 1.6rem; border-radius: 22px 22px 0 0;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .ai-modal header h2 { font-size: 1.1rem; }
+        .ai-modal header .close-x { background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;line-height:1; }
+        .ai-modal .ai-body { padding: 1.4rem 1.6rem; }
+        .ai-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+        .ai-form-row.three { grid-template-columns: 1fr 1fr 1fr; }
+        .ai-form-row.one   { grid-template-columns: 1fr; }
+        .ai-field label {
+            display: block; font-size: 0.75rem; color: #5a7b8c;
+            margin-bottom: 4px; font-weight: 600;
+        }
+        .ai-field select, .ai-field input, .ai-field textarea {
+            width: 100%; padding: 0.55rem 0.8rem; border: 1px solid #d6e3ea;
+            border-radius: 10px; font-size: 0.9rem; background: #fafeff; outline: none;
+            font-family: inherit;
+        }
+        .ai-field textarea { min-height: 64px; resize: vertical; }
+        .ai-field input:focus, .ai-field select:focus, .ai-field textarea:focus { border-color: #1f6e8c; }
+        .ai-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+        .ai-btn {
+            padding: 0.7rem 1.2rem; border-radius: 12px; border: none;
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e); color: #fff;
+            font-weight: 700; cursor: pointer; font-size: 0.9rem;
+        }
+        .ai-btn.ghost { background: #eef3f8; color: #1f6e8c; }
+        .ai-btn.warn  { background: #fff7e5; color: #b9761e; }
+        .ai-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .ai-section { margin-top: 1.2rem; }
+        .ai-section h3 {
+            font-size: 0.95rem; color: #1f6e8c; margin-bottom: 0.5rem;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .ai-tag {
+            display: inline-block; padding: 2px 8px; border-radius: 30px;
+            font-size: 0.7rem; font-weight: 700;
+        }
+        .ai-tag.local { background: #e8f3f7; color: #1f6e8c; }
+        .ai-tag.llm   { background: #fff2e3; color: #d97b1e; }
+        .ai-tag.ok    { background: #e3f6ec; color: #2c9e6e; }
+        .ai-tag.warn  { background: #fde2e2; color: #c0392b; }
+        .rec-card {
+            border: 1px solid #e2edf2; border-radius: 14px; padding: 1rem 1.1rem;
+            margin-bottom: 0.7rem; background: #f7fafc; position: relative;
+        }
+        .rec-card.match-strong { border-left: 5px solid #2c9e6e; background: #f0f9f4; }
+        .rec-card.match-mid    { border-left: 5px solid #1f6e8c; background: #f0f7f9; }
+        .rec-card.match-low    { border-left: 5px solid #b9761e; background: #fff7e5; }
+        .rec-card .rec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+        .rec-card .rec-head h4 { color: #1f6e8c; font-size: 1.05rem; }
+        .rec-card .rec-score { font-size: 1.1rem; font-weight: 800; }
+        .rec-card .rec-score.good { color: #2c9e6e; }
+        .rec-card .rec-score.mid  { color: #1f6e8c; }
+        .rec-card .rec-score.low  { color: #b9761e; }
+        .rec-card .rec-meta { font-size: 0.78rem; color: #5a7b8c; margin-bottom: 0.4rem; }
+        .rec-card .rec-row { font-size: 0.82rem; margin: 3px 0; line-height: 1.55; color: #1e2f3e; }
+        .rec-card .rec-row b { color: #1f6e8c; }
+        .risk-bar {
+            height: 8px; background: #ecf1f5; border-radius: 4px; overflow: hidden; margin: 4px 0;
+        }
+        .risk-bar > i { display: block; height: 100%; background: linear-gradient(90deg,#2c9e6e,#1f6e8c,#b9761e,#c0392b); }
+        .ai-loading { text-align: center; padding: 1.4rem; color: #5a7b8c; }
+        .ai-loading i { font-size: 1.4rem; color: #1f6e8c; margin-bottom: 6px; }
+        .plan-list { padding-left: 1.2rem; }
+        .plan-list li { margin: 4px 0; font-size: 0.85rem; line-height: 1.6; }
+        .plan-list li b { color: #1f6e8c; }
+        @media (max-width: 700px) {
+            .ai-form-row, .ai-form-row.three { grid-template-columns: 1fr; }
+        }
+
+        /* 筛选区 */
+        .filter-bar {
+            background: white; border-radius: 24px; padding: 1.2rem 1.5rem;
+            margin-bottom: 1.5rem; border: 1px solid #e2edf2;
+            display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+        }
+        .search-box {
+            flex: 1; min-width: 240px; position: relative;
+        }
+        .search-box i {
+            position: absolute; left: 14px; top: 50%;
+            transform: translateY(-50%); color: #88aaba;
+        }
+        .search-box input {
+            width: 100%; padding: 0.7rem 1rem 0.7rem 2.4rem;
+            border: 1px solid #cbdde6; border-radius: 30px;
+            font-size: 0.9rem; background: #fafeff; outline: none;
+        }
+        .search-box input:focus { border-color: #1f6e8c; background: white; }
+        .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .filter-tab {
+            padding: 0.5rem 1rem; border-radius: 30px; font-size: 0.8rem;
+            font-weight: 600; background: #eef3f8; color: #4a6878;
+            cursor: pointer; transition: 0.15s; border: none;
+        }
+        .filter-tab:hover { background: #d3e4ec; }
+        .filter-tab.active { background: #1f6e8c; color: white; }
+        .sort-select {
+            padding: 0.6rem 1rem; border: 1px solid #cbdde6; border-radius: 30px;
+            font-size: 0.85rem; background: white; cursor: pointer; color: #4a6878;
+        }
+
+        /* 院校卡片 */
+        .uni-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem; margin-bottom: 2rem;
+        }
+        .uni-card {
+            background: white; border-radius: 22px; padding: 1.4rem 1.5rem;
+            border: 1px solid #e2edf2; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: 0.2s; cursor: pointer; position: relative;
+        }
+        .uni-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 24px -10px rgba(31,110,140,0.18);
+        }
+        .uni-head {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 0.8rem;
+        }
+        .uni-name { font-size: 1.1rem; font-weight: 700; color: #1f6e8c; }
+        .uni-name small { display: block; font-size: 0.7rem; color: #88aaba; font-weight: 500; margin-top: 2px; }
+        .uni-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+        .uni-tag {
+            font-size: 0.65rem; padding: 2px 8px; border-radius: 30px;
+            font-weight: 600;
+        }
+        .uni-tag.t985 { background: #fbe3ed; color: #c44569; }
+        .uni-tag.t211 { background: #ece6f6; color: #6a4c93; }
+        .uni-tag.tdouble { background: #e3f0f6; color: #1f6e8c; }
+        .uni-tag.tlocal { background: #e3f6ec; color: #2c9e6e; }
+
+        .uni-meta {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+            margin: 0.8rem 0; font-size: 0.8rem;
+        }
+        .uni-meta div { display: flex; align-items: center; gap: 6px; color: #4a6878; }
+        .uni-meta i { color: #2c9e6e; width: 14px; }
+
+        /* 分数线条 */
+        .score-row { margin: 0.6rem 0; }
+        .score-label {
+            display: flex; justify-content: space-between; font-size: 0.75rem;
+            color: #4a6878; margin-bottom: 4px;
+        }
+        .score-label strong { color: #1f6e8c; }
+        .score-bar {
+            background: #dfebf0; height: 6px; border-radius: 30px; overflow: hidden;
+        }
+        .score-fill {
+            height: 100%; border-radius: 30px; background: linear-gradient(90deg,#1f6e8c,#2c9e6e);
+        }
+        .difficulty-stars { color: #f4b740; font-size: 0.8rem; }
+
+        .uni-actions {
+            display: flex; gap: 6px; margin-top: 1rem;
+        }
+        .uni-btn {
+            flex: 1; padding: 0.4rem 0.6rem; border-radius: 20px; font-size: 0.72rem;
+            font-weight: 600; cursor: pointer; transition: 0.15s;
+            border: 1px solid #e2edf2; background: white; color: #1f6e8c;
+        }
+        .uni-btn:hover { background: #eef6f9; }
+        .uni-btn.primary { background: #1f6e8c; color: white; border-color: #1f6e8c; }
+        .uni-btn.primary:hover { background: #155270; }
+
+        /* 收藏按钮 */
+        .fav-btn {
+            position: absolute; top: 12px; right: 12px;
+            background: none; border: none; font-size: 1.1rem;
+            color: #cbdde6; cursor: pointer; transition: 0.2s;
+        }
+        .fav-btn:hover { color: #e67e22; }
+        .fav-btn.active { color: #e67e22; }
+
+        /* 测评面板 */
+        .quiz-panel {
+            background: linear-gradient(135deg, #1f6e8c 0%, #2c9e6e 100%);
+            border-radius: 28px; padding: 2rem; color: white; margin-bottom: 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 1.5rem;
+        }
+        .quiz-panel h2 { font-size: 1.5rem; font-weight: 800; }
+        .quiz-panel p { opacity: 0.9; margin-top: 0.4rem; }
+        .quiz-panel .icon-big {
+            font-size: 4rem; opacity: 0.3;
+        }
+        .quiz-cta {
+            background: white; color: #1f6e8c; padding: 0.8rem 1.8rem;
+            border-radius: 60px; font-weight: 700; cursor: pointer;
+            border: none; font-size: 0.95rem; transition: 0.2s;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .quiz-cta:hover { transform: scale(1.05); }
+
+        /* 模态框 */
+        .modal-mask {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px); display: flex; align-items: center;
+            justify-content: center; z-index: 1000;
+            visibility: hidden; opacity: 0; transition: 0.2s;
+        }
+        .modal-mask.active { visibility: visible; opacity: 1; }
+        .modal-container {
+            background: white; max-width: 720px; width: 92%;
+            border-radius: 28px; padding: 2rem; max-height: 88vh;
+            overflow-y: auto; box-shadow: 0 30px 40px rgba(0,0,0,0.2);
+        }
+        .modal-container h2 { color: #1f6e8c; margin-bottom: 0.5rem; }
+        .modal-container h4 { color: #2c9e6e; margin-top: 1.2rem; margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .modal-container ul { padding-left: 1.4rem; font-size: 0.88rem; color: #4a6878; line-height: 1.8; }
+        .modal-close {
+            background: #1f6e8c; color: white; border: none;
+            padding: 0.6rem 1.6rem; border-radius: 60px;
+            font-weight: 600; cursor: pointer; margin-top: 1.4rem;
+            display: block; margin-left: auto;
+        }
+
+        footer { text-align: center; margin-top: 2rem; font-size: 0.75rem; color: #8ba9bb; }
+
+        @media (max-width: 1000px) { .uni-grid { grid-template-columns: repeat(2,1fr); } }
+        @media (max-width: 700px) { .uni-grid { grid-template-columns: 1fr; } }
+    </style>
+    <script src="paper_data.js"></script>
+</head>
+<body>
+<div class="app-container">
+
+    <!-- 顶部导航 -->
+    <nav class="topnav">
+        <a href="Index.html" class="nav-logo"><i class="fas fa-brain"></i> 发呆大王ww</a>
+        <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+        <div class="nav-links">
+            <a href="Index.html" class="nav-item"><i class="fas fa-house"></i> 首页</a>
+            <a href="hub.html" class="nav-item"><i class="fas fa-compass"></i> 学习中心</a>
+            <a href="timeline.html" class="nav-item"><i class="fas fa-route"></i> 时间规划</a>
+            <a href="universities.html" class="nav-item active"><i class="fas fa-graduation-cap"></i> 院校库</a>
+            <a href="topics.html" class="nav-item"><i class="fas fa-bookmark"></i> 专题突破</a>
+            <a href="exams.html" class="nav-item"><i class="fas fa-file-lines"></i> 真题库</a>
+            <a href="hotspot.html" class="nav-item"><i class="fas fa-fire"></i> 热点雷达</a>
+            <a href="community.html" class="nav-item"><i class="fas fa-users"></i> 学习社区</a>
+            <a href="kaoyan.html" class="nav-item nav-cta"><i class="fas fa-rocket"></i> 学习舱</a>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <div class="page-header">
+        <div>
+            <h1>🎓 院校库 · 择校雷达</h1>
+            <p>覆盖 61 所新传院校 · 分数线 · 报录比 · 真题难度 · 参考书目一网打尽</p>
+        </div>
+        <div class="stats-mini">
+            <div class="sm-item"><strong id="statCount">—</strong><small>招生院校</small></div>
+            <div class="sm-item"><strong id="stat985">—</strong><small>985/211/双一流</small></div>
+            <div class="sm-item"><strong>61</strong><small>数据入库</small></div>
+        </div>
+    </div>
+
+    <!-- AI 测院校入口 -->
+    <div class="quiz-panel">
+        <div>
+            <h2>🤖 AI 测院校 · 报录比 / 计划 / 风险评估一键生成</h2>
+            <p>输入「本科学校 + 预估分数」+ 偏好（学硕/专硕/城市/冲稳保/是否接受 B 区双非）→ 本地引擎秒出结果，配置 API Key 后可让 LLM 给出更深入分析</p>
+        </div>
+        <i class="fas fa-robot icon-big"></i>
+        <button class="quiz-cta" onclick="openAISchoolModal()">
+            <i class="fas fa-magic"></i> 启动 AI 测院校
+        </button>
+        <button class="quiz-cta" style="background:#fff7e5;color:#b9761e;margin-left:8px;" onclick="openAIConfig()" title="配置 LLM API Key（可选）">
+            <i class="fas fa-key"></i> 配置
+        </button>
+    </div>
+
+    <!-- 筛选区 -->
+    <div class="filter-bar">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="搜索院校名称、所在地…">
+        </div>
+        <div class="filter-tabs" id="levelTabs">
+            <button class="filter-tab active" data-level="all">全部</button>
+            <button class="filter-tab" data-level="985">985</button>
+            <button class="filter-tab" data-level="211">211</button>
+            <button class="filter-tab" data-level="double">双一流</button>
+            <button class="filter-tab" data-level="local">普通院校</button>
+        </div>
+        <select class="sort-select" id="sortSelect">
+            <option value="difficulty-asc">难度 ↑</option>
+            <option value="difficulty-desc">难度 ↓</option>
+            <option value="score-desc">分数线 ↓</option>
+            <option value="ratio-desc">报录比 ↓</option>
+        </select>
+    </div>
+
+    <!-- 院校卡片 -->
+    <div class="uni-grid" id="uniGrid"></div>
+
+    <footer>📚 发呆大王ww · 院校数据来源于研招网及公开信息 · 仅供参考，请以最新招生简章为准</footer>
+</div>
+
+<!-- 院校详情模态框 -->
+<div id="uniModal" class="modal-mask">
+    <div class="modal-container" id="modalContent"></div>
+</div>
+
+<script src="universities_data.js"></script>
+<script>
+    // ==================== 院校数据：优先后端 API，失败使用本地静态数据 ====================
+    let universities = [];
+
+    function normalizeUni(r) {
+        return {
+            id: r.id,
+            name: r.name,
+            city: r.city,
+            level: r.level || [],
+            score: [r.score_subject || '', String(r.score_num || 0)],
+            scoreNum: r.score_num || 0,
+            ratio: r.ratio || '1:8',
+            difficulty: r.difficulty || 3,
+            years: r.years || '2-3 年',
+            fee: r.fee || '',
+            plan: r.plan || '',
+            books: r.books || [],
+            feature: r.feature || ''
+        };
+    }
+
+    function loadStaticUniversities() {
+        if (typeof window.STATIC_UNIVERSITIES !== 'undefined' && window.STATIC_UNIVERSITIES.length) {
+            universities = window.STATIC_UNIVERSITIES.map(normalizeUni);
+            updateStats();
+            render();
+            populateAICities();
+            console.log('已回退到本地静态院校数据，共', universities.length, '所');
+        } else {
+            document.getElementById('uniGrid').innerHTML = '<div style="text-align:center;padding:2rem;color:#c0392b;">⚠️ 数据库连接失败，且未找到本地静态数据</div>';
+        }
+    }
+
+    async function loadUniversities() {
+        try {
+            const resp = await fetch('/api/universities');
+            const json = await resp.json();
+            universities = (json.data || []).map(normalizeUni);
+            updateStats();
+            render();
+            populateAICities();
+        } catch (err) {
+            console.error('加载院校失败，回退到本地静态数据', err);
+            loadStaticUniversities();
+        }
+    }
+
+
+    function updateStats() {
+        document.getElementById('statCount').textContent = universities.length;
+        const keyCount = universities.filter(u => (u.level || []).some(l => ['985','211','double'].includes(l))).length;
+        document.getElementById('stat985').textContent = keyCount;
+    }
+
+    // 根据数据库中实际存在的城市，动态生成 AI 测院校的地区下拉选项
+    function populateAICities() {
+        const select = document.getElementById('aiCity');
+        if (!select || !universities.length) return;
+        const saved = (JSON.parse(localStorage.getItem('ai_school_form') || '{}')).city || '不限';
+
+        const CITY_PROVINCE_MAP = {
+            '北京':'北京','上海':'上海','天津':'天津','重庆':'重庆',
+            '沈阳':'辽宁','大连':'辽宁','鞍山':'辽宁',
+            '长春':'吉林','哈尔滨':'黑龙江',
+            '石家庄':'河北','保定':'河北','唐山':'河北',
+            '太原':'山西','呼和浩特':'内蒙古',
+            '南京':'江苏','苏州':'江苏','徐州':'江苏','无锡':'江苏',
+            '杭州':'浙江','宁波':'浙江','温州':'浙江',
+            '合肥':'安徽','芜湖':'安徽',
+            '福州':'福建','厦门':'福建','泉州':'福建',
+            '南昌':'江西','济南':'山东','青岛':'山东','烟台':'山东',
+            '郑州':'河南','开封':'河南','武汉':'湖北','宜昌':'湖北',
+            '长沙':'湖南','湘潭':'湖南',
+            '广州':'广东','深圳':'广东','珠海':'广东','汕头':'广东','佛山':'广东',
+            '南宁':'广西','桂林':'广西','海口':'海南',
+            '成都':'四川','贵阳':'贵州','昆明':'云南','拉萨':'西藏',
+            '西安':'陕西','咸阳':'陕西','兰州':'甘肃','西宁':'青海',
+            '银川':'宁夏','乌鲁木齐':'新疆','石河子':'新疆'
+        };
+        const provOrder = ['北京','上海','天津','重庆','辽宁','吉林','黑龙江','河北','山西','内蒙古','江苏','浙江','安徽','福建','江西','山东','河南','湖北','湖南','广东','广西','海南','四川','贵州','云南','西藏','陕西','甘肃','青海','宁夏','新疆','其他'];
+
+        const groups = {};
+        const allCities = [...new Set(universities.map(u => u.city).filter(Boolean))].sort();
+        allCities.forEach(city => {
+            const prov = CITY_PROVINCE_MAP[city] || '其他';
+            if (!groups[prov]) groups[prov] = [];
+            groups[prov].push(city);
+        });
+
+        let html = '<option value="不限">不限 / 全国</option>';
+        for (const prov of provOrder) {
+            if (!groups[prov]) continue;
+            html += `<optgroup label="── ${prov} ──">`;
+            for (const city of groups[prov].sort()) {
+                const count = universities.filter(u => u.city === city).length;
+                html += `<option value="${city}">${city}（${count} 所）</option>`;
+            }
+            html += '</optgroup>';
+        }
+        select.innerHTML = html;
+        if (saved === '不限' || allCities.includes(saved)) select.value = saved;
+    }
+
+    loadUniversities();
+
+// ==================== 渲染 ====================
+    let currentLevel = 'all';
+    let currentSort = 'difficulty-asc';
+    let favSet = JSON.parse(localStorage.getItem('fav_universities') || '[]');
+
+    function getLevelTag(level) {
+        if (level.includes('985')) return '<span class="uni-tag t985">985</span>';
+        if (level.includes('211')) return '<span class="uni-tag t211">211</span>';
+        if (level.includes('double')) return '<span class="uni-tag tdouble">双一流</span>';
+        return '<span class="uni-tag tlocal">普通</span>';
+    }
+    function getDifficultyStars(d) {
+        return '★'.repeat(d) + '☆'.repeat(5-d);
+    }
+
+    function render() {
+        const search = document.getElementById('searchInput').value.toLowerCase().trim();
+        let list = universities.filter(u => {
+            if (search && !u.name.toLowerCase().includes(search) && !u.city.includes(search)) return false;
+            if (currentLevel === 'all') return true;
+            return u.level.includes(currentLevel);
+        });
+        // 排序
+        if (currentSort === 'difficulty-asc') list.sort((a,b)=>a.difficulty-b.difficulty);
+        if (currentSort === 'difficulty-desc') list.sort((a,b)=>b.difficulty-a.difficulty);
+        if (currentSort === 'score-desc') list.sort((a,b)=>b.scoreNum-a.scoreNum);
+        if (currentSort === 'ratio-desc') list.sort((a,b)=>parseFloat(b.ratio.split(':')[1])-parseFloat(a.ratio.split(':')[1]));
+
+        const html = list.map(u => `
+            <div class="uni-card" data-id="${u.id}">
+                <button class="fav-btn ${favSet.includes(u.id)?'active':''}" onclick="event.stopPropagation();toggleFav('${u.id}', this)">
+                    <i class="fa${favSet.includes(u.id)?'s':'r'} fa-star"></i>
+                </button>
+                <div class="uni-head">
+                    <div class="uni-name">${u.name}<small><i class="fas fa-map-marker-alt"></i> ${u.city}</small></div>
+                    <div class="uni-tags">${getLevelTag(u.level)}</div>
+                </div>
+                <div class="uni-meta">
+                    <div><i class="fas fa-graduation-cap"></i> ${u.score[0]}</div>
+                    <div><i class="fas fa-chart-line"></i> 报录比 ${u.ratio}</div>
+                    <div><i class="fas fa-trophy"></i> 难度 <span class="difficulty-stars">${getDifficultyStars(u.difficulty)}</span></div>
+                    <div><i class="fas fa-coins"></i> ${u.fee||'1-2 万/年'}</div>
+                </div>
+                <div class="score-row">
+                    <div class="score-label">
+                        <span>近 3 年复试线</span>
+                        <strong>${u.scoreNum} 分</strong>
+                    </div>
+                    <div class="score-bar"><div class="score-fill" style="width:${Math.min(100, (u.scoreNum-340)*2)}%"></div></div>
+                </div>
+                <div class="uni-actions">
+                    <button class="uni-btn" onclick="event.stopPropagation();showDetail('${u.id}')">📋 详情</button>
+                    <button class="uni-btn" onclick="event.stopPropagation();showPaper('${u.id}')">📝 真题</button>
+                    <button class="uni-btn primary" onclick="event.stopPropagation();alert('已加入对比')">⚖️ 对比</button>
+                </div>
+            </div>
+        `).join('');
+
+        document.getElementById('uniGrid').innerHTML = html || '<div style="text-align:center;padding:2rem;color:#88aaba;">未找到匹配的院校，请调整筛选条件</div>';
+    }
+
+    function toggleFav(id, btn) {
+        if (favSet.includes(id)) {
+            favSet = favSet.filter(x => x !== id);
+            btn.classList.remove('active');
+            btn.innerHTML = '<i class="far fa-star"></i>';
+        } else {
+            favSet.push(id);
+            btn.classList.add('active');
+            btn.innerHTML = '<i class="fas fa-star"></i>';
+        }
+        localStorage.setItem('fav_universities', JSON.stringify(favSet));
+    }
+
+    function showDetail(id) {
+        const u = universities.find(x => x.id === id);
+        if (!u) return;
+        document.getElementById('modalContent').innerHTML = `
+            <h2>${u.name} <small style="font-size:0.8rem;color:#88aaba;font-weight:500;">${u.city}</small></h2>
+            <div style="margin:0.6rem 0;">${u.level.map(l => getLevelTag([l])).join('')}</div>
+            <h4>📊 招生数据</h4>
+            <ul>
+                <li>招生方向：${u.score[0]}</li>
+                <li>招生计划：${u.plan||'—'}</li>
+                <li>近 3 年复试线：<strong>${u.scoreNum} 分</strong></li>
+                <li>报录比：${u.ratio}</li>
+                <li>考试难度：<span class="difficulty-stars">${getDifficultyStars(u.difficulty)}</span></li>
+                <li>学制：${u.years||'2-3 年'} | 学费：${u.fee||'1-2 万/年'}</li>
+            </ul>
+            <h4>📚 参考书目</h4>
+            <ul>${u.books.map(b=>'<li>'+b+'</li>').join('')}</ul>
+            <h4>💡 院校特色</h4>
+            <p style="color:#4a6878;font-size:0.88rem;line-height:1.7;">${u.feature}</p>
+            <button class="modal-close" onclick="document.getElementById('uniModal').classList.remove('active')">关闭</button>
+        `;
+        document.getElementById('uniModal').classList.add('active');
+    }
+
+    // 事件绑定
+    document.getElementById('searchInput').addEventListener('input', render);
+    document.querySelectorAll('#levelTabs .filter-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#levelTabs .filter-tab').forEach(t=>t.classList.remove('active'));
+            btn.classList.add('active');
+            currentLevel = btn.dataset.level;
+            render();
+        });
+    });
+    document.getElementById('sortSelect').addEventListener('change', e => { currentSort = e.target.value; render(); });
+    document.getElementById('uniModal').addEventListener('click', e => {
+        if (e.target.id === 'uniModal') e.target.classList.remove('active');
+    });
+
+    render();
+
+    // ============================================================
+    // 🤖 AI 测院校：本地规则引擎 + 可选 LLM 深度分析
+    // ============================================================
+    function openAISchoolModal() {
+        // 预填
+        const saved = JSON.parse(localStorage.getItem('ai_school_form') || '{}');
+        if (saved.school) document.getElementById('aiSchoolName').value = saved.school;
+        if (saved.score) document.getElementById('aiScore').value = saved.score;
+        document.getElementById('aiDegree').value = saved.degree || '专硕';
+        document.getElementById('aiCity').value = saved.city || '不限';
+        document.getElementById('aiAttitude').value = saved.attitude || '稳妥';
+        document.getElementById('aiAcceptB').value = saved.acceptB || '可接受';
+        document.getElementById('aiAcceptDouble').value = saved.acceptDouble || '可接受';
+        document.getElementById('aiNote').value = saved.note || '';
+        document.getElementById('aiResult').innerHTML = `
+            <div class="ai-loading">
+                <i class="fas fa-magic"></i>
+                <div>👆 填写上方信息，点击「本地规则分析」即可生成报告</div>
+                <div style="font-size:0.78rem;margin-top:6px;">已配置 LLM 时，可点击「调用 LLM 深度分析」获取更长报告</div>
+            </div>`;
+        document.getElementById('aiModal').classList.add('active');
+    }
+    function closeAIModal() { document.getElementById('aiModal').classList.remove('active'); }
+
+    function openAIConfig() {
+        const cfg = JSON.parse(localStorage.getItem('ai_school_llm') || '{}');
+        document.getElementById('llmProvider').value = cfg.provider || 'openai';
+        document.getElementById('llmEndpoint').value = cfg.endpoint || 'https://api.openai.com/v1/chat/completions';
+        document.getElementById('llmKey').value = cfg.key || '';
+        document.getElementById('llmModel').value = cfg.model || 'gpt-4o-mini';
+        // 显示已保存的摘要（脱敏）
+        const info = document.getElementById('cfgSavedInfo');
+        if (cfg.key) {
+            const masked = cfg.key.length > 8
+                ? cfg.key.slice(0,4) + '…' + cfg.key.slice(-4)
+                : '（已保存）';
+            info.innerHTML = `✅ 已保存配置：<br>· Endpoint: <code style="background:#eef6f9;padding:1px 4px;border-radius:3px;">${cfg.endpoint || '—'}</code><br>· Model: <code style="background:#eef6f9;padding:1px 4px;border-radius:3px;">${cfg.model || '—'}</code><br>· Key: <code style="background:#eef6f9;padding:1px 4px;border-radius:3px;">${masked}</code>`;
+        } else {
+            info.innerHTML = '⚠️ 当前未保存任何 LLM 配置。';
+        }
+        document.getElementById('cfgTestResult').innerHTML = '';
+        document.getElementById('cfgModal').classList.add('active');
+    }
+    function closeCfgModal() { document.getElementById('cfgModal').classList.remove('active'); }
+    function saveAIConfig() {
+        const cfg = {
+            provider: document.getElementById('llmProvider').value,
+            endpoint: document.getElementById('llmEndpoint').value.trim(),
+            key: document.getElementById('llmKey').value.trim(),
+            model: document.getElementById('llmModel').value.trim() || 'gpt-4o-mini'
+        };
+        if (!cfg.endpoint) { alert('请填 API Endpoint（或点上方按钮一键填）'); return; }
+        if (!cfg.key) { alert('请填 API Key'); return; }
+        localStorage.setItem('ai_school_llm', JSON.stringify(cfg));
+        // 不要关掉模态，让用户能直接点测试连接
+        const info = document.getElementById('cfgSavedInfo');
+        info.innerHTML = '✅ 已保存！可点「🔌 测试连接」验证 Key 是否可用。';
+    }
+
+    // —— 测试 LLM 连接（不依赖表单） ——
+    async function testLLMConnection() {
+        const cfg = {
+            provider: document.getElementById('llmProvider').value,
+            endpoint: document.getElementById('llmEndpoint').value.trim(),
+            key: document.getElementById('llmKey').value.trim(),
+            model: document.getElementById('llmModel').value.trim() || 'gpt-4o-mini'
+        };
+        if (!cfg.endpoint) { alert('请先填 API Endpoint'); return; }
+        if (!cfg.key) { alert('请先填 API Key'); return; }
+        const out = document.getElementById('cfgTestResult');
+        out.innerHTML = '<span style="color:#1f6e8c;"><i class="fas fa-spinner fa-spin"></i> 正在测试…</span>';
+        try {
+            const resp = await fetch(cfg.endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key },
+                body: JSON.stringify({
+                    model: cfg.model,
+                    messages: [{ role: 'user', content: '只回"OK"两个字。' }],
+                    max_tokens: 8,
+                    temperature: 0
+                })
+            });
+            const text = await resp.text();
+            if (!resp.ok) {
+                out.innerHTML = `<div style="background:#fdf2f2;border-left:4px solid #c0392b;padding:8px 10px;border-radius:6px;color:#c0392b;">
+                    ❌ HTTP ${resp.status} ${resp.statusText}<br>
+                    <small style="word-break:break-all;">${text.slice(0, 280)}</small>
+                </div>
+                <div style="margin-top:6px;font-size:0.75rem;color:#5a7b8c;">
+                    ${resp.status === 401 ? '→ 401 = Key 错误或已失效，去厂商后台重置一个再试。' : ''}
+                    ${resp.status === 403 ? '→ 403 = Key 没有访问该模型的权限，或账户欠费。' : ''}
+                    ${resp.status === 404 ? '→ 404 = Endpoint 错或 Model 名错，用上方「一键填」按钮切换。' : ''}
+                    ${resp.status === 429 ? '→ 429 = 调用太频繁 / 余额不足，稍后再试。' : ''}
+                    ${resp.status >= 500 ? '→ ' + resp.status + ' = 厂商服务器问题，等几分钟再试。' : ''}
+                </div>`;
+                return;
+            }
+            const j = JSON.parse(text);
+            const reply = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '（无内容）';
+            out.innerHTML = `<div style="background:#eef9f0;border-left:4px solid #2c9e6e;padding:8px 10px;border-radius:6px;color:#2c9e6e;">
+                ✅ 连接成功！模型 ${cfg.model} 返回：<b>${reply.replace(/</g,'&lt;')}</b>
+            </div>
+            <div style="margin-top:6px;font-size:0.75rem;color:#5a7b8c;">配置已自动存到 localStorage，可关掉此弹窗去点「🤖 调用 LLM 深度分析」。</div>`;
+            localStorage.setItem('ai_school_llm', JSON.stringify(cfg));
+        } catch (err) {
+            out.innerHTML = `<div style="background:#fdf2f2;border-left:4px solid #c0392b;padding:8px 10px;border-radius:6px;color:#c0392b;">
+                ❌ 浏览器侧错误：${err.message}
+            </div>
+            <div style="margin-top:6px;font-size:0.78rem;line-height:1.7;color:#5a7b8c;">
+                <b>90% 是这两个原因</b>：<br>
+                ① <b>CORS 跨域被浏览器拦截</b>：OpenAI 官方和大多数中转站不允许浏览器直接调用。点上方「DeepSeek / Moonshot / 通义千问 / 智谱 GLM」一键切换即可。<br>
+                ② <b>Endpoint 协议</b>：必须以 <code>https://</code> 开头、路径含 <code>/chat/completions</code>。检查是否多/少了斜杠。
+            </div>`;
+        }
+    }
+
+    // —— 表单收集 ——
+    function gatherForm() {
+        const data = {
+            school: (document.getElementById('aiSchoolName').value || '').trim(),
+            score:  parseInt(document.getElementById('aiScore').value, 10),
+            degree: document.getElementById('aiDegree').value,
+            city:   document.getElementById('aiCity').value,
+            attitude: document.getElementById('aiAttitude').value,
+            acceptB: document.getElementById('aiAcceptB').value,
+            acceptDouble: document.getElementById('aiAcceptDouble').value,
+            note:   (document.getElementById('aiNote').value || '').trim()
+        };
+        if (!data.school) { alert('请输入本科学校名称（哪怕只是双非/二本/三本都行）'); return null; }
+        if (!data.score || isNaN(data.score) || data.score < 200 || data.score > 500) { alert('请输入 200-500 之间的预估分数'); return null; }
+        localStorage.setItem('ai_school_form', JSON.stringify(data));
+        return data;
+    }
+
+    // —— 本科背景档次评估 ——
+    function tierOf(school) {
+        const s = school.toLowerCase();
+        // 985/双一流 关键词
+        const topKeys = ['清华','北大','人大','复旦','上海交大','交大','浙大','南大','南京大学','武大','武汉大学','中山大学','厦大','厦门大学','北师大','华东师范','中国传媒','中传','南开','山东大学','川大','四川大学','吉大','吉林大学','兰大','兰州大学','中央民族','北航','北理工','哈工大','西交大','西安交大','中科大','华中科技','华科','东南大学','同济','中南大学','湖南大学','重大','重庆大学','华南理工','大连理工','东北大学','中国农大','中国海洋','西北工大','国防科大','电子科大'];
+        const first211 = ['中传','暨南','深圳大学','深大','华东政法','西南政法','中国政法','上海大学','暨大','华中师范','南京师范','湖南师范','华南师范','陕西师范','辽宁大学','苏州大学','河海大学','江南大学','南京航空航天','南京理工','中国矿业','中国地质','中国石油','北京邮电','北京交通','北京工业','北京化工','东华大学','上海财经','对外经贸','中央财经','中南财经','西南财经','哈尔滨工程','武汉理工','长沙理工','福州大学','南昌大学','广西大学','贵州大学','海南大学','宁夏大学','青海大学','西藏大学','新疆大学','石河子大学','延边大学','上海外国语','北京外国语','中国传媒'];
+        for (const k of topKeys) if (s.includes(k) || school.includes(k)) return 'T1';
+        for (const k of first211) if (s.includes(k) || school.includes(k)) return 'T2';
+        if (school.includes('一本') || /大学$|学院$/.test(school)) return 'T3';
+        return 'T4'; // 二本/三本/专科
+    }
+    const TIER_LABEL = { T1: '顶尖 985/双一流', T2: '211/强势一本', T3: '普通一本', T4: '二本/三本/专科' };
+
+    // —— 解析学校分数线（从 universities 数组里 score 字段，比如 "380+"、"370+"） ——
+    function scoreOf(u) {
+        const m = /(\d{3})/.exec(u.score || '');
+        return m ? parseInt(m[1], 10) : 365;
+    }
+    // 报录比数值（数字）
+    function ratioOf(u) {
+        const m = /(\d+(?:\.\d+)?)/.exec(u.ratio || '');
+        return m ? parseFloat(m[1]) : 8;
+    }
+
+    // —— 本地规则引擎 ——
+    function localAnalyze(data) {
+        const tier = tierOf(data.school);
+        // 找出所有 university
+        const allUni = (typeof universities !== 'undefined') ? universities : [];
+        // 省份/直辖市 → 城市集合映射（用于全国目标城市匹配）
+        const PROVINCE_CITIES = {
+            '北京':['北京'], '上海':['上海'], '天津':['天津'], '重庆':['重庆'],
+            '辽宁':['沈阳','大连','鞍山'], '吉林':['长春'], '黑龙江':['哈尔滨'],
+            '河北':['石家庄','保定','唐山'], '山西':['太原'], '内蒙古':['呼和浩特'],
+            '江苏':['南京','苏州','徐州','无锡'], '浙江':['杭州','宁波','温州'],
+            '安徽':['合肥','芜湖'], '福建':['福州','厦门','泉州'],
+            '江西':['南昌'], '山东':['济南','青岛','烟台'],
+            '河南':['郑州','开封'], '湖北':['武汉','宜昌'],
+            '湖南':['长沙','湘潭'], '广东':['广州','深圳','珠海','汕头','佛山'],
+            '广西':['南宁','桂林'], '海南':['海口'],
+            '四川':['成都'], '贵州':['贵阳'], '云南':['昆明'], '西藏':['拉萨'],
+            '陕西':['西安','咸阳'], '甘肃':['兰州'], '青海':['西宁'],
+            '宁夏':['银川'], '新疆':['乌鲁木齐','石河子']
+        };
+        // 把 user 选的城市/省份转成"要匹配的城市名集合"
+        const wantedCities = (data.city === '不限' || !data.city)
+            ? null
+            : (PROVINCE_CITIES[data.city] || [data.city]);
+        const scored = allUni.map(u => {
+            const line = scoreOf(u);
+            const ratio = ratioOf(u);
+            let match = 50;
+            let reasons = [];
+            // 分数 vs 复试线
+            const diff = data.score - line;
+            if (diff >= 25)      { match += 30; reasons.push(`高出复试线 ${diff} 分，安全区`); }
+            else if (diff >= 10) { match += 18; reasons.push(`高于复试线 ${diff} 分，稳妥区`); }
+            else if (diff >= -5) { match += 5;  reasons.push(`接近复试线 ${diff} 分，机会+风险并存`); }
+            else if (diff >= -15){ match -= 15; reasons.push(`低于复试线 ${Math.abs(diff)} 分，建议作为冲的目标`); }
+            else                 { match -= 30; reasons.push(`远低于复试线 ${Math.abs(diff)} 分，慎报`); }
+            // 报录比
+            if (ratio <= 5)       { match += 8;  reasons.push(`报录比 ${ratio}:1 友好`); }
+            else if (ratio <= 8)  { match += 3;  reasons.push(`报录比 ${ratio}:1 中等`); }
+            else if (ratio <= 12) { match -= 5;  reasons.push(`报录比 ${ratio}:1 偏高`); }
+            else                  { match -= 12; reasons.push(`报录比 ${ratio}:1 极卷`); }
+            // 城市 / 省份匹配（用 wantedCities 集合判断）
+            if (wantedCities) {
+                const hit = wantedCities.some(c => u.city.includes(c));
+                if (!hit) { match -= 12; reasons.push(`不在你期望地区 ${data.city}`); }
+            }
+            // B 区限制
+            if (data.acceptB === '不接受' && (u.level === 'B区' || /兰州|广西|贵州|海南|宁夏|青海|西藏|新疆|石河子|延边|内蒙古/.test(u.city))) {
+                match -= 20; reasons.push('你声明不接受 B 区，但该校属 B 区');
+            }
+            // 双非限制
+            if (data.acceptDouble === '不接受' && (u.level === '双非' || u.level === '双非强校')) {
+                match -= 20; reasons.push('你声明不接受双非，但该校为双非');
+            }
+            // 冲稳保调节
+            if (data.attitude === '冲一冲' && diff < 0) { match += 8; reasons.push('「冲」策略，给该校加权'); }
+            if (data.attitude === '保一保' && diff > 5) { match += 8; reasons.push('「保」策略，给该校加权'); }
+            // 学硕专硕（题库分布对照）
+            if (data.degree === '学硕' && u.tags && u.tags.includes('学硕强')) { match += 4; reasons.push('学硕实力突出'); }
+            if (data.degree === '专硕' && u.tags && u.tags.includes('专硕强')) { match += 4; reasons.push('专硕实力突出'); }
+            // 院校档次 + 本科 tier 调整
+            if (tier === 'T1' && (u.level === '985' || u.level === 'A+')) match += 6;
+            if (tier === 'T4' && u.level === 'A+') match -= 10;
+            if (tier === 'T4' && u.level === '双非强校') match += 4;
+            // 限制
+            match = Math.max(0, Math.min(100, match));
+            const grade = match >= 75 ? 'good' : match >= 55 ? 'mid' : 'low';
+            const tag = match >= 75 ? '强烈推荐' : match >= 60 ? '稳妥' : match >= 45 ? '冲一冲' : '不建议';
+            return { u, match, grade, tag, reasons, line, ratio, diff };
+        });
+        scored.sort((a,b) => b.match - a.match);
+        return { tier, scored: scored.slice(0, 5) };
+    }
+
+    function renderReport(result, source) {
+        const srcTag = source === 'llm'
+            ? '<span class="ai-tag llm">🤖 LLM 深度分析</span>'
+            : '<span class="ai-tag local">⚙️ 本地规则引擎</span>';
+        const tier = result.tier;
+        const html = `
+            ${srcTag}
+            <div class="rec-card" style="border-left:5px solid #1f6e8c;background:#eef6f9;margin-bottom:0.8rem;">
+                <div class="rec-row">📋 <b>你的画像</b>：本科「${tier}」档次（${TIER_LABEL[tier]}）· 预估分 <b>${$('#aiScore').value}</b> · ${$('#aiDegree').value} · 城市偏好「${$('#aiCity').value}」· 策略「${$('#aiAttitude').value}」· B 区「${$('#aiAcceptB').value}」· 双非「${$('#aiAcceptDouble').value}」</div>
+                ${$('#aiNote').value.trim() ? `<div class="rec-row">📝 备注：${$('#aiNote').value.trim()}</div>` : ''}
+            </div>
+            <div class="ai-section"><h3>🎯 院校匹配（Top 5）</h3>
+                ${result.scored.map((r, i) => `
+                    <div class="rec-card match-${r.grade}">
+                        <div class="rec-head">
+                            <h4>${i+1}. ${r.u.name} <span style="font-size:0.75rem;color:#5a7b8c;">· ${r.u.level} · ${r.u.city}</span></h4>
+                            <span class="rec-score ${r.grade}">${r.match}<small style="font-size:0.7rem;color:#88aaba;">/100</small> <span class="ai-tag ${r.tag==='强烈推荐'?'ok':r.tag==='稳妥'?'local':r.tag==='冲一冲'?'warn':'warn'}">${r.tag}</span></span>
+                        </div>
+                        <div class="rec-meta">复试线 ${r.line} · 报录比 ${r.ratio}:1 · 学制 ${r.u.years || '2-3年'} · 学费 ${r.u.fee || '?'}</div>
+                        <div class="rec-row">${r.reasons.slice(0,3).map(s=>'✅ '+s).join(' ')}</div>
+                        <div class="risk-bar"><i style="width:${r.match}%"></i></div>
+                    </div>
+                `).join('')}
+            </div>
+            <div class="ai-section"><h3>📅 复习计划建议</h3>
+                <ul class="plan-list">
+                    <li><b>当前月：基础建构</b> — 完成《新闻学概论》《传播学教程》精读 + 笔记框架</li>
+                    <li><b>3-6 月：专题突破</b> — 按算法 / AIGC / 国际传播 / 平台经济 4 大专题，配套案例库</li>
+                    <li><b>7-9 月：真题实战</b> — 完成 60 题 ≥2 轮，重点练「答完再对照」流程</li>
+                    <li><b>10-11 月：模考冲刺</b> — 每周 1 次全真模拟，错题入册反复过</li>
+                    <li><b>12 月：押题复盘</b> — 热点预测 + 高频考点回顾，调整作息</li>
+                </ul>
+            </div>
+            <div class="ai-section"><h3>⚠️ 风险评估</h3>
+                <div class="rec-card" style="border-left:5px solid #c0392b;background:#fdf2f2;">
+                    <div class="rec-row"><b>最大风险</b>：${tier==='T4'?'本科出身可能在复试环节被压分，建议初试分数冲到 380+ 才能稳':'985 出身仍可能被同分段神仙打架稀释，初试分建议 390+'}</div>
+                    <div class="rec-row"><b>次要风险</b>：目标院校推免比例上调 / 报录比波动 → 建议同时准备 1 冲 1 稳 1 保</div>
+                    <div class="rec-row"><b>应对建议</b>：保持每周 1 套模考节奏 + 错题复盘 + 关注 9-10 月招生目录</div>
+                </div>
+            </div>
+        `;
+        $('#aiResult').innerHTML = html;
+    }
+    function $(s) { return document.querySelector(s); }
+
+    async function runLocal() {
+        const data = gatherForm();
+        if (!data) return;
+        $('#aiResult').innerHTML = '<div class="ai-loading"><i class="fas fa-spinner fa-spin"></i><div>正在调用本地规则引擎…</div></div>';
+        await new Promise(r => setTimeout(r, 350));
+        const result = localAnalyze(data);
+        renderReport(result, 'local');
+    }
+
+    async function runLLM() {
+        const data = gatherForm();
+        if (!data) return;
+        const cfg = JSON.parse(localStorage.getItem('ai_school_llm') || '{}');
+        if (!cfg.key) { alert('⚠️ 你还没配置 LLM API Key。点页面上的「配置」按钮先填一下。'); openAIConfig(); return; }
+        $('#aiResult').innerHTML = '<div class="ai-loading"><i class="fas fa-spinner fa-spin"></i><div>正在调用 LLM（' + (cfg.model || 'gpt-4o-mini') + '）…</div></div>';
+        const base = localAnalyze(data);
+        const prompt = `你是新传考研择校顾问。基于以下学生画像与院校 Top5 候选，给出更深入的"风险点+节奏建议+同分段对比"。\n\n学生：${JSON.stringify(data)}，本科档次：${TIER_LABEL[base.tier]}。\n\nTop5 候选：\n${base.scored.map((r,i)=>`${i+1}. ${r.u.name}（${r.u.level}·${r.u.city}）匹配分${r.match}，复试线${r.line}，报录比${r.ratio}:1`+ '\n' + r.reasons.map(s=>'   - '+s).join('\n')).join('\n')}\n\n请用中文输出 Markdown 格式，分三段：1) 关键风险 2) 复习节奏微调 3) 同分段替代/保底建议。每段 3-5 个 bullet。`;
+        try {
+            const resp = await fetch(cfg.endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key },
+                body: JSON.stringify({
+                    model: cfg.model || 'gpt-4o-mini',
+                    messages: [
+                        { role: 'system', content: '你是资深新传考研择校与规划顾问，回答简洁、有数据支撑。' },
+                        { role: 'user', content: prompt }
+                    ],
+                    temperature: 0.5
+                })
+            });
+            const respText = await resp.text();
+            if (!resp.ok) {
+                let hint = '';
+                if (resp.status === 401) hint = 'Key 失效或错误，去厂商后台重置。';
+                else if (resp.status === 403) hint = 'Key 没权限或账户欠费。';
+                else if (resp.status === 404) hint = 'Endpoint 或 Model 名错，点配置里的一键填按钮切换。';
+                else if (resp.status === 429) hint = '调用太频繁 / 余额不足。';
+                else if (resp.status >= 500) hint = '厂商服务器问题，等几分钟。';
+                $('#aiResult').innerHTML = `<div class="rec-card" style="border-left:5px solid #c0392b;background:#fdf2f2;color:#c0392b;line-height:1.7;">
+                    ❌ LLM HTTP ${resp.status} ${resp.statusText}${hint ? '（'+hint+'）' : ''}<br>
+                    <small style="word-break:break-all;">${respText.slice(0, 320)}</small>
+                </div>
+                <div class="rec-card" style="border-left:5px solid #b9761e;background:#fff7e5;font-size:0.85rem;line-height:1.7;">
+                    💡 排查顺序：① 先去「⚙️ 配置」点 <b>🔌 测试连接</b> 看是否同样报错；② 如果浏览器报 CORS，OpenAI 官方不支持浏览器直连，换 DeepSeek / Moonshot / 通义千问 / 智谱 GLM。<br>
+                    以下是已自动回退到本地规则引擎的结果 ↓
+                </div>`;
+                renderReport(base, 'local');
+                return;
+            }
+            const j = JSON.parse(respText);
+            if (j.error) {
+                $('#aiResult').innerHTML = `<div class="rec-card" style="border-left:5px solid #c0392b;background:#fdf2f2;color:#c0392b;line-height:1.7;">
+                    ❌ LLM 报错：${(j.error.message || JSON.stringify(j.error))}<br>
+                    <small>已自动回退到本地结果 ↓</small>
+                </div>`;
+                renderReport(base, 'local');
+                return;
+            }
+            const text = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || JSON.stringify(j);
+            const md = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+            renderReport(base, 'local');
+            $('#aiResult').insertAdjacentHTML('beforeend', `
+                <div class="ai-section"><h3>🤖 LLM 深度分析 <span class="ai-tag llm">${cfg.model}</span></h3>
+                    <div class="rec-card" style="background:#fff7e5;border-left:5px solid #b9761e;">${md}</div>
+                </div>
+            `);
+        } catch (err) {
+            $('#aiResult').innerHTML = `<div class="rec-card" style="border-left:5px solid #c0392b;background:#fdf2f2;color:#c0392b;line-height:1.7;">
+                ❌ 浏览器侧错误：${err.message}<br>
+                <small style="color:#5a7b8c;">
+                <b>90% 是 CORS 跨域</b>：OpenAI 官方和大多数中转站不允许浏览器直接调用。<br>
+                解决：去「⚙️ 配置」点 DeepSeek / Moonshot / 通义千问 / 智谱 GLM 一键切换，<b>点 🔌 测试连接</b> 验证通过后再回这里点「调用 LLM 深度分析」。<br>
+                已自动回退到本地结果 ↓
+                </small>
+            </div>`;
+            renderReport(base, 'local');
+        }
+    }
+</script>
+
+<!-- 🤖 AI 测院校 模态 -->
+<div class="ai-modal-mask" id="aiModal" onclick="if(event.target.id==='aiModal')closeAIModal()">
+    <div class="ai-modal" onclick="event.stopPropagation()">
+        <header>
+            <h2>🤖 AI 测院校 · 报录比 / 计划 / 风险评估</h2>
+            <button class="close-x" onclick="closeAIModal()" aria-label="关闭">×</button>
+        </header>
+        <div class="ai-body">
+            <div class="ai-form-row">
+                <div class="ai-field"><label>本科学校</label><input type="text" id="aiSchoolName" placeholder="如：双非二本 / 中传 / 武大…"></div>
+                <div class="ai-field"><label>预估分数（200-500）</label><input type="number" id="aiScore" min="200" max="500" placeholder="如 385"></div>
+            </div>
+            <div class="ai-form-row three">
+                <div class="ai-field">
+                    <label>学位类型</label>
+                    <select id="aiDegree"><option value="专硕">专硕</option><option value="学硕">学硕</option><option value="不限">不限</option></select>
+                </div>
+                <div class="ai-field">
+                    <label>目标城市（全国）</label>
+                    <select id="aiCity">
+                        <option value="不限">不限 / 全国</option>
+                        <optgroup label="── 直辖市 ──">
+                            <option value="北京">北京</option>
+                            <option value="上海">上海</option>
+                            <option value="天津">天津</option>
+                            <option value="重庆">重庆</option>
+                        </optgroup>
+                        <optgroup label="── 东北 ──">
+                            <option value="辽宁">辽宁（沈阳/大连）</option>
+                            <option value="吉林">吉林（长春）</option>
+                            <option value="黑龙江">黑龙江（哈尔滨）</option>
+                        </optgroup>
+                        <optgroup label="── 华北 ──">
+                            <option value="河北">河北（石家庄/保定）</option>
+                            <option value="山西">山西（太原）</option>
+                            <option value="内蒙古">内蒙古（呼和浩特）</option>
+                        </optgroup>
+                        <optgroup label="── 华东 ──">
+                            <option value="江苏">江苏（南京/苏州/徐州）</option>
+                            <option value="浙江">浙江（杭州/宁波）</option>
+                            <option value="安徽">安徽（合肥/芜湖）</option>
+                            <option value="福建">福建（福州/厦门）</option>
+                            <option value="江西">江西（南昌）</option>
+                            <option value="山东">山东（济南/青岛）</option>
+                        </optgroup>
+                        <optgroup label="── 华中 ──">
+                            <option value="河南">河南（郑州）</option>
+                            <option value="湖北">湖北（武汉）</option>
+                            <option value="湖南">湖南（长沙）</option>
+                        </optgroup>
+                        <optgroup label="── 华南 ──">
+                            <option value="广东">广东（广州/深圳/珠海/汕头）</option>
+                            <option value="广西">广西（南宁）</option>
+                            <option value="海南">海南（海口）</option>
+                        </optgroup>
+                        <optgroup label="── 西南 ──">
+                            <option value="四川">四川（成都）</option>
+                            <option value="贵州">贵州（贵阳）</option>
+                            <option value="云南">云南（昆明）</option>
+                            <option value="西藏">西藏（拉萨）</option>
+                        </optgroup>
+                        <optgroup label="── 西北 ──">
+                            <option value="陕西">陕西（西安）</option>
+                            <option value="甘肃">甘肃（兰州）</option>
+                            <option value="青海">青海（西宁）</option>
+                            <option value="宁夏">宁夏（银川）</option>
+                            <option value="新疆">新疆（乌鲁木齐/石河子）</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="ai-field">
+                    <label>策略</label>
+                    <select id="aiAttitude"><option value="稳妥">稳妥</option><option value="冲一冲">冲一冲</option><option value="保一保">保一保</option></select>
+                </div>
+            </div>
+            <div class="ai-form-row">
+                <div class="ai-field"><label>是否接受 B 区</label><select id="aiAcceptB"><option>可接受</option><option>不接受</option></select></div>
+                <div class="ai-field"><label>是否接受双非</label><select id="aiAcceptDouble"><option>可接受</option><option>不接受</option></select></div>
+            </div>
+            <div class="ai-form-row one">
+                <div class="ai-field"><label>备注（可选，如想去的方向/特殊要求）</label><textarea id="aiNote" placeholder="例：想研究算法治理 / 想留江浙沪 / 已有 X 论文…"></textarea></div>
+            </div>
+            <div class="ai-actions">
+                <button class="ai-btn" onclick="runLocal()">⚙️ 本地规则分析</button>
+                <button class="ai-btn warn" onclick="runLLM()">🤖 调用 LLM 深度分析</button>
+                <button class="ai-btn ghost" onclick="openAIConfig()">⚙️ 配置 LLM</button>
+            </div>
+            <div class="ai-section" id="aiResult" style="margin-top:1rem;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ⚙️ LLM 配置模态 -->
+<div class="ai-modal-mask" id="cfgModal" onclick="if(event.target.id==='cfgModal')closeCfgModal()">
+    <div class="ai-modal" style="max-width:560px;" onclick="event.stopPropagation()">
+        <header>
+            <h2>⚙️ LLM 配置（本地保存，不上传）</h2>
+            <button class="close-x" onclick="closeCfgModal()">×</button>
+        </header>
+        <div class="ai-body">
+            <div class="ai-field" style="margin-bottom:10px;">
+                <label>Provider</label>
+                <select id="llmProvider">
+                    <option value="openai">OpenAI 兼容（含 DeepSeek / Moonshot / 通义千问）</option>
+                </select>
+            </div>
+            <div class="ai-field" style="margin-bottom:10px;">
+                <label>API Endpoint（点下方按钮一键填）</label>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+                    <button type="button" class="ai-btn ghost" style="padding:4px 10px;font-size:0.78rem;" onclick="document.getElementById('llmEndpoint').value='https://api.openai.com/v1/chat/completions';document.getElementById('llmModel').value='gpt-4o-mini';">OpenAI 官方</button>
+                    <button type="button" class="ai-btn ghost" style="padding:4px 10px;font-size:0.78rem;" onclick="document.getElementById('llmEndpoint').value='https://api.deepseek.com/v1/chat/completions';document.getElementById('llmModel').value='deepseek-chat';">DeepSeek</button>
+                    <button type="button" class="ai-btn ghost" style="padding:4px 10px;font-size:0.78rem;" onclick="document.getElementById('llmEndpoint').value='https://api.moonshot.cn/v1/chat/completions';document.getElementById('llmModel').value='moonshot-v1-8k';">Moonshot</button>
+                    <button type="button" class="ai-btn ghost" style="padding:4px 10px;font-size:0.78rem;" onclick="document.getElementById('llmEndpoint').value='https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions';document.getElementById('llmModel').value='qwen-turbo';">通义千问</button>
+                    <button type="button" class="ai-btn ghost" style="padding:4px 10px;font-size:0.78rem;" onclick="document.getElementById('llmEndpoint').value='https://open.bigmodel.cn/api/paas/v4/chat/completions';document.getElementById('llmModel').value='glm-4-flash';">智谱 GLM</button>
+                </div>
+                <input type="text" id="llmEndpoint" placeholder="https://api.openai.com/v1/chat/completions">
+            </div>
+            <div class="ai-field" style="margin-bottom:10px;">
+                <label>API Key</label>
+                <input type="password" id="llmKey" placeholder="sk-…">
+            </div>
+            <div class="ai-field" style="margin-bottom:10px;">
+                <label>Model</label>
+                <input type="text" id="llmModel" placeholder="gpt-4o-mini / deepseek-chat / qwen-turbo">
+            </div>
+            <div class="ai-actions">
+                <button class="ai-btn" onclick="saveAIConfig()">保存</button>
+                <button class="ai-btn warn" onclick="testLLMConnection()">🔌 测试连接</button>
+                <button class="ai-btn ghost" onclick="closeCfgModal()">取消</button>
+            </div>
+            <div id="cfgTestResult" style="margin-top:0.6rem;font-size:0.8rem;"></div>
+            <div id="cfgSavedInfo" style="margin-top:0.6rem;font-size:0.75rem;color:#88aaba;"></div>
+            <div style="margin-top:0.6rem;font-size:0.75rem;color:#88aaba;line-height:1.6;">
+                <b>常见问题</b>：<br>
+                • OpenAI 官方 / 大多数中转站 <b>不支持浏览器直连</b>（被 CORS 拦截）。推荐用 <b>DeepSeek / Moonshot / 通义千问 / 智谱 GLM</b>，这四家支持浏览器调用。<br>
+                • Key 仅存本机 localStorage，无后端中转。<br>
+                • 「测试连接」按钮会发最小请求验证 Key 是否可用，不必先填择校表单。
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 真题模拟弹窗 -->
+<div class="modal-mask" id="paperModal" onclick="if(event.target===this)closePaper()">
+    <div class="modal-container" style="max-width:780px;max-height:90vh;overflow-y:auto;">
+        <button class="modal-close" onclick="closePaper()" style="position:absolute;right:1.2rem;top:1rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#88aaba;">×</button>
+        <div id="paperContent"></div>
+    </div>
+</div>
+
+<style>
+.paper-head { padding: 0.5rem 0 1rem; border-bottom: 1px dashed #d0e0ea; margin-bottom: 1.2rem; }
+.paper-head h2 { margin: 0 0 0.4rem; color: #1a3a52; font-size: 1.4rem; }
+.paper-meta { color: #88aaba; font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.paper-meta span { background: #f0f7fb; padding: 0.18rem 0.6rem; border-radius: 10px; }
+.paper-notice { margin-top: 0.7rem; padding: 0.5rem 0.8rem; background: #fff8e1; border-left: 3px solid #ffc107; border-radius: 6px; color: #7a5c00; font-size: 0.88rem; }
+.paper-item { margin: 1rem 0; padding: 1rem; background: #f7fafc; border-radius: 12px; border-left: 4px solid #4a8fbf; }
+.paper-item .qtype { display: inline-block; font-size: 0.75rem; background: #4a8fbf; color: white; padding: 0.15rem 0.6rem; border-radius: 8px; margin-bottom: 0.4rem; font-weight: 600; }
+.paper-item .qtext { font-weight: 600; color: #1a3a52; margin: 0.3rem 0 0.6rem; line-height: 1.5; }
+.paper-item .atext { color: #3a4a52; line-height: 1.7; font-size: 0.92rem; white-space: pre-wrap; }
+.paper-tip { margin-top: 1.4rem; padding: 0.7rem 1rem; background: linear-gradient(90deg, #e6f4ff, #f0f7fb); border-radius: 10px; font-size: 0.82rem; color: #5a7a8a; }
+.paper-tip b { color: #1a3a52; }
+
+/* ===== 今日热点模块 ===== */
+.hot-bar {
+    margin: 1.4rem 0 0.6rem;
+    display: flex; align-items: center; gap: 0.6rem;
+    flex-wrap: wrap;
+}
+.hot-bar h3 { margin: 0; color: #1f6e8c; font-size: 1.05rem; }
+.hot-bar .src { font-size: 0.72rem; color: #8ba9bb; }
+.hot-bar button.refresh {
+    margin-left: auto; padding: 0.3rem 0.9rem; border: 1px solid #2c9e6e;
+    background: #fff; color: #2c9e6e; border-radius: 20px; font-size: 0.78rem;
+    cursor: pointer; transition: all .2s;
+}
+.hot-bar button.refresh:hover { background: #2c9e6e; color: #fff; }
+
+.hot-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0.9rem;
+    margin-bottom: 1.2rem;
+}
+@media (max-width: 1000px) { .hot-grid { grid-template-columns: 1fr 1fr; } .hot-card.daily { grid-column: span 2; } }
+@media (max-width: 700px)  { .hot-grid { grid-template-columns: 1fr; } .hot-card.daily { grid-column: span 1; } }
+
+.hot-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f4f9fc 100%);
+    border: 1px solid #d8e8f0; border-radius: 14px;
+    padding: 0.9rem 1rem; box-shadow: 0 2px 8px rgba(31, 110, 140, .05);
+    min-height: 200px; position: relative; overflow: hidden;
+}
+.hot-card h4 { margin: 0 0 0.6rem; font-size: 0.92rem; color: #1a3a52; display: flex; align-items: center; gap: 0.4rem; }
+.hot-card h4 .badge { font-size: 0.65rem; padding: 1px 7px; border-radius: 8px; background: #e6f4ff; color: #1f6e8c; }
+.hot-card .poem { font-size: 0.78rem; color: #5a7a8a; font-style: italic; padding: 0.4rem 0.6rem; background: #f0f7fb; border-radius: 8px; margin-bottom: 0.5rem; }
+.hot-card ol { padding-left: 1.2rem; margin: 0; font-size: 0.82rem; color: #2c4a5a; line-height: 1.55; max-height: 260px; overflow-y: auto; }
+.hot-card ol li { margin-bottom: 0.3rem; cursor: pointer; }
+.hot-card ol li:hover { color: #1f6e8c; }
+.hot-card ol::-webkit-scrollbar { width: 4px; }
+.hot-card ol::-webkit-scrollbar-thumb { background: #b8d4e0; border-radius: 2px; }
+.hot-card .status { font-size: 0.72rem; color: #8ba9bb; margin-top: 0.5rem; text-align: right; }
+.hot-card .status.error { color: #c0392b; }
+.hot-card .empty { color: #b0c4cc; text-align: center; padding: 2.5rem 0; font-size: 0.85rem; }
+
+/* 热点模态框 */
+.hot-modal-mask { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 9999; display: none; align-items: center; justify-content: center; }
+.hot-modal-mask.active { display: flex; }
+.hot-modal {
+    background: #fff; border-radius: 16px; max-width: 640px; width: 90%;
+    max-height: 80vh; overflow-y: auto; padding: 1.6rem 1.8rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+.hot-modal h2 { margin: 0 0 0.6rem; color: #1a3a52; font-size: 1.15rem; }
+.hot-modal .meta { color: #8ba9bb; font-size: 0.78rem; margin-bottom: 1rem; }
+.hot-modal .body { white-space: pre-wrap; font-size: 0.92rem; line-height: 1.85; color: #2c4a5a; }
+.hot-modal .close-btn { background: #1f6e8c; color: white; border: none; padding: 0.55rem 1.5rem; border-radius: 60px; font-weight: 600; cursor: pointer; margin-top: 1.2rem; display: block; margin-left: auto; }
+.hot-modal .fallback { background: #fff8e6; border: 1px solid #f5d97a; border-radius: 10px; padding: 0.9rem 1.1rem; font-size: 0.85rem; color: #8a6a1a; margin-top: 0.6rem; }
+.hot-modal .fallback code { background: #f5e9c4; padding: 1px 6px; border-radius: 4px; font-size: 0.82rem; }
+</style>
+
+<script>
+async function showPaper(id) {
+    const u = universities.find(x => x.id === id);
+    const title = u ? u.name : id;
+
+    // 先显示 loading，避免空白等待
+    document.getElementById('paperContent').innerHTML = `
+        <div class="paper-head">
+            <h2>📝 ${title} · 权威真题模拟</h2>
+            <div class="paper-meta"><span>📚 正在从数据库拉取最权威一套真题…</span></div>
+        </div>
+        <div style="text-align:center;padding:2rem;color:#88aaba;"><i class="fas fa-spinner fa-spin"></i> 加载中</div>
+    `;
+    document.getElementById('paperModal').classList.add('active');
+
+    let paper = null, src = '官方真题集', year = '近年', notice = '';
+
+    // 1) 优先从后端 API 拉取该校真题
+    try {
+        const resp = await fetch(`/api/universities/${encodeURIComponent(id)}`);
+        if (resp.ok) {
+            const data = await resp.json();
+            if (data.exams && data.exams.length) {
+                paper = data.exams;
+                src = data.exams[0].src || src;
+                year = data.exams[0].year || year;
+                notice = data.exams[0].notice || notice;
+            }
+        }
+    } catch (e) {
+        console.error('拉取真题失败，准备回退到本地静态数据', e);
+    }
+
+    // 2) 后端失败或为空，则回退到本地 paper_data.js
+    if (!paper && typeof window.PAPER_DATA !== 'undefined' && window.PAPER_DATA[id]) {
+        const p = window.PAPER_DATA[id];
+        paper = (p.items || []).map(it => ({ type: it.type, question: it.q, answer: it.a }));
+        src = p.src || src;
+        year = p.year || year;
+        notice = p.notice || notice;
+    }
+
+    if (!paper || !paper.length) {
+        document.getElementById('paperContent').innerHTML = `
+            <div class="paper-head"><h2>📝 ${title}</h2></div>
+            <div style="padding:2rem;color:#c0392b;">⚠️ 该校暂无真题数据</div>
+        `;
+        return;
+    }
+
+    const items = paper.map((it, i) => `
+        <div class="paper-item">
+            <span class="qtype">${i+1}. ${it.type}</span>
+            <div class="qtext">${it.question || it.q}</div>
+            <div class="atext">${it.answer || it.a}</div>
+        </div>
+    `).join('');
+
+    document.getElementById('paperContent').innerHTML = `
+        <div class="paper-head">
+            <h2>📝 ${title} · 权威真题模拟</h2>
+            <div class="paper-meta">
+                <span>📚 ${src}</span>
+                <span>📅 ${year}</span>
+            </div>
+            ${notice ? `<div class="paper-notice">⚠️ <b>命题特点：</b>${notice}</div>` : ''}
+        </div>
+        ${items}
+        <div class="paper-tip">
+            💡 <b>使用提示：</b>本套题为该院校研究生院公开真题 / 权威机构汇编，命题风格与高频考点已标注。建议先限时闭卷作答（名词解释 5 分钟 / 简答 15 分钟 / 论述 30 分钟 / 实务 25 分钟），再对照答案反思薄弱点。
+        </div>
+    `;
+    document.getElementById('paperModal').classList.add('active');
+}
+function closePaper() {
+    document.getElementById('paperModal').classList.remove('active');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePaper(); close60s(); } });
+
+/* ============== 今日热点（vikiboss/60s） ============== */
+const HOT_ENDPOINTS = {
+    daily: [
+        'http://localhost:4399/v2/60s?encoding=text',          // 本地 Docker 容器优先
+        'https://60s-api.viki.moe/v2/60s?encoding=text',       // 公共实例兜底
+        'https://60s-api.viki.moe/v2/60s'                       // 公共实例 JSON 兜底
+    ],
+    weibo: [
+        'http://localhost:4399/v2/weibo',
+        'https://60s-api.viki.moe/v2/weibo'
+    ],
+    zhihu: [
+        'http://localhost:4399/v2/zhihu',
+        'https://60s-api.viki.moe/v2/zhihu'
+    ]
+};
+
+// 60s 文本格式解析：1. 标题  / 2. xxx ...
+function parse60sText(text) {
+    if (!text) return { poem: '', news: [] };
+    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    let poem = '';
+    const news = [];
+    for (const line of lines) {
+        const m = line.match(/^【微语】(.+)$/);
+        if (m) { poem = m[1].trim(); continue; }
+        const n = line.match(/^\d+[.、]\s*(.+)$/);
+        if (n) news.push(n[1].trim());
+    }
+    return { poem, news };
+}
+
+async function fetchWithFallback(urls, type = 'text', timeout = 6000) {
+    for (const url of urls) {
+        try {
+            const ctrl = new AbortController();
+            const tid = setTimeout(() => ctrl.abort(), timeout);
+            const resp = await fetch(url, { signal: ctrl.signal });
+            clearTimeout(tid);
+            if (!resp.ok) continue;
+            return type === 'json' ? await resp.json() : await resp.text();
+        } catch (e) { /* 试下一个 */ }
+    }
+    throw new Error('all-fail');
+}
+
+function renderHotList(target, items, onClick) {
+    if (!items || !items.length) { target.innerHTML = '<div class="empty">暂无数据</div>'; return; }
+    target.innerHTML = '<ol>' + items.slice(0, 15).map(it => {
+        const text = typeof it === 'string' ? it : (it.title || it.word || it.name || JSON.stringify(it));
+        return `<li>${text.replace(/</g, '&lt;')}</li>`;
+    }).join('') + '</ol>';
+    if (onClick) {
+        target.querySelectorAll('li').forEach(li => {
+            li.addEventListener('click', () => onClick(li.textContent));
+        });
+    }
+}
+
+function setCardStatus(card, text, isError) {
+    const el = card.querySelector('.status');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle('error', !!isError);
+}
+
+async function load60s() {
+    // === 1. 今日要闻 ===
+    const dailyCard = document.querySelector('.hot-card.daily');
+    const dailyList = dailyCard.querySelector('ol, .empty');
+    const poemBox = dailyCard.querySelector('.poem');
+    setCardStatus(dailyCard, '加载中…');
+    try {
+        // 先尝试 text，再试 JSON
+        let data;
+        try {
+            const text = await fetchWithFallback(HOT_ENDPOINTS.daily, 'text');
+            const parsed = parse60sText(text);
+            data = { poem: parsed.poem, news: parsed.news, source: 'text' };
+            if (!parsed.news.length) throw new Error('no-news');
+        } catch {
+            const json = await fetchWithFallback(['http://localhost:4399/v2/60s', 'https://60s-api.viki.moe/v2/60s'], 'json');
+            data = { poem: json.poem || json.data?.poem || '', news: json.news || json.data?.news || [], source: 'json' };
+        }
+        poemBox.textContent = data.poem ? '【微语】' + data.poem : '';
+        poemBox.style.display = data.poem ? 'block' : 'none';
+        renderHotList(dailyList, data.news, open60sModal);
+        setCardStatus(dailyCard, '✓ 数据源: vikiboss/60s · ' + (data.source === 'text' ? 'text 格式' : 'json 格式'));
+    } catch {
+        dailyList.innerHTML = '<div class="empty">⚠️ 60s 服务暂不可达</div>';
+        poemBox.style.display = 'none';
+        setCardStatus(dailyCard, '✗ 本地 4399 与公共实例均失败', true);
+    }
+
+    // === 2. 微博热搜 ===
+    const wbCard = document.querySelector('.hot-card.weibo');
+    const wbList = wbCard.querySelector('ol, .empty');
+    setCardStatus(wbCard, '加载中…');
+    try {
+        const data = await fetchWithFallback(HOT_ENDPOINTS.weibo, 'json');
+        const list = Array.isArray(data) ? data : (data.data || data.list || []);
+        renderHotList(wbList, list, open60sModal);
+        setCardStatus(wbCard, '✓ 微博热搜 · ' + list.length + ' 条');
+    } catch {
+        wbList.innerHTML = '<div class="empty">⚠️ 微博热榜暂不可达</div>';
+        setCardStatus(wbCard, '✗ 拉取失败', true);
+    }
+
+    // === 3. 知乎热榜 ===
+    const zhCard = document.querySelector('.hot-card.zhihu');
+    const zhList = zhCard.querySelector('ol, .empty');
+    setCardStatus(zhCard, '加载中…');
+    try {
+        const data = await fetchWithFallback(HOT_ENDPOINTS.zhihu, 'json');
+        const list = Array.isArray(data) ? data : (data.data || data.list || []);
+        renderHotList(zhList, list, open60sModal);
+        setCardStatus(zhCard, '✓ 知乎热榜 · ' + list.length + ' 条');
+    } catch {
+        zhList.innerHTML = '<div class="empty">⚠️ 知乎热榜暂不可达</div>';
+        setCardStatus(zhCard, '✗ 拉取失败', true);
+    }
+}
+
+function open60sModal(title) {
+    const mask = document.getElementById('hotModal');
+    document.getElementById('hotModalTitle').textContent = '🔥 ' + title;
+    document.getElementById('hotModalMeta').textContent = '来源: 60s API / 微博 / 知乎 · ' + new Date().toLocaleString('zh-CN');
+    document.getElementById('hotModalBody').textContent =
+        '【写作提示】\n这条热点可作为「新闻传播」类考研案例素材。建议从以下角度切入：\n\n1. 议题属性（争议性 / 情绪性 / 公共性）\n2. 传播主体（媒体 / KOL / 平台 / 网民）\n3. 传播渠道与周期（首发 → 发酵 → 峰值 → 长尾）\n4. 受众反应与话语框架（主流 / 民间 / 情绪极化）\n5. 与新传理论的对应议程设置 / 沉默的螺旋 / 框架理论 / 风险社会 等\n\n请限时 8 分钟列提纲，作为实务题 / 论述题训练。';
+    document.getElementById('hotModalFallback').innerHTML =
+        '💡 若要对接真实 60s 服务，请在本机执行：<br><code>docker run -d --name 60s -p 4399:4399 vikiboss/60s:latest</code><br>或调用公共实例 <code>https://60s-api.viki.moe</code>';
+    mask.classList.add('active');
+}
+function close60s() { document.getElementById('hotModal').classList.remove('active'); }
+
+// 页面加载完自动拉取
+window.addEventListener('DOMContentLoaded', () => {
+    if (document.getElementById('hotSection')) load60s();
+});
+</script>
+
+<!-- 今日热点卡片区 -->
+<div id="hotSection" class="hot-section" style="max-width:1400px;margin:1.4rem auto;padding:0 1.4rem;">
+    <div class="hot-bar">
+        <h3>📡 今日热点</h3>
+        <span class="src">数据源：vikiboss/60s · 自动抓取微博 / 知乎 / 每日要闻</span>
+        <button class="refresh" onclick="load60s()">🔄 刷新</button>
+    </div>
+    <div class="hot-grid">
+        <div class="hot-card daily">
+            <h4>🗞 每日 60 秒 <span class="badge">60s API</span></h4>
+            <div class="poem" style="display:none"></div>
+            <ol></ol>
+            <div class="status">就绪</div>
+        </div>
+        <div class="hot-card weibo">
+            <h4>📱 微博热搜 <span class="badge">weibo</span></h4>
+            <ol></ol>
+            <div class="status">就绪</div>
+        </div>
+        <div class="hot-card zhihu">
+            <h4>💡 知乎热榜 <span class="badge">zhihu</span></h4>
+            <ol></ol>
+            <div class="status">就绪</div>
+        </div>
+    </div>
+</div>
+
+<!-- 热点详情模态框 -->
+<div id="hotModal" class="hot-modal-mask" onclick="if(event.target===this)close60s()">
+    <div class="hot-modal" onclick="event.stopPropagation()">
+        <h2 id="hotModalTitle">热点详情</h2>
+        <div class="meta" id="hotModalMeta"></div>
+        <div class="body" id="hotModalBody"></div>
+        <div class="fallback" id="hotModalFallback"></div>
+        <button class="close-btn" onclick="close60s()">关闭（ESC）</button>
+    </div>
+</div>
+    <script src="auth.js"></script>
+</body>
+</html>
+

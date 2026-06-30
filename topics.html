@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专题突破 | 发呆大王ww · 新传考研</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f4f7fc; color: #1e2f3e; padding-bottom: 3rem; }
+        .app-container { max-width: 1400px; margin: 0 auto; padding: 1.5rem 2rem; }
+
+        .topnav { display: flex; justify-content: space-between; align-items: center;
+            background: white; border-radius: 24px; padding: 0.8rem 1.4rem;
+            margin-bottom: 1.6rem; box-shadow: 0 4px 14px rgba(31,110,140,0.06);
+            border: 1px solid #e2edf2; flex-wrap: wrap; gap: 12px; }
+        .nav-logo { font-size: 1.15rem; font-weight: 800; color: transparent;
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            background-clip: text; -webkit-background-clip: text;
+            display: inline-flex; align-items: center; gap: 8px; }
+        .nav-logo i { color: #2c9e6e; background: none; -webkit-text-fill-color: initial; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+        .nav-item { padding: 0.45rem 0.85rem; border-radius: 30px; font-size: 0.82rem;
+            font-weight: 600; color: #4a6878; transition: 0.15s;
+            display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .nav-item:hover { background: #eef6f9; color: #1f6e8c; }
+        .nav-item.active { background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            color: white; box-shadow: 0 4px 10px rgba(31,110,140,0.25); }
+        .nav-cta { background: #fff7e5; color: #b9761e !important; }
+        .nav-cta:hover { background: #ffe9b8; color: #b9761e !important; }
+        .nav-hamburger { display: none; background: none; border: none; font-size: 1.2rem; color: #1f6e8c; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links { display: none; width: 100%; flex-direction: column; }
+            .nav-links.open { display: flex; }
+            .nav-hamburger { display: inline-block; }
+        }
+
+        .page-header {
+            background: white; border-radius: 28px; padding: 1.8rem 2rem;
+            margin-bottom: 1.5rem; border: 1px solid #e2edf2;
+        }
+        .page-header h1 { font-size: 1.7rem; color: #1f6e8c; font-weight: 800; }
+        .page-header p { color: #5a7b8c; font-size: 0.9rem; margin-top: 4px; }
+
+        /* 主题图谱 */
+        .mind-area {
+            display: grid; grid-template-columns: 280px 1fr; gap: 1.5rem;
+        }
+        .topic-list {
+            background: white; border-radius: 22px; padding: 1.2rem 1.4rem;
+            border: 1px solid #e2edf2; max-height: 80vh; overflow-y: auto;
+            position: sticky; top: 1rem;
+        }
+        .topic-list h3 {
+            font-size: 0.95rem; color: #1f6e8c; margin-bottom: 0.8rem;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .topic-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 0.6rem 0.8rem; border-radius: 14px;
+            cursor: pointer; transition: 0.15s; font-size: 0.85rem;
+            color: #4a6878; font-weight: 500;
+        }
+        .topic-item:hover { background: #eef6f9; }
+        .topic-item.active {
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e); color: white;
+            box-shadow: 0 4px 10px rgba(31,110,140,0.2);
+        }
+        .topic-item .ti-icon {
+            width: 28px; height: 28px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; flex-shrink: 0;
+        }
+        .topic-item .ti-progress {
+            margin-left: auto; font-size: 0.7rem; opacity: 0.85;
+            background: rgba(255,255,255,0.2); padding: 1px 8px; border-radius: 20px;
+        }
+        .topic-item:not(.active) .ti-progress { background: #eaf4f9; color: #1f6e8c; opacity: 1; }
+
+        /* 专题内容区 */
+        .topic-content {
+            background: white; border-radius: 22px; padding: 1.6rem 1.8rem;
+            border: 1px solid #e2edf2;
+        }
+        .topic-head {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            flex-wrap: wrap; gap: 1rem; margin-bottom: 1.4rem;
+            padding-bottom: 1.2rem; border-bottom: 2px solid #e2edf2;
+        }
+        .topic-title-area h2 {
+            color: #1f6e8c; font-size: 1.6rem; margin-bottom: 0.3rem;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .topic-title-area p { color: #5a7b8c; font-size: 0.88rem; }
+        .topic-stats { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+        .ts-item {
+            text-align: center; padding: 0 1rem;
+            border-left: 1px solid #e2edf2;
+        }
+        .ts-item:first-child { border-left: none; }
+        .ts-item strong { display: block; font-size: 1.3rem; color: #1f6e8c; }
+        .ts-item small { font-size: 0.7rem; color: #88aaba; }
+
+        /* 内容卡片 */
+        .content-block {
+            background: #fafeff; border-radius: 18px; padding: 1.2rem 1.4rem;
+            margin-bottom: 1rem; border-left: 4px solid #1f6e8c;
+        }
+        .content-block h4 {
+            color: #1f6e8c; margin-bottom: 0.6rem;
+            display: flex; align-items: center; gap: 8px; font-size: 1rem;
+        }
+        .content-block p, .content-block li {
+            color: #4a6878; font-size: 0.88rem; line-height: 1.7;
+        }
+        .content-block ul { padding-left: 1.4rem; margin-top: 0.4rem; }
+        .content-block.case { border-left-color: #e67e22; background: #fffaf2; }
+        .content-block.case h4 { color: #e67e22; }
+        .content-block.method { border-left-color: #6a4c93; background: #f9f5fc; }
+        .content-block.method h4 { color: #6a4c93; }
+
+        /* 关键词云 */
+        .keyword-cloud {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.6rem;
+        }
+        .kw {
+            background: #eaf4f9; padding: 0.3rem 0.9rem; border-radius: 30px;
+            font-size: 0.78rem; color: #1f6e8c; font-weight: 500;
+            cursor: pointer; transition: 0.15s;
+        }
+        .kw:hover { background: #1f6e8c; color: white; }
+
+        /* 笔记区 */
+        .note-area {
+            background: #fff7e5; border-radius: 14px; padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+        }
+        .note-area textarea {
+            width: 100%; min-height: 60px; border: none; background: transparent;
+            font-family: inherit; font-size: 0.85rem; resize: vertical; outline: none;
+            color: #4a6878;
+        }
+        .note-area .save-hint { font-size: 0.7rem; color: #b9761e; margin-top: 4px; }
+
+        /* 题目推荐 */
+        .quiz-recommend {
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            border-radius: 18px; padding: 1.2rem 1.4rem; color: white;
+            margin-top: 1rem;
+        }
+        .quiz-recommend h4 { display: flex; align-items: center; gap: 8px; margin-bottom: 0.6rem; }
+        .quiz-recommend p { font-size: 0.85rem; opacity: 0.95; line-height: 1.6; }
+        .quiz-recommend .qr-btn {
+            background: white; color: #1f6e8c; border: none;
+            padding: 0.4rem 1rem; border-radius: 30px; font-size: 0.78rem;
+            font-weight: 600; cursor: pointer; margin-top: 0.5rem;
+        }
+
+        footer { text-align: center; margin-top: 2rem; font-size: 0.75rem; color: #8ba9bb; }
+
+        @media (max-width: 1000px) { .mind-area { grid-template-columns: 1fr; } .topic-list { position: static; max-height: none; } }
+    </style>
+</head>
+<body>
+<div class="app-container">
+
+    <nav class="topnav">
+        <a href="Index.html" class="nav-logo"><i class="fas fa-brain"></i> 发呆大王ww</a>
+        <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+        <div class="nav-links">
+            <a href="Index.html" class="nav-item"><i class="fas fa-house"></i> 首页</a>
+            <a href="hub.html" class="nav-item"><i class="fas fa-compass"></i> 学习中心</a>
+            <a href="timeline.html" class="nav-item"><i class="fas fa-route"></i> 时间规划</a>
+            <a href="universities.html" class="nav-item"><i class="fas fa-graduation-cap"></i> 院校库</a>
+            <a href="topics.html" class="nav-item active"><i class="fas fa-bookmark"></i> 专题突破</a>
+            <a href="exams.html" class="nav-item"><i class="fas fa-file-lines"></i> 真题库</a>
+            <a href="hotspot.html" class="nav-item"><i class="fas fa-fire"></i> 热点雷达</a>
+            <a href="community.html" class="nav-item"><i class="fas fa-users"></i> 学习社区</a>
+            <a href="kaoyan.html" class="nav-item nav-cta"><i class="fas fa-rocket"></i> 学习舱</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>📚 专题突破 · 8 大核心模块</h1>
+        <p>从经典理论到前沿议题，每个专题配套核心考点、案例库、真题推荐、答题模板</p>
+    </div>
+
+    <div class="mind-area">
+        <!-- 左侧专题列表 -->
+        <div class="topic-list" id="topicList"></div>
+
+        <!-- 右侧内容 -->
+        <div class="topic-content" id="topicContent"></div>
+    </div>
+
+    <footer>📚 发呆大王ww · 专题内容整理自核心期刊与权威教材 · 笔记自动保存到本地</footer>
+</div>
+
+<script src="topics_data.js"></script>
+<script>
+    // ==================== 专题数据：优先后端 API，失败使用本地静态数据 ====================
+    let topics = [];
+
+    function normalizeTopic(r) {
+        return {
+            id: r.id,
+            name: r.name,
+            icon: r.icon || '',
+            color: r.color || '',
+            bg: r.bg || '',
+            progress: r.progress || 0,
+            sub: r.subtitle || '',
+            core: r.core || [],
+            keywords: r.keywords || [],
+            cases: r.cases || [],
+            method: r.method || [],
+            recommend: r.recommend || '',
+            reading: r.reading || []
+        };
+    }
+
+    function loadStaticTopics() {
+        if (typeof window.STATIC_TOPICS !== 'undefined' && window.STATIC_TOPICS.length) {
+            topics = window.STATIC_TOPICS.map(normalizeTopic);
+            renderList();
+            const params = new URLSearchParams(window.location.search);
+            const targetId = parseInt(params.get('id'), 10);
+            if (targetId) {
+                const idx = topics.findIndex(t => t.id === targetId);
+                if (idx >= 0) currentTopic = idx;
+            }
+            renderContent();
+            console.log('已回退到本地静态专题数据，共', topics.length, '个');
+        } else {
+            document.getElementById('topicContent').innerHTML = '<div style="text-align:center;padding:2rem;color:#c0392b;">⚠️ 数据库连接失败，且未找到本地静态数据</div>';
+        }
+    }
+
+    async function loadTopics() {
+        try {
+            const resp = await fetch('/api/topics');
+            const json = await resp.json();
+            topics = (json.data || []).map(normalizeTopic);
+            renderList();
+            // 支持 URL ?id=3 直接定位
+            const params = new URLSearchParams(window.location.search);
+            const targetId = parseInt(params.get('id'), 10);
+            if (targetId) {
+                const idx = topics.findIndex(t => t.id === targetId);
+                if (idx >= 0) currentTopic = idx;
+            }
+            renderContent();
+        } catch (err) {
+            console.error('加载专题失败，回退到本地静态数据', err);
+            loadStaticTopics();
+        }
+    }
+
+    loadTopics();
+
+
+
+
+    let currentTopic = 0;
+    let notes = JSON.parse(localStorage.getItem('topic_notes') || '{}');
+
+    function renderList() {
+        const html = topics.map((t, i) => `
+            <div class="topic-item ${i===currentTopic?'active':''}" onclick="switchTopic(${i})">
+                <div class="ti-icon" style="background:${i===currentTopic?'rgba(255,255,255,0.25)':t.bg};color:${i===currentTopic?'white':t.color}">
+                    <i class="fas ${t.icon}"></i>
+                </div>
+                <div>
+                    <div>${t.name}</div>
+                </div>
+                <div style="margin-left:auto;display:flex;align-items:center;gap:8px;">
+                    <div class="ti-progress">${t.progress}%</div>
+                    <a href="topic-detail.html?id=${t.id}" title="查看详情"
+                       style="font-size:0.7rem;padding:2px 8px;border-radius:12px;background:${i===currentTopic?'rgba(255,255,255,0.2)':'#eaf4f9'};color:${i===currentTopic?'#fff':'#1f6e8c'};text-decoration:none;"
+                       onclick="event.stopPropagation();">详情</a>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('topicList').innerHTML = `
+            <h3><i class="fas fa-bookmark" style="color:#2c9e6e;"></i> 8 大专题</h3>
+            ${html}
+        `;
+    }
+
+    function renderContent() {
+        const t = topics[currentTopic];
+        const noteKey = 'topic-' + t.id;
+        const noteText = notes[noteKey] || '';
+
+        const html = `
+            <div class="topic-head">
+                <div class="topic-title-area">
+                    <h2 style="color:${t.color}"><i class="fas ${t.icon}"></i> ${t.name}</h2>
+                    <p>${t.sub}</p>
+                </div>
+                <div class="topic-stats">
+                    <div class="ts-item"><strong>${t.core.length}</strong><small>核心模块</small></div>
+                    <div class="ts-item"><strong>${t.keywords.length}</strong><small>关键词</small></div>
+                    <div class="ts-item"><strong>${t.progress}%</strong><small>掌握度</small></div>
+                </div>
+            </div>
+
+            ${t.core.map(c => `
+                <div class="content-block">
+                    <h4>${c.title}</h4>
+                    <p>${c.content}</p>
+                </div>
+            `).join('')}
+
+            ${t.cases.map(c => `
+                <div class="content-block case">
+                    <h4>${c.title}</h4>
+                    <p>${c.content}</p>
+                </div>
+            `).join('')}
+
+            ${t.method.map(c => `
+                <div class="content-block method">
+                    <h4>${c.title}</h4>
+                    <p>${c.content}</p>
+                </div>
+            `).join('')}
+
+            <div class="content-block" style="border-left-color:#2c9e6e;">
+                <h4>🔑 关键词云</h4>
+                <div class="keyword-cloud">
+                    ${t.keywords.map(k => `<span class="kw" onclick="alert('🔍 ${k}\\n\\n相关真题：${t.recommend}')">${k}</span>`).join('')}
+                </div>
+            </div>
+
+            <div class="note-area">
+                <strong style="color:#b9761e;font-size:0.8rem;"><i class="fas fa-pen"></i> 我的笔记</strong>
+                <textarea id="noteTextarea" placeholder="在这里记录你的复习心得…">${noteText}</textarea>
+                <div class="save-hint">💡 自动保存到本地浏览器</div>
+            </div>
+
+            <div class="quiz-recommend">
+                <h4><i class="fas fa-lightbulb"></i> 配套真题</h4>
+                <p>${t.recommend}</p>
+                <button class="qr-btn" onclick="window.location.href='exams.html'">前往真题库 →</button>
+            </div>
+
+            ${t.reading && t.reading.length ? `
+            <div class="content-block" style="border-left-color:#e67e22;">
+                <h4>📚 必读书单</h4>
+                <ul style="margin:0.5rem 0 0 1.4rem;line-height:1.9;color:#4a6878;">
+                    ${t.reading.map(r => '<li>'+r+'</li>').join('')}
+                </ul>
+            </div>
+            ` : ''}
+        `;
+        document.getElementById('topicContent').innerHTML = html;
+
+        // 绑定笔记
+        const ta = document.getElementById('noteTextarea');
+        if (ta) {
+            ta.addEventListener('input', (e) => {
+                notes[noteKey] = e.target.value;
+                localStorage.setItem('topic_notes', JSON.stringify(notes));
+            });
+        }
+    }
+
+    function switchTopic(i) {
+        currentTopic = i;
+        renderList();
+        renderContent();
+    }
+</script>
+    <script src="auth.js"></script>
+</body>
+</html>

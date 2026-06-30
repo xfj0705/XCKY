@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习中心 | 发呆大王ww · 新传考研</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f4f7fc; color: #1e2f3e; padding-bottom: 3rem; }
+        .app-container { max-width: 1400px; margin: 0 auto; padding: 1.5rem 2rem; }
+
+        /* 顶部导航 */
+        .topnav {
+            display: flex; justify-content: space-between; align-items: center;
+            background: white; border-radius: 24px; padding: 0.8rem 1.4rem;
+            margin-bottom: 1.6rem; box-shadow: 0 4px 14px rgba(31,110,140,0.06);
+            border: 1px solid #e2edf2; flex-wrap: wrap; gap: 12px;
+        }
+        .nav-logo {
+            font-size: 1.15rem; font-weight: 800; color: transparent;
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            background-clip: text; -webkit-background-clip: text;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .nav-logo i { color: #2c9e6e; background: none; -webkit-text-fill-color: initial; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+        .nav-item {
+            padding: 0.45rem 0.85rem; border-radius: 30px; font-size: 0.82rem;
+            font-weight: 600; color: #4a6878; transition: 0.15s;
+            display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+        }
+        .nav-item:hover { background: #eef6f9; color: #1f6e8c; }
+        .nav-item.active {
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            color: white; box-shadow: 0 4px 10px rgba(31,110,140,0.25);
+        }
+        .nav-cta { background: #fff7e5; color: #b9761e !important; }
+        .nav-cta:hover { background: #ffe9b8; color: #b9761e !important; }
+        .nav-hamburger { display: none; background: none; border: none; font-size: 1.2rem; color: #1f6e8c; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links { display: none; width: 100%; flex-direction: column; }
+            .nav-links.open { display: flex; }
+            .nav-hamburger { display: inline-block; }
+        }
+
+        /* 头部欢迎区 */
+        .welcome {
+            background: linear-gradient(135deg, #1f6e8c 0%, #2c9e6e 100%);
+            border-radius: 28px; padding: 2.5rem 2rem; color: white;
+            margin-bottom: 2rem; position: relative; overflow: hidden;
+        }
+        .welcome::before {
+            content: ''; position: absolute; top: -50%; right: -10%;
+            width: 400px; height: 400px; background: rgba(255,255,255,0.08);
+            border-radius: 50%; pointer-events: none;
+        }
+        .welcome h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .welcome p { font-size: 1rem; opacity: 0.9; }
+        .welcome-meta {
+            display: flex; gap: 1.2rem; margin-top: 1.5rem; flex-wrap: wrap;
+        }
+        .welcome-stat {
+            background: rgba(255,255,255,0.18); padding: 0.7rem 1.2rem;
+            border-radius: 60px; font-size: 0.85rem; font-weight: 600;
+            backdrop-filter: blur(8px);
+        }
+        .welcome-stat i { margin-right: 6px; }
+
+        /* 卡片网格 */
+        .section-title {
+            font-size: 1.4rem; font-weight: 700; color: #194a5c;
+            margin-bottom: 1.2rem; display: flex; align-items: center; gap: 10px;
+        }
+        .hub-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem; margin-bottom: 2.5rem;
+        }
+        .hub-card {
+            background: white; border-radius: 24px; padding: 1.8rem;
+            border: 1px solid #e2edf2; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+            transition: 0.2s; cursor: pointer; position: relative; overflow: hidden;
+            display: block; color: inherit;
+        }
+        .hub-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 30px -10px rgba(31,110,140,0.2);
+        }
+        .hub-card .icon-wrap {
+            width: 56px; height: 56px; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; margin-bottom: 1rem;
+        }
+        .hub-card h3 { font-size: 1.2rem; color: #1f6e8c; margin-bottom: 0.5rem; }
+        .hub-card p { font-size: 0.85rem; color: #5a7b8c; line-height: 1.6; margin-bottom: 1rem; }
+        .hub-card .arrow {
+            font-size: 0.78rem; font-weight: 600; color: #2c9e6e;
+            display: inline-flex; align-items: center; gap: 4px;
+        }
+        .hub-card .arrow i { transition: 0.2s; }
+        .hub-card:hover .arrow i { transform: translateX(4px); }
+
+        .c-blue { background: #e3f0f6; color: #1f6e8c; }
+        .c-green { background: #e3f6ec; color: #2c9e6e; }
+        .c-orange { background: #feeee0; color: #e67e22; }
+        .c-purple { background: #ece6f6; color: #6a4c93; }
+        .c-pink { background: #fbe3ed; color: #c44569; }
+        .c-teal { background: #d9f0ec; color: #0a7c6e; }
+
+        /* 快捷任务面板 */
+        .quick-panel {
+            display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;
+        }
+        .panel-card {
+            background: white; border-radius: 24px; padding: 1.5rem 1.8rem;
+            border: 1px solid #e2edf2;
+        }
+        .task-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 0.7rem 0; border-bottom: 1px dashed #e2edf2;
+        }
+        .task-item:last-child { border-bottom: none; }
+        .task-item input[type=checkbox] {
+            width: 20px; height: 20px; accent-color: #2c9e6e; cursor: pointer;
+        }
+        .task-item label { flex: 1; font-size: 0.9rem; cursor: pointer; }
+        .task-item .tag-mini {
+            font-size: 0.7rem; padding: 3px 10px; border-radius: 30px;
+            font-weight: 600;
+        }
+        .tag-mini.todo { background: #fff7e5; color: #b9761e; }
+        .tag-mini.doing { background: #e3f0f6; color: #1f6e8c; }
+        .tag-mini.done { background: #e3f6ec; color: #2c9e6e; }
+
+        .study-progress {
+            display: flex; align-items: center; gap: 1rem;
+            padding: 0.5rem 0;
+        }
+        .ring-progress {
+            position: relative; width: 110px; height: 110px;
+        }
+        .ring-progress svg { transform: rotate(-90deg); }
+        .ring-progress .ring-bg { fill: none; stroke: #dfebf0; stroke-width: 10; }
+        .ring-progress .ring-fg { fill: none; stroke: url(#ringGrad); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.5s; }
+        .ring-progress .ring-text {
+            position: absolute; inset: 0; display: flex;
+            align-items: center; justify-content: center;
+            flex-direction: column; font-weight: 800; color: #1f6e8c;
+        }
+        .ring-progress .ring-text small { font-size: 0.65rem; color: #6f9eb0; font-weight: 500; }
+        .progress-info { flex: 1; font-size: 0.85rem; }
+        .progress-info strong { color: #1f6e8c; font-size: 1.1rem; }
+        .progress-info .row { display: flex; justify-content: space-between; padding: 4px 0; }
+
+        footer { text-align: center; margin-top: 2rem; font-size: 0.75rem; color: #8ba9bb; }
+
+        @media (max-width: 1000px) {
+            .hub-grid { grid-template-columns: repeat(2, 1fr); }
+            .quick-panel { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .hub-grid { grid-template-columns: 1fr; }
+            .welcome h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+
+    <!-- 顶部导航 -->
+    <nav class="topnav">
+        <a href="Index.html" class="nav-logo"><i class="fas fa-brain"></i> 发呆大王ww</a>
+        <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+        <div class="nav-links">
+            <a href="Index.html" class="nav-item"><i class="fas fa-house"></i> 首页</a>
+            <a href="hub.html" class="nav-item active"><i class="fas fa-compass"></i> 学习中心</a>
+            <a href="timeline.html" class="nav-item"><i class="fas fa-route"></i> 时间规划</a>
+            <a href="universities.html" class="nav-item"><i class="fas fa-graduation-cap"></i> 院校库</a>
+            <a href="topics.html" class="nav-item"><i class="fas fa-bookmark"></i> 专题突破</a>
+            <a href="exams.html" class="nav-item"><i class="fas fa-file-lines"></i> 真题库</a>
+            <a href="hotspot.html" class="nav-item"><i class="fas fa-fire"></i> 热点雷达</a>
+            <a href="community.html" class="nav-item"><i class="fas fa-users"></i> 学习社区</a>
+            <a href="kaoyan.html" class="nav-item nav-cta"><i class="fas fa-rocket"></i> 学习舱</a>
+        </div>
+    </nav>
+
+    <!-- 欢迎区 -->
+    <div class="welcome">
+        <h1>👋 你好，<span id="hub-username" style="cursor:pointer;border-bottom:2px dashed rgba(255,255,255,0.5);" onclick="openHubModal()" title="点击修改信息">未来的传播学者</span></h1>
+        <p>从择校到上岸，每一个阶段都有专属攻略。点击下方模块开启你的新传考研之旅。</p>
+        <div class="welcome-meta">
+            <div class="welcome-stat" style="cursor:pointer;" onclick="openHubModal()" title="点击修改">
+                <i class="fas fa-calendar-day"></i> 距 <span id="hub-exam-year">2026</span> 考研 <span id="hub-countdown">--</span> 天
+            </div>
+            <div class="welcome-stat" style="cursor:pointer;" onclick="openHubModal()" title="点击修改">
+                <i class="fas fa-fire"></i> 连续学习 <span id="hub-streak">--</span> 天
+            </div>
+            <div class="welcome-stat" style="cursor:pointer;" onclick="openHubModal()" title="点击修改">
+                <i class="fas fa-bullseye"></i> 目标：<span id="hub-target">中国人民大学</span>
+            </div>
+            <div class="welcome-stat" style="cursor:pointer;background:rgba(255,255,255,0.28);" onclick="openHubModal()">
+                ✏️ 修改信息
+            </div>
+        </div>
+    </div>
+
+    <!-- 个人信息弹窗 -->
+    <div id="hubModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1000;align-items:center;justify-content:center;">
+        <div style="background:white;border-radius:24px;padding:2rem 2.4rem;width:380px;max-width:95vw;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+            <h3 style="color:#1f6e8c;margin-bottom:1.4rem;font-size:1.1rem;"><i class="fas fa-user-edit"></i> 个人备考信息</h3>
+            <label style="display:block;margin-bottom:1rem;">
+                <span style="font-size:0.82rem;color:#4a6878;font-weight:600;display:block;margin-bottom:4px;">📝 初试日期</span>
+                <input type="date" id="hub-inp-exam" style="width:100%;padding:0.6rem 0.8rem;border:1.5px solid #d0e4ed;border-radius:12px;font-size:0.9rem;outline:none;color:#1e2f3e;">
+            </label>
+            <label style="display:block;margin-bottom:1rem;">
+                <span style="font-size:0.82rem;color:#4a6878;font-weight:600;display:block;margin-bottom:4px;">🎯 目标院校</span>
+                <input type="text" id="hub-inp-target" placeholder="如：中国人民大学" style="width:100%;padding:0.6rem 0.8rem;border:1.5px solid #d0e4ed;border-radius:12px;font-size:0.9rem;outline:none;color:#1e2f3e;">
+            </label>
+            <label style="display:block;margin-bottom:1rem;">
+                <span style="font-size:0.82rem;color:#4a6878;font-weight:600;display:block;margin-bottom:4px;">🙋 称呼（展示在欢迎语）</span>
+                <input type="text" id="hub-inp-name" placeholder="如：未来的传播学者" style="width:100%;padding:0.6rem 0.8rem;border:1.5px solid #d0e4ed;border-radius:12px;font-size:0.9rem;outline:none;color:#1e2f3e;">
+            </label>
+            <label style="display:block;margin-bottom:1.4rem;">
+                <span style="font-size:0.82rem;color:#4a6878;font-weight:600;display:block;margin-bottom:4px;">🔥 连续学习天数</span>
+                <input type="number" id="hub-inp-streak" min="0" placeholder="0" style="width:100%;padding:0.6rem 0.8rem;border:1.5px solid #d0e4ed;border-radius:12px;font-size:0.9rem;outline:none;color:#1e2f3e;">
+            </label>
+            <div style="display:flex;gap:10px;">
+                <button onclick="saveHubInfo()" style="flex:1;padding:0.7rem;background:linear-gradient(135deg,#1f6e8c,#2c9e6e);color:white;border:none;border-radius:12px;font-weight:700;cursor:pointer;font-size:0.9rem;">保存</button>
+                <button onclick="closeHubModal()" style="flex:1;padding:0.7rem;background:#f0f4f8;color:#4a6878;border:none;border-radius:12px;font-weight:600;cursor:pointer;font-size:0.9rem;">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 六大功能模块 -->
+    <h2 class="section-title"><i class="fas fa-grid-2" style="color:#1f6e8c;"></i> 六大功能模块 · 一站式备考</h2>
+    <div class="hub-grid">
+        <a href="timeline.html" class="hub-card">
+            <div class="icon-wrap c-blue"><i class="fas fa-route"></i></div>
+            <h3>📅 时间规划</h3>
+            <p>3-12 月完整任务拆解，12 周冲刺计划，每日 checklist 自动同步进度。</p>
+            <span class="arrow">查看规划 <i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="universities.html" class="hub-card">
+            <div class="icon-wrap c-green"><i class="fas fa-graduation-cap"></i></div>
+            <h3>🎓 院校库</h3>
+            <p id="hub-uni-desc">新传院校深度对比：分数线、报录比、真题难度、参考书目一网打尽。</p>
+            <span class="arrow">开始择校 <i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="topics.html" class="hub-card">
+            <div class="icon-wrap c-orange"><i class="fas fa-bookmark"></i></div>
+            <h3>📚 专题突破</h3>
+            <p id="hub-topic-desc">核心专题系统化梳理：传播学、网传、马新观、媒融、研究方法等。</p>
+            <span class="arrow">深入专题 <i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="exams.html" class="hub-card">
+            <div class="icon-wrap c-purple"><i class="fas fa-file-lines"></i></div>
+            <h3>📝 真题库</h3>
+            <p id="hub-exam-desc">历年真题分类检索，每题配套破题思路和参考答案框架。</p>
+            <span class="arrow">进入题库 <i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="hotspot.html" class="hub-card">
+            <div class="icon-wrap c-pink"><i class="fas fa-fire"></i></div>
+            <h3>🔥 热点雷达</h3>
+            <p>每日更新新传热点话题 + 考点拆解 + 论据素材库，让论述题有话可说。</p>
+            <span class="arrow">查看热点 <i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="community.html" class="hub-card">
+            <div class="icon-wrap c-teal"><i class="fas fa-users"></i></div>
+            <h3>👥 学习社区</h3>
+            <p>研友打卡、提问答疑、心得分享，找到一起上岸的同行者。</p>
+            <span class="arrow">进入社区 <i class="fas fa-arrow-right"></i></span>
+        </a>
+    </div>
+
+    <!-- 今日任务 + 进度 -->
+    <div class="quick-panel">
+        <div class="panel-card">
+            <h2 class="section-title"><i class="fas fa-list-check" style="color:#2c9e6e;"></i> 今日待办 · <span id="hub-task-total">0</span> 项
+                <span style="margin-left:auto;font-size:0.78rem;font-weight:600;color:#2c9e6e;cursor:pointer;display:flex;align-items:center;gap:4px;" onclick="openAddTask()">
+                    <i class="fas fa-plus-circle"></i> 添加
+                </span>
+            </h2>
+
+            <!-- 添加任务行（默认隐藏）-->
+            <div id="add-task-row" style="display:none;padding:0.5rem 0;border-bottom:1px dashed #e2edf2;gap:8px;align-items:center;display:none;">
+                <input type="text" id="new-task-input" placeholder="输入今日任务..." maxlength="60"
+                    style="flex:1;padding:0.45rem 0.8rem;border:1.5px solid #d0e4ed;border-radius:10px;font-size:0.88rem;outline:none;"
+                    onkeydown="if(event.key==='Enter') confirmAddTask();">
+                <button onclick="confirmAddTask()" style="padding:0.45rem 0.9rem;background:#2c9e6e;color:white;border:none;border-radius:10px;cursor:pointer;font-size:0.82rem;font-weight:600;">确定</button>
+                <button onclick="cancelAddTask()" style="padding:0.45rem 0.7rem;background:#f0f4f8;color:#4a6878;border:none;border-radius:10px;cursor:pointer;font-size:0.82rem;">✕</button>
+            </div>
+
+            <div id="hub-task-list"></div>
+        </div>
+
+        <div class="panel-card">
+            <h2 class="section-title"><i class="fas fa-chart-pie" style="color:#e67e22;"></i> 学习总进度</h2>
+            <div class="study-progress">
+                <div class="ring-progress">
+                    <svg width="110" height="110">
+                        <defs>
+                            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#1f6e8c"/>
+                                <stop offset="100%" stop-color="#2c9e6e"/>
+                            </linearGradient>
+                        </defs>
+                        <circle class="ring-bg" cx="55" cy="55" r="45"/>
+                        <circle class="ring-fg" id="hub-ring-fg" cx="55" cy="55" r="45" stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
+                    </svg>
+                    <div class="ring-text" id="hub-ring-text">0%<small>已完成</small></div>
+                </div>
+                <div class="progress-info">
+                    <div class="row"><span>📖 基础建构</span><strong id="hub-p1">0%</strong></div>
+                    <div class="row"><span>⚡ 专题强化</span><strong id="hub-p2">0%</strong></div>
+                    <div class="row"><span>✍️ 论述实务</span><strong id="hub-p3">0%</strong></div>
+                    <div class="row"><span>🎯 冲刺模考</span><strong id="hub-p4">0%</strong></div>
+                    <div class="row" style="margin-top:8px;padding-top:8px;border-top:1px dashed #e2edf2;"><span>📝 今日待办</span><strong id="hub-task-progress">0/0</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>📚 发呆大王ww · 像背单词一样沉浸新传 | 沉浸式学习舱 · 全程陪跑</footer>
+</div>
+
+<script>
+    // ============ 共享日期 Key（与 timeline.html 共用 localStorage） ============
+    const HUB_DATE_KEY = 'timeline_dates';
+    const HUB_INFO_KEY = 'hub_info';
+    const HUB_TASK_KEY = 'hub_tasks';
+
+    const HUB_DEFAULTS = {
+        exam:   '2026-12-21',
+        target: '中国人民大学',
+        name:   '未来的传播学者',
+        streak: 12
+    };
+
+    const DEFAULT_TASKS = [
+        { id: 't_1', text: '📖 复习《传播学教程》第 5 章 · 议程设置理论', done: false },
+        { id: 't_2', text: '✍️ 练习 1 道论述题 · "AIGC 对新闻生产的影响"', done: false },
+        { id: 't_3', text: '🔥 浏览今日热点 · 整理 3 条新传考点素材', done: false },
+        { id: 't_4', text: '🎴 词卡复习 · 沉默的螺旋、议程设置、框架理论', done: true }
+    ];
+
+    // ---- 读取/保存 ----
+    function loadHubInfo() {
+        try {
+            const dateConf = JSON.parse(localStorage.getItem(HUB_DATE_KEY) || '{}');
+            const info     = JSON.parse(localStorage.getItem(HUB_INFO_KEY) || '{}');
+            return Object.assign({}, HUB_DEFAULTS, { exam: dateConf.exam || HUB_DEFAULTS.exam }, info);
+        } catch(e) { return HUB_DEFAULTS; }
+    }
+
+    function loadTasks() {
+        try {
+            const raw = localStorage.getItem(HUB_TASK_KEY);
+            return raw ? JSON.parse(raw) : DEFAULT_TASKS;
+        } catch(e) { return DEFAULT_TASKS; }
+    }
+
+    function saveTasks(tasks) {
+        localStorage.setItem(HUB_TASK_KEY, JSON.stringify(tasks));
+    }
+
+    function calcDays(dateStr) {
+        const target = new Date(dateStr); const now = new Date();
+        now.setHours(0,0,0,0); target.setHours(0,0,0,0);
+        return Math.ceil((target - now) / 86400000);
+    }
+
+    // ---- 渲染欢迎区 ----
+    function renderHubWelcome() {
+        const info = loadHubInfo();
+        const days = calcDays(info.exam);
+        const examYear = new Date(info.exam).getFullYear();
+        document.getElementById('hub-username').textContent  = info.name;
+        document.getElementById('hub-exam-year').textContent = examYear;
+        document.getElementById('hub-countdown').textContent = days > 0 ? days : '已过';
+        document.getElementById('hub-streak').textContent    = info.streak;
+        document.getElementById('hub-target').textContent    = info.target;
+    }
+
+    // ---- 弹窗 ----
+    function openHubModal() {
+        const info = loadHubInfo();
+        document.getElementById('hub-inp-exam').value   = info.exam;
+        document.getElementById('hub-inp-target').value = info.target;
+        document.getElementById('hub-inp-name').value   = info.name;
+        document.getElementById('hub-inp-streak').value = info.streak;
+        const modal = document.getElementById('hubModal');
+        modal.style.display = 'flex';
+    }
+
+    function closeHubModal() {
+        document.getElementById('hubModal').style.display = 'none';
+    }
+
+    function saveHubInfo() {
+        const examVal = document.getElementById('hub-inp-exam').value || HUB_DEFAULTS.exam;
+        // 同步写入 timeline_dates 让两个页面共享
+        try {
+            const dateConf = JSON.parse(localStorage.getItem(HUB_DATE_KEY) || '{}');
+            dateConf.exam = examVal;
+            localStorage.setItem(HUB_DATE_KEY, JSON.stringify(dateConf));
+        } catch(e) {}
+        // 保存个人信息
+        const info = {
+            exam:   examVal,
+            target: document.getElementById('hub-inp-target').value.trim() || HUB_DEFAULTS.target,
+            name:   document.getElementById('hub-inp-name').value.trim()   || HUB_DEFAULTS.name,
+            streak: parseInt(document.getElementById('hub-inp-streak').value) || 0
+        };
+        localStorage.setItem(HUB_INFO_KEY, JSON.stringify(info));
+        renderHubWelcome();
+        closeHubModal();
+    }
+
+    document.getElementById('hubModal').addEventListener('click', function(e) {
+        if (e.target === this) closeHubModal();
+    });
+
+    // ---- 今日待办 ----
+    let hubTasks = loadTasks();
+
+    function renderTasks() {
+        const list = document.getElementById('hub-task-list');
+        const total = hubTasks.length;
+        document.getElementById('hub-task-total').textContent = total;
+
+        if (total === 0) {
+            list.innerHTML = '<div style="padding:1.2rem 0;text-align:center;color:#8ba9bb;font-size:0.85rem;">还没有今日任务，点击"添加"开始规划 💪</div>';
+            return;
+        }
+
+        list.innerHTML = hubTasks.map((task, idx) => `
+            <div class="task-item" id="task-wrap-${idx}">
+                <input type="checkbox" id="hub-t${idx}" ${task.done ? 'checked' : ''} onchange="toggleHubTask(${idx})">
+                <label for="hub-t${idx}" style="${task.done ? 'text-decoration:line-through;color:#88aaba;' : ''}">${task.text}</label>
+                <span class="tag-mini ${task.done ? 'done' : 'todo'}">${task.done ? '已完成' : '未开始'}</span>
+                <button onclick="deleteHubTask(${idx})" title="删除" style="background:none;border:none;cursor:pointer;color:#c0cfd8;font-size:0.9rem;padding:0 4px;transition:0.15s;" onmouseover="this.style.color='#e74c3c'" onmouseout="this.style.color='#c0cfd8'">
+                    <i class="fas fa-trash-can"></i>
+                </button>
+            </div>
+        `).join('');
+    }
+
+    function toggleHubTask(idx) {
+        hubTasks[idx].done = !hubTasks[idx].done;
+        saveTasks(hubTasks);
+        renderTasks();
+    }
+
+    function deleteHubTask(idx) {
+        hubTasks.splice(idx, 1);
+        saveTasks(hubTasks);
+        renderTasks();
+    }
+
+    function openAddTask() {
+        const row = document.getElementById('add-task-row');
+        row.style.display = 'flex';
+        document.getElementById('new-task-input').focus();
+    }
+
+    function cancelAddTask() {
+        document.getElementById('add-task-row').style.display = 'none';
+        document.getElementById('new-task-input').value = '';
+    }
+
+    function confirmAddTask() {
+        const input = document.getElementById('new-task-input');
+        const text = input.value.trim();
+        if (!text) return;
+        hubTasks.push({ id: 't_' + Date.now(), text, done: false });
+        saveTasks(hubTasks);
+        renderTasks();
+        cancelAddTask();
+    }
+
+    // ---- 动态填充模块真实数据 ----
+    async function safeFetch(url, timeout = 5000) {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), timeout);
+        try {
+            const r = await fetch(url, { signal: ctrl.signal });
+            clearTimeout(tid);
+            if (!r.ok) return null;
+            return await r.json();
+        } catch(e) { clearTimeout(tid); return null; }
+    }
+    async function loadHubStats() {
+        const [uniJson, topicJson, examJson] = await Promise.all([
+            safeFetch('/api/universities'),
+            safeFetch('/api/topics'),
+            safeFetch('/api/exams?per_page=1')
+        ]);
+        if (uniJson && Array.isArray(uniJson.data)) {
+            document.getElementById('hub-uni-desc').textContent =
+                `${uniJson.total || uniJson.data.length} 所新传院校深度对比：分数线、报录比、真题难度、参考书目一网打尽。`;
+        }
+        if (topicJson && Array.isArray(topicJson.data)) {
+            document.getElementById('hub-topic-desc').textContent =
+                `${topicJson.total || topicJson.data.length} 大核心专题系统化梳理：传播学、网传、马新观、媒融、研究方法等。`;
+        }
+        if (examJson && Array.isArray(examJson.data)) {
+            document.getElementById('hub-exam-desc').textContent =
+                `${examJson.total || examJson.data.length} 道真题分类检索，每题配套破题思路和参考答案框架。`;
+        }
+    }
+
+    // ---- 学习总进度：根据 timeline 任务 + 今日待办 动态计算 ----
+    function calcHubProgress() {
+        // 读取 timeline 勾选数据
+        let timelineChecked = {};
+        try { timelineChecked = JSON.parse(localStorage.getItem('timeline_checked') || '{}'); } catch(e) {}
+
+        // 阶段定义：月份索引分组
+        const ranges = [[0,1,2,3],[4,5,6],[7,8],[9,10]];
+        const stageNames = ['基础建构', '专题强化', '论述实务', '冲刺模考'];
+        const stageTotals = [0,0,0,0];
+        const stageDones = [0,0,0,0];
+
+        // 这里需要和 timeline.html 的 months 数据一致。为了避免硬编码，按月份遍历 3-12 月
+        const monthWeeks = [
+            4,4,4,4,4,4,4,4,4,4  // 3-12 月各 4 周
+        ];
+        // 每月每周任务数（与 timeline.html 中 months 数据对应）
+        const weeklyTaskCounts = [
+            [6,4,4,4], [4,4,3,3], [3,3,3,3], [3,3,3,3],
+            [3,3,3,3], [3,3,3,3], [4,3,3,3], [3,3,3,3],
+            [3,3,3,3], [4,3,3,6]
+        ];
+
+        for (let mi = 0; mi < 10; mi++) {
+            const stageIdx = ranges.findIndex(r => r.includes(mi));
+            if (stageIdx < 0) continue;
+            for (let wi = 0; wi < weeklyTaskCounts[mi].length; wi++) {
+                const total = weeklyTaskCounts[mi][wi];
+                stageTotals[stageIdx] += total;
+                for (let ti = 0; ti < total; ti++) {
+                    if (timelineChecked[`m${mi}-w${wi}-t${ti}`]) stageDones[stageIdx]++;
+                }
+            }
+        }
+
+        const stagePcts = stageTotals.map((total, i) => total ? Math.round((stageDones[i]/total)*100) : 0);
+
+        // 今日待办进度
+        const taskTotal = hubTasks.length;
+        const taskDone = hubTasks.filter(t => t.done).length;
+        const taskPct = taskTotal ? Math.round((taskDone/taskTotal)*100) : 0;
+
+        // 总进度 = 阶段平均 * 0.7 + 今日待办 * 0.3
+        const stageAvg = stagePcts.length ? Math.round(stagePcts.reduce((a,b)=>a+b,0)/stagePcts.length) : 0;
+        const totalPct = Math.round(stageAvg * 0.7 + taskPct * 0.3);
+
+        // 更新 UI
+        const ring = document.getElementById('hub-ring-fg');
+        const ringText = document.getElementById('hub-ring-text');
+        if (ring) {
+            const offset = 282.7 * (1 - totalPct / 100);
+            ring.style.strokeDashoffset = offset;
+        }
+        if (ringText) ringText.innerHTML = `${totalPct}%<small>已完成</small>`;
+        for (let i = 0; i < 4; i++) {
+            const el = document.getElementById('hub-p' + (i+1));
+            if (el) el.textContent = stagePcts[i] + '%';
+        }
+        const taskProgressEl = document.getElementById('hub-task-progress');
+        if (taskProgressEl) taskProgressEl.textContent = `${taskDone}/${taskTotal}`;
+    }
+
+    // ---- 初始化 ----
+    renderHubWelcome();
+    renderTasks();
+    calcHubProgress();
+    loadHubStats().catch(() => {});
+
+</script>
+    <script src="auth.js"></script>
+</body>
+</html>

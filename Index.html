@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>新传考研·沉浸式知识工坊 | 像背单词一样学新传</title>
+    <!-- 使用 Google Fonts 提升字体质感 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f7fc;
+            font-family: 'Inter', sans-serif;
+            color: #1e2f3e;
+            line-height: 1.5;
+            padding-bottom: 3rem;
+        }
+
+        /* 顶部统一导航 */
+        .topnav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-radius: 24px;
+            padding: 0.8rem 1.4rem;
+            margin-bottom: 1.6rem;
+            box-shadow: 0 4px 14px rgba(31, 110, 140, 0.06);
+            border: 1px solid #e2edf2;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .nav-logo {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #1f6e8c;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #1f6e8c, #2c9e6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .nav-logo i { color: #2c9e6e; background: none; -webkit-text-fill-color: initial; }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .nav-item {
+            padding: 0.45rem 0.85rem;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #4a6878;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .nav-item:hover {
+            background: #eef6f9;
+            color: #1f6e8c;
+        }
+        .nav-item.active {
+            background: linear-gradient(135deg, #1f6e8c, #2c9e6e);
+            color: white;
+            box-shadow: 0 4px 10px rgba(31, 110, 140, 0.25);
+        }
+        .nav-item.active:hover { color: white; }
+        .nav-cta {
+            background: #fff7e5;
+            color: #b9761e !important;
+        }
+        .nav-cta:hover { background: #ffe9b8; color: #b9761e !important; }
+        .nav-hamburger { display: none; background: none; border: none; font-size: 1.2rem; color: #1f6e8c; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links { display: none; width: 100%; flex-direction: column; }
+            .nav-links.open { display: flex; }
+            .nav-hamburger { display: inline-block; }
+        }
+
+        /* 主容器 */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+        }
+
+        /* 头部区域 */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #dceaf2;
+            padding-bottom: 1rem;
+        }
+        .title-section h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f6e8c, #2c9e6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .title-section p {
+            color: #5a7b8c;
+            font-weight: 500;
+            margin-top: 0.25rem;
+        }
+        .badge-group {
+            display: flex;
+            gap: 12px;
+        }
+        .badge {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            border: 1px solid #cbdde6;
+        }
+        .badge i {
+            margin-right: 6px;
+            color: #2c9e6e;
+        }
+
+        /* 时间轴卡片网格 */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .phase-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s ease;
+            border: 1px solid #e2edf2;
+        }
+        .phase-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 28px -14px rgba(31,110,140,0.2);
+        }
+        .card-header {
+            padding: 1.2rem 1.5rem;
+            background: #f9fdfe;
+            border-bottom: 2px solid #e0f0f5;
+        }
+        .phase-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f6e8c;
+        }
+        .phase-sub {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6f9eb0;
+            margin-top: 4px;
+        }
+        .card-body {
+            padding: 1.2rem 1.5rem 1.5rem;
+        }
+        .topic-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        .topic-list li {
+            font-size: 0.85rem;
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            color: #2c4b5c;
+        }
+        .topic-list li i {
+            color: #3daca2;
+            font-size: 0.7rem;
+            margin-top: 0.2rem;
+        }
+        .resource-btn {
+            background: #eef3f8;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1f6e8c;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            margin-right: 6px;
+            margin-top: 6px;
+        }
+        .resource-btn i {
+            font-size: 0.8rem;
+        }
+        .resource-btn:hover {
+            background: #cfe6ef;
+            transform: scale(0.97);
+        }
+        /* 热点专区 */
+        .hotspot-section {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+            border: 1px solid #e2edf2;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #194a5c;
+            margin-bottom: 1rem;
+        }
+
+        /* —— 内部内容嵌入区 —— */
+        .embedded-section {
+            background: white;
+            border-radius: 22px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+            border: 1px solid #e2edf2;
+        }
+        .embedded-section .section-sub {
+            font-size: 0.85rem;
+            color: #5a7b8c;
+            margin-top: -0.4rem;
+            margin-bottom: 1.2rem;
+        }
+        .emb-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1.2fr 1.2fr 1.4fr;
+            gap: 1rem;
+        }
+        .emb-col {
+            background: #f7fafc;
+            border: 1px solid #e2edf2;
+            border-radius: 16px;
+            padding: 1rem 1.1rem;
+        }
+        .emb-col h3 {
+            font-size: 0.95rem;
+            color: #1f6e8c;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .emb-col h3 .badge {
+            font-size: 0.65rem;
+            padding: 2px 7px;
+            border-radius: 30px;
+            background: #fff7e5;
+            color: #b9761e;
+            font-weight: 700;
+        }
+        .emb-col ul { list-style: none; }
+        .emb-col li {
+            padding: 0.5rem 0.55rem;
+            border-radius: 10px;
+            margin-bottom: 0.35rem;
+            background: white;
+            border: 1px solid #ecf1f5;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            color: #1e2f3e;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .emb-col li:hover {
+            border-color: #1f6e8c;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(31,110,140,0.08);
+        }
+        .emb-col li .meta {
+            display: block;
+            font-size: 0.7rem;
+            color: #88aaba;
+            margin-top: 2px;
+        }
+        .emb-col li .tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            padding: 1px 6px;
+            border-radius: 20px;
+            background: #e8f3f7;
+            color: #1f6e8c;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+        .emb-col li .tag.green { background: #e3f6ec; color: #2c9e6e; }
+        .emb-col li .tag.orange { background: #fff2e3; color: #d97b1e; }
+        .emb-col li .tag.red { background: #fde2e2; color: #c0392b; }
+        .emb-empty {
+            font-size: 0.8rem;
+            color: #88aaba;
+            text-align: center;
+            padding: 0.8rem 0.4rem;
+        }
+        .emb-col .more {
+            display: block;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #1f6e8c;
+            padding: 0.4rem;
+            margin-top: 0.2rem;
+            text-decoration: none;
+            border-top: 1px dashed #d6e3ea;
+        }
+        .emb-col .more:hover { color: #2c9e6e; }
+        @media (max-width: 1100px) { .emb-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 700px)  { .emb-grid { grid-template-columns: 1fr; } }
+        .hot-tabs {
+            display: flex;
+            gap: 20px;
+            border-bottom: 2px solid #e2edf2;
+            margin-bottom: 1.2rem;
+        }
+        .hot-tab {
+            padding: 0.5rem 0.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            color: #6c8b9b;
+            transition: 0.2s;
+        }
+        .hot-tab.active {
+            color: #2c9e6e;
+            border-bottom: 3px solid #2c9e6e;
+            margin-bottom: -2px;
+        }
+        .hot-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .hot-item {
+            background: #fafeff;
+            padding: 0.8rem 1rem;
+            border-radius: 20px;
+            border-left: 5px solid #8fc1d4;
+            transition: 0.1s;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .hot-rank {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #7c9bad;
+            width: 32px;
+        }
+        .hot-content {
+            flex: 1;
+            font-weight: 500;
+            color: #1e3e4a;
+        }
+        .hot-source {
+            font-size: 0.7rem;
+            color: #88aaba;
+        }
+        .docker-warning {
+            background: #fff7e5;
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            color: #b9761e;
+            font-family: monospace;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        /* 专题统计卡片 */
+        .stats-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.3rem 1.8rem;
+            border: 1px solid #e2edf2;
+        }
+        .stat-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1f6e8c;
+        }
+        .knowledge-progress {
+            margin: 0.8rem 0;
+        }
+        .progress-bar-bg {
+            background: #dfebf0;
+            border-radius: 40px;
+            height: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: #2c9e6e;
+            width: 0%;
+            height: 100%;
+            border-radius: 40px;
+        }
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .tag {
+            background: #eaf4f9;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .tag:hover {
+            background: #c2dfeb;
+        }
+        .flashcard-tip {
+            margin-top: 1rem;
+            background: #ebf7f2;
+            border-radius: 18px;
+            padding: 0.8rem;
+            font-size: 0.8rem;
+        }
+        /* 全真模考弹窗简易模态框 */
+        .modal-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .modal-mask.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-container {
+            background: white;
+            max-width: 450px;
+            width: 90%;
+            border-radius: 36px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.2);
+        }
+        .modal-container h3 {
+            margin-bottom: 1rem;
+        }
+        .modal-container p {
+            margin-bottom: 1.5rem;
+            color: #3f6d82;
+        }
+        .close-modal {
+            background: #1f6e8c;
+            border: none;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        /* 响应式 */
+        @media (max-width: 1000px) {
+            .timeline-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+            .app-container {
+                padding: 1rem;
+            }
+        }
+        @media (max-width: 600px) {
+            .timeline-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+        button {
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        a {
+            text-decoration: none;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #8ba9bb;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <!-- 顶部统一导航 -->
+    <nav class="topnav">
+        <a href="Index.html" class="nav-logo"><i class="fas fa-brain"></i> 发呆大王ww</a>
+        <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+        <div class="nav-links">
+            <a href="Index.html" class="nav-item active"><i class="fas fa-house"></i> 首页</a>
+            <a href="hub.html" class="nav-item"><i class="fas fa-compass"></i> 学习中心</a>
+            <a href="timeline.html" class="nav-item"><i class="fas fa-route"></i> 时间规划</a>
+            <a href="universities.html" class="nav-item"><i class="fas fa-graduation-cap"></i> 院校库</a>
+            <a href="topics.html" class="nav-item"><i class="fas fa-bookmark"></i> 专题突破</a>
+            <a href="exams.html" class="nav-item"><i class="fas fa-file-lines"></i> 真题库</a>
+            <a href="hotspot.html" class="nav-item"><i class="fas fa-fire"></i> 热点雷达</a>
+            <a href="community.html" class="nav-item"><i class="fas fa-users"></i> 学习社区</a>
+            <a href="kaoyan.html" class="nav-item nav-cta"><i class="fas fa-rocket"></i> 学习舱</a>
+        </div>
+    </nav>
+
+    <!-- 头部 & 发呆大王风格 -->
+    <div class="hero">
+        <div class="title-section">
+            <h1><i class="fas fa-brain"></i> 发呆大王ww · 新传考研</h1>
+            <p>时间轴规划 | 专业课资料库 | 专题练习 | 热点实时雷达 | 全真模考</p>
+        </div>
+        <div class="badge-group">
+            <div class="badge"><i class="fas fa-calendar-alt"></i> 3-5月奠基</div>
+            <div class="badge"><i class="fas fa-chalkboard-user"></i> 6-8月专题强化</div>
+            <div class="badge"><i class="fas fa-pen-fancy"></i> 9-12月冲刺</div>
+        </div>
+    </div>
+
+    <!-- 四大阶段网格：基础建构/强化专题/论述实务/冲刺模考 -->
+    <div class="timeline-grid">
+        <!-- 3-5月 基础建构 -->
+        <div class="phase-card">
+            <div class="card-header">
+                <div class="phase-title">📚 3月 - 5月</div>
+                <div class="phase-sub">基础建构 · 建立知识地图</div>
+            </div>
+            <div class="card-body">
+                <ul class="topic-list">
+                    <li><i class="fas fa-circle"></i> 传播学：范式与流派、大众传播效果</li>
+                    <li><i class="fas fa-circle"></i> 新闻学：新闻理论、马新观、伦理法规</li>
+                    <li><i class="fas fa-circle"></i> 中外新闻史：从《察世俗》到数字化转型</li>
+                </ul>
+                <div>
+                    <button class="resource-btn" data-resource="传播学精讲笔记"><i class="fas fa-database"></i> 查看资源</button>
+                    <button class="resource-btn" data-resource="新闻学思维导图"><i class="fas fa-database"></i> 查看资源</button>
+                    <button class="resource-btn" data-resource="新闻史时间轴卡片"><i class="fas fa-database"></i> 查看资源</button>
+                </div>
+            </div>
+        </div>
+        <!-- 6-8月 强化专题 -->
+        <div class="phase-card">
+            <div class="card-header">
+                <div class="phase-title">⚡ 6月 - 8月</div>
+                <div class="phase-sub">强化专题 · 网传/马新观/媒融</div>
+            </div>
+            <div class="card-body">
+                <ul class="topic-list">
+                    <li><i class="fas fa-circle"></i> 网络传播学精讲 + 5G/AIGC专题</li>
+                    <li><i class="fas fa-circle"></i> 马克思主义新闻观深度梳理</li>
+                    <li><i class="fas fa-circle"></i> 媒体融合 · 县级融媒 / 中央厨房</li>
+                </ul>
+                <div>
+                    <button class="resource-btn" data-resource="网络传播专题包+论文带读"><i class="fas fa-chart-line"></i> 查看资源</button>
+                    <button class="resource-btn" data-resource="马新观核心原著导读"><i class="fas fa-chart-line"></i> 查看资源</button>
+                </div>
+            </div>
+        </div>
+        <!-- 9-10月 论述实务 -->
+        <div class="phase-card">
+            <div class="card-header">
+                <div class="phase-title">✍️ 9月 - 10月</div>
+                <div class="phase-sub">论述实务 · 真题训练+热点拓展</div>
+            </div>
+            <div class="card-body">
+                <ul class="topic-list">
+                    <li><i class="fas fa-circle"></i> 院校真题分类练习 & 破题思路</li>
+                    <li><i class="fas fa-circle"></i> 新闻评论 / 报道策划 / 消息改写</li>
+                    <li><i class="fas fa-circle"></i> 核心期刊论文拓展 (新闻大学/现代传播)</li>
+                </ul>
+                <div>
+                    <button class="resource-btn" data-resource="近5年真题库+参考答案"><i class="fas fa-scroll"></i> 查看资源</button>
+                    <button class="resource-btn" data-resource="论述万能语料&金句库"><i class="fas fa-scroll"></i> 查看资源</button>
+                </div>
+            </div>
+        </div>
+        <!-- 11-12月 冲刺模考 -->
+        <div class="phase-card">
+            <div class="card-header">
+                <div class="phase-title">🎯 11月 - 12月</div>
+                <div class="phase-sub">冲刺模考 · 全真模拟+复盘押题</div>
+            </div>
+            <div class="card-body">
+                <ul class="topic-list">
+                    <li><i class="fas fa-circle"></i> 全真模拟考场3小时实战</li>
+                    <li><i class="fas fa-circle"></i> 热点押题 & 高频考点复盘</li>
+                    <li><i class="fas fa-circle"></i> 针对性查缺补漏 + 心态调整</li>
+                </ul>
+                <div>
+                    <button class="resource-btn mock-exam-btn" data-module="全真模拟卷（新传334+440）"><i class="fas fa-file-alt"></i> 全真模拟</button>
+                    <button class="resource-btn" data-resource="考前押题20题+复盘手册"><i class="fas fa-chart-simple"></i> 复盘押题</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 内部内容嵌入区（后端 API 动态加载 + 静态保底） -->
+    <div class="embedded-section" id="embeddedSection">
+        <div class="section-title">
+            <i class="fas fa-layer-group" style="color:#2c9e6e;"></i>
+            <span>学习中心精选 · 一站直达内部资源</span>
+            <span style="font-size:0.78rem; background:#e8f3f7; padding:2px 8px; border-radius:40px; color:#1f6e8c;">来自 universities / exams / hotspot / topics</span>
+        </div>
+        <p class="section-sub">下方内容已与<a href="./universities.html" style="color:#1f6e8c;text-decoration:underline;">院校库</a>、<a href="./exams.html" style="color:#1f6e8c;text-decoration:underline;">真题库</a>、<a href="./hotspot.html" style="color:#1f6e8c;text-decoration:underline;">热点榜</a>、<a href="./topics.html" style="color:#1f6e8c;text-decoration:underline;">专题库</a>后端数据库实时打通：优先展示真实数据，登录/学习后会进一步替换为你最近收藏的内容。</p>
+        <div class="emb-grid">
+            <!-- 院校精选 -->
+            <div class="emb-col" id="embUni">
+                <h3>🎓 院校精选 <span class="badge" id="embUniSrc">静态</span></h3>
+                <ul id="embUniList"></ul>
+                <a class="more" href="./universities.html" target="_blank">查看全部 <span id="embUniTotal">60</span> 所 →</a>
+            </div>
+            <!-- 真题精选 -->
+            <div class="emb-col" id="embExam">
+                <h3>📝 真题精选 <span class="badge" id="embExamSrc">静态</span></h3>
+                <ul id="embExamList"></ul>
+                <a class="more" href="./exams.html" target="_blank">查看全部 <span id="embExamTotal">200</span> 题 →</a>
+            </div>
+            <!-- 热点速报 -->
+            <div class="emb-col" id="embHot">
+                <h3>🔥 热点速报 <span class="badge" id="embHotSrc">静态</span></h3>
+                <ul id="embHotList"></ul>
+                <a class="more" href="./hotspot.html" target="_blank">查看热点深度拆解 →</a>
+            </div>
+            <!-- 专题推荐 -->
+            <div class="emb-col" id="embTopic">
+                <h3>📚 专题推荐 <span class="badge" id="embTopicSrc">静态</span></h3>
+                <ul id="embTopicList"></ul>
+                <a class="more" href="./topics.html" target="_blank">查看全部 <span id="embTopicTotal">8</span> 大专题 →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 热点实时热搜榜 (模拟动态 + Docker占位提示) -->
+    <div class="hotspot-section">
+        <div class="section-title">
+            <i class="fas fa-fire-flame-curved" style="color:#e67e22;"></i> 
+            <span>热点案例 · 实时热搜榜</span>
+            <span style="font-size:0.8rem; background:#eef2f5; padding:2px 8px; border-radius:40px;">新传视角适配</span>
+        </div>
+        <div class="hot-tabs">
+            <button class="hot-tab active" data-hot="weibo">🔥 微博热搜</button>
+            <button class="hot-tab" data-hot="bilibili">📺 B站热榜</button>
+            <button class="hot-tab" data-hot="zhihu">🧠 知乎热榜</button>
+        </div>
+        <div id="hotListContainer" class="hot-list">
+            <!-- 动态渲染js模拟热搜 -->
+            <div class="hot-item"><span class="hot-rank">1</span><span class="hot-content">加载热点中...</span></div>
+        </div>
+        <div class="docker-warning">
+            <i class="fas fa-server"></i> 热点服务未完全启动（模拟容器）提示：若需实时拉取真实热搜可运行 <code>docker run -d --name 60s -p 4399:4399 vikiboss/60s:latest</code> 代理热榜API，当前为高仿真案例数据。
+        </div>
+    </div>
+
+    <!-- 专题统计 + 直击考点区 -->
+    <div class="stats-section">
+        <div class="stat-card">
+            <div class="stat-title"><i class="fas fa-chart-pie"></i> 专题掌握度 · 直击考点</div>
+            <div class="knowledge-progress">
+                <div style="display: flex; justify-content: space-between;"><span>📖 传播学效果理论</span><span id="progressVal1">45%</span></div>
+                <div class="progress-bar-bg"><div class="progress-fill" id="progressFill1" style="width:45%"></div></div>
+            </div>
+            <div class="knowledge-progress">
+                <div style="display: flex; justify-content: space-between;"><span>📰 马新观/新闻伦理</span><span id="progressVal2">30%</span></div>
+                <div class="progress-bar-bg"><div class="progress-fill" id="progressFill2" style="width:30%"></div></div>
+            </div>
+            <div class="knowledge-progress">
+                <div style="display: flex; justify-content: space-between;"><span>🌐 网络传播/媒介融合</span><span id="progressVal3">60%</span></div>
+                <div class="progress-bar-bg"><div class="progress-fill" id="progressFill3" style="width:60%"></div></div>
+            </div>
+            <div class="tag-cloud" id="tagCloud">
+                <!-- 动态考点标签 -->
+            </div>
+            <div class="flashcard-tip">
+                <i class="fas fa-lightbulb"></i> <strong>单词卡模式建议</strong> ：点击任一专题标签可复习核心考点词条 (弹窗展示)
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-title"><i class="fas fa-chalkboard"></i> 实时学习里程碑</div>
+            <div id="studyStatsMsg" style="margin-bottom: 12px; font-size:0.9rem">📌 已完成基础建构67% · 真题练习12套</div>
+            <div class="progress-bar-bg" style="margin-bottom: 20px;"><div class="progress-fill" style="width:67%; background:#2f9b88;"></div></div>
+            <div><i class="fas fa-clock"></i> 冲刺模考倒计时: <strong>35天</strong> 至决战日</div>
+            <button id="simulateMockBtn" class="resource-btn" style="margin-top: 1rem; background:#1f6e8c; color:white;"><i class="fas fa-gamepad"></i> 开启全真模考（随机抽题）</button>
+        </div>
+    </div>
+    <footer>📚 发呆大王ww · 像背单词一样沉浸新传 | 点击任何“查看资源”即可获得知识闪卡</footer>
+</div>
+
+<!-- 模态框（资源闪卡 / 模考面板） -->
+<div id="globalModal" class="modal-mask">
+    <div class="modal-container">
+        <h3 id="modalTitle">📖 资源卡片</h3>
+        <p id="modalContent">点击资源以查看详细知识点预览……</p>
+        <button class="close-modal" id="closeModalBtn">关闭</button>
+    </div>
+</div>
+
+<script>
+    // ---------- 热搜模拟数据 (新传考研向) ----------
+    const hotData = {
+        weibo: [
+            { rank:1, title:"#AI复活逝者引发伦理争议# 新传考点: 数字遗产/媒介伦理", source:"微博·热议" },
+            { rank:2, title:"#县级融媒体中心如何助力乡村振兴# 实务融合案例", source:"微博·区域热点" },
+            { rank:3, title:"#B站UP主用AIGC生成新闻评论# 人机协作与新闻真实", source:"微博·科技" },
+            { rank:4, title:"#杭州亚运会国际传播策略# 跨文化传播/国家形象", source:"微博·官方" },
+            { rank:5, title:"#网信办整治网络谣言专项行动# 网络治理/把关人理论", source:"微博·时政" }
+        ],
+        bilibili: [
+            { rank:1, title:"【罗翔】媒介审判与舆论监督的边界 — 百万播放", source:"B站·社科" },
+            { rank:2, title:"央视新闻+网红文旅: 主流媒体破圈路径分析", source:"B站·观察" },
+            { rank:3, title:"从粉红经济看亚文化群体传播｜新传考研热点", source:"B站·自习室" },
+            { rank:4, title:"up主亲身调研: 农村直播带货中的非语言符号", source:"B站·三农" },
+            { rank:5, title:"中国新闻奖获奖作品讲评: 消息写作技巧", source:"B站·实务课堂" }
+        ],
+        zhihu: [
+            { rank:1, title:"如何评价2025年新闻传播学考研国家线? 高分学长深度分析", source:"知乎·考研圈" },
+            { rank:2, title:"ChatGPT对新闻业是助手还是掘墓人? 27个高赞回答汇总", source:"知乎·热点" },
+            { rank:3, title:"新传论述题: 谈谈对‘数字劳工’的理解及批判", source:"知乎·学习" },
+            { rank:4, title:"媒体深度融合‘新闻+服务’商业模式 案例分析", source:"知乎·传媒经济" },
+            { rank:5, title:"背诵手册: 传播学四大奠基人及关键理论树图", source:"知乎·资料库" }
+        ]
+    };
+
+    let currentHotType = 'weibo';
+
+    function renderHotList(type) {
+        const list = hotData[type] || hotData.weibo;
+        const container = document.getElementById('hotListContainer');
+        if(!container) return;
+        container.innerHTML = list.map(item => `
+            <div class="hot-item">
+                <span class="hot-rank">${item.rank}</span>
+                <span class="hot-content">${item.title}</span>
+                <span class="hot-source">${item.source}</span>
+            </div>
+        `).join('');
+    }
+
+    // 初始化绑定热榜tab事件
+    document.querySelectorAll('.hot-tab').forEach(tab => {
+        tab.addEventListener('click', (e) => {
+            document.querySelectorAll('.hot-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const type = tab.getAttribute('data-hot');
+            if(type) currentHotType = type;
+            renderHotList(currentHotType);
+        });
+    });
+    renderHotList('weibo');  // 初始微博
+
+    // ---------- 专题统计标签 (直击考点) + 进度交互 ----------
+    const tagsList = [
+        "沉默的螺旋", "议程设置", "数字鸿沟", "建设性新闻", "计算传播",
+        "在场理论", "框架效果", "新闻专业主义", "四全媒体", "MCN机构"
+    ];
+    const tagContainer = document.getElementById('tagCloud');
+    if(tagContainer) {
+        tagsList.forEach(tag => {
+            const span = document.createElement('span');
+            span.className = 'tag';
+            span.innerText = tag;
+            // 点击既展示卡片也更新进度（合并行为，避免后续重复绑定）
+            span.addEventListener('click', () => {
+                showFlashcardModal(`🎯 直击考点 · ${tag}`, 
+                `【${tag}】核心定义：${tag === '沉默的螺旋' ? '诺依曼提出，强调意见气候对个人的压力。考研常结合社交媒体舆论分析。' : 
+                tag === '议程设置' ? '麦库姆斯和肖，媒介影响公众对议题重要性的认知。新媒体环境下议程融合。' :
+                tag === '数字鸿沟' ? '指信息富有者与信息贫困者之间的差距，体现在接入、技能、内容层面。' :
+                tag === '建设性新闻' ? '积极心理学介入新闻生产，提出解决方案导向。近年学界热点。' :
+                tag === '计算传播' ? '基于大数据和算法分析传播现象，数据新闻方向重要考点。' :
+                `${tag}是近年新传高频专题，可参考经典理论及互联网案例拓展。` }`);
+
+                // 简单进度反馈交互
+                adjustProgress('progressFill1', 'progressVal1', 2);
+                adjustProgress('progressFill2', 'progressVal2', 1);
+                adjustProgress('progressFill3', 'progressVal3', 3);
+            });
+            tagContainer.appendChild(span);
+        });
+    }
+
+    // 知识卡片模态框通用
+    const modal = document.getElementById('globalModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalContent = document.getElementById('modalContent');
+    function showFlashcardModal(title, content) {
+        modalTitle.innerText = title;
+        modalContent.innerText = content;
+        modal.classList.add('active');
+    }
+    function closeModal() {
+        modal.classList.remove('active');
+    }
+    document.getElementById('closeModalBtn')?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+
+    // 所有带data-resource或resource-btn模拟资源
+    const resourceBtns = document.querySelectorAll('.resource-btn');
+    resourceBtns.forEach(btn => {
+        if(btn.classList.contains('mock-exam-btn')) return; // 模考单独处理
+        btn.addEventListener('click', (e) => {
+            const resourceName = btn.getAttribute('data-resource') || "专业资料";
+            let tips = "";
+            if(resourceName.includes("传播学精讲")) tips = "《传播学教程》思维导图 + 效果理论卡片（使用记忆曲线）下载PDF版本。";
+            else if(resourceName.includes("新闻学思维")) tips = "新闻学理论体系地图：新闻价值、舆论监督、党性原则框架梳理。";
+            else if(resourceName.includes("新闻史")) tips = "从《察世俗每月统记传》到数字新闻业，搭配大事年表记忆。";
+            else if(resourceName.includes("专题包")) tips = "网络传播专题：算法推荐、短视频政治、元宇宙与传媒变革。";
+            else if(resourceName.includes("马新观")) tips = "马克思主义新闻观十二讲 + 习近平新闻舆论论述核心汇编。";
+            else if(resourceName.includes("真题")) tips = "近5年38所院校真题分类汇编，每道题附破题框架。";
+            else if(resourceName.includes("语料")) tips = "论述金句高级表达：彭兰、喻国明、刘海龙等名师观点。";
+            else if(resourceName.includes("押题")) tips = "冲刺押题卷三套+全年热点复盘表，精准预判。";
+            else tips = `《${resourceName}》内部资料可下载或在线预览，包含详细考点解析。`;
+            showFlashcardModal(`📘 资料预览 · ${resourceName}`, tips);
+        });
+    });
+
+    // 全真模考按钮 (模拟)
+    const mockBtn = document.getElementById('simulateMockBtn');
+    if(mockBtn) {
+        mockBtn.addEventListener('click', () => {
+            showFlashcardModal('🎓 全真模拟考场', '【模考服务】随机抽取334与440综合卷：简答题“短视频改变新闻叙事”，论述题“AIGC对新闻真实的挑战”。请于90分钟内完成并自动批阅。点击“开启仿真”即将进入考试环境。（当前为Demo示意，完整版含倒计时及智能评分）');
+        });
+    }
+    // 卡片内“全真模拟”button单独处理
+    document.querySelectorAll('.mock-exam-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const mockName = btn.getAttribute('data-module') || "全真模拟卷";
+            showFlashcardModal('📝 全真模拟· 复盘押题', `${mockName} 已开考：新传综合能力测试，包含名词解释、简答、论述及实务操作，建议180分钟闭卷。考后可生成雷达图分析薄弱环节。`);
+        });
+    });
+
+    // 模拟专题进度调节 (小趣味: 点击每个专题进度增加)
+    function adjustProgress(selectorId, progressId, increment=5) {
+        let fillElem = document.getElementById(selectorId);
+        let textSpan = document.getElementById(progressId);
+        if(fillElem && textSpan) {
+            let currentWidth = parseFloat(fillElem.style.width) || 0;
+            let newWidth = Math.min(100, currentWidth + increment);
+            fillElem.style.width = newWidth + '%';
+            textSpan.innerText = Math.floor(newWidth) + '%';
+        }
+    }
+    // 给考点标签增加微进度 (学习反馈) 轻交互 - 注意：点击行为已在创建标签时绑定，故此处不再额外绑定。
+
+    // 另外添加一个基础消息
+    const studyMsg = document.getElementById('studyStatsMsg');
+    if(studyMsg) studyMsg.innerHTML = "📌 已完成基础建构67% · 真题练习12套 · 模拟考参与2次 ✅ 继续加油！";
+
+    // ============================================================
+    // 内部内容嵌入区：后端 API 真实数据 + 静态保底 + localStorage 收藏
+    // ============================================================
+    const EMBED_STATIC = {
+        unis: [
+            { name: '中国传媒大学',  level: 'A+', city: '北京', score: '380+', ratio: '8.2:1', tag: '红榜', tagClass: 'red' },
+            { name: '复旦大学',      level: 'A+', city: '上海', score: '395+', ratio: '12:1',  tag: '顶尖', tagClass: 'red' },
+            { name: '中国人民大学',  level: 'A+', city: '北京', score: '390+', ratio: '10:1',  tag: '顶尖', tagClass: 'red' },
+            { name: '武汉大学',      level: 'A',  city: '武汉', score: '375+', ratio: '7:1',   tag: '热门', tagClass: 'orange' },
+            { name: '暨南大学',      level: 'A',  city: '广州', score: '370+', ratio: '6.5:1', tag: '性价比', tagClass: 'green' },
+            { name: '华中科技大学',  level: 'A',  city: '武汉', score: '365+', ratio: '5.8:1', tag: '性价比', tagClass: 'green' }
+        ],
+        exams: [
+            { univ: '中传', year: '2024', type: '论述', q: '算法推荐下的"信息茧房"现象，谈谈治理路径', meta: '核心：算法 / 用户 / 平台三角治理' },
+            { univ: '复旦', year: '2024', type: '简答', q: '简述麦克卢汉"媒介即讯息"在 AI 时代的延伸', meta: '必背：媒介技术决定论演化' },
+            { univ: '人大', year: '2023', type: '实务', q: '为某市融媒体中心设计一份二十大报道专题方案', meta: '模板：主题 / 形式 / 节奏 / 评估' },
+            { univ: '武大', year: '2024', type: '案例', q: '"全红婵"现象级传播的舆论场特征分析', meta: '角度：饭圈化、运动员 IP、国家叙事' },
+            { univ: '暨大', year: '2024', type: '名词', q: '数字劳动', meta: '高频考点：福克斯 / 平台资本主义' }
+        ],
+        hots: [
+            { rank: 1, title: 'Sora 文生视频模型发布',           tag: 'AI / 媒介技术', tagClass: 'red' },
+            { rank: 2, title: 'DeepSeek 开源引全球关注',         tag: '国际传播', tagClass: 'red' },
+            { rank: 3, title: '《黑神话：悟空》出圈的文化输出',   tag: '文化传播', tagClass: 'orange' },
+            { rank: 4, title: '直播电商合规新规落地',             tag: '媒介伦理 / 法规', tagClass: 'orange' },
+            { rank: 5, title: 'AIGC 假新闻治理成全球议题',        tag: '新闻真实 / 平台', tagClass: 'green' }
+        ],
+        topics: [
+            { name: '传播学理论', modules: 4, cases: 4, meta: '议程设置 / 沉默的螺旋 / 培养理论' },
+            { name: '网络传播',    modules: 4, cases: 4, meta: '算法推荐 / 平台资本主义 / 数字劳工' },
+            { name: '马克思主义新闻观', modules: 4, cases: 3, meta: '党性原则 / 党性与人民性 / 舆论导向' }
+        ]
+    };
+
+    // 从 API 数据映射到展示结构
+    function mapUni(u) {
+        const lvls = Array.isArray(u.level) ? u.level : [];
+        const lvlText = lvls.includes('985') ? '985' : (lvls.includes('211') ? '211' : (lvls[0] || '综合'));
+        let tag = '综合', tagClass = 'green';
+        const diff = parseInt(u.difficulty, 10) || 0;
+        if (diff >= 4) { tag = '顶尖'; tagClass = 'red'; }
+        else if (diff === 3) { tag = '热门'; tagClass = 'orange'; }
+        else if (diff >= 1) { tag = '性价比'; tagClass = 'green'; }
+        return {
+            name: u.name,
+            level: lvlText,
+            city: u.city || '—',
+            score: u.score_subject || (u.score_num ? u.score_num + '+' : '—'),
+            ratio: u.ratio || '—',
+            tag, tagClass
+        };
+    }
+    function mapExam(e) {
+        const tags = Array.isArray(e.tags) ? e.tags : [];
+        const points = Array.isArray(e.points) ? e.points : [];
+        const meta = points[0] || tags[0] || e.notice || '点击查看破题思路与参考答案';
+        return {
+            univ: e.university_name || e.src || '真题',
+            year: e.year || '—',
+            type: e.type || '综合',
+            q: e.question || '暂无题干',
+            meta: meta
+        };
+    }
+    function mapTopic(t) {
+        const cores = Array.isArray(t.core) ? t.core : [];
+        const cases = Array.isArray(t.cases) ? t.cases : [];
+        const kws = Array.isArray(t.keywords) ? t.keywords : [];
+        return {
+            name: t.name,
+            modules: cores.length,
+            cases: cases.length,
+            meta: kws.slice(0, 3).join(' / ') || '核心专题'
+        };
+    }
+    function mapHot(it, i) {
+        return {
+            rank: i + 1,
+            title: it.title || it.word || it.name || it.text || '热点条目',
+            tag: it.tag || '实时热点',
+            tagClass: i < 3 ? 'red' : (i < 6 ? 'orange' : 'green')
+        };
+    }
+
+    function fmtUni(u) {
+        return `<li onclick="window.open('./universities.html','_blank')">
+            <span class="tag ${u.tagClass}">${u.tag}</span>
+            <strong>${u.name}</strong>
+            <span class="meta">${u.level} · ${u.city} · 复试线 ${u.score} · 报录比 ${u.ratio}</span>
+        </li>`;
+    }
+    function fmtExam(e) {
+        return `<li onclick="window.open('./exams.html','_blank')">
+            <span class="tag">${e.univ} ${e.year}</span>
+            <span class="tag green">${e.type}</span>
+            <strong>${e.q}</strong>
+            <span class="meta">${e.meta}</span>
+        </li>`;
+    }
+    function fmtHot(h) {
+        return `<li onclick="window.open('./hotspot.html','_blank')">
+            <span class="tag red">#${h.rank}</span>
+            <strong>${h.title}</strong>
+            <span class="meta"><span class="tag ${h.tagClass}">${h.tag}</span></span>
+        </li>`;
+    }
+    function fmtTopic(t) {
+        return `<li onclick="window.open('./topics.html','_blank')">
+            <span class="tag orange">专题</span>
+            <strong>${t.name}</strong>
+            <span class="meta">${t.modules} 个核心模块 · ${t.cases} 个案例 · 配套：${t.meta}</span>
+        </li>`;
+    }
+    function emptyMsg(text) { return `<li class="emb-empty">${text}</li>`; }
+
+    // 通用：带超时的 fetch
+    async function safeFetch(url, timeout = 5000) {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), timeout);
+        try {
+            const r = await fetch(url, { signal: ctrl.signal });
+            clearTimeout(tid);
+            if (!r.ok) return null;
+            return await r.json();
+        } catch(e) {
+            clearTimeout(tid);
+            return null;
+        }
+    }
+    function pickItems(arr, n) {
+        if (!Array.isArray(arr) || arr.length === 0) return [];
+        // 简单伪随机打散，让每次刷新略有不同
+        const seeded = arr.map((x, i) => ({ x, r: Math.random() })).sort((a, b) => a.r - b.r);
+        return seeded.slice(0, n).map(o => o.x);
+    }
+    function setDynamicBadge(el) {
+        if (!el) return;
+        el.textContent = '动态 · API';
+        el.style.background = '#e3f6ec';
+        el.style.color = '#2c9e6e';
+    }
+
+    // 缓存 API 总数，避免重复请求
+    const EMBED_API_COUNTS = { uni: 0, exam: 0, topic: 0 };
+
+    async function loadEmbedData() {
+        // 1) 院校
+        const uniJson = await safeFetch('/api/universities');
+        if (uniJson && Array.isArray(uniJson.data)) {
+            EMBED_API_COUNTS.uni = uniJson.total || uniJson.data.length;
+            const uniList = pickItems(uniJson.data, 5).map(mapUni);
+            document.getElementById('embUniList').innerHTML = uniList.map(fmtUni).join('');
+            document.getElementById('embUniTotal').textContent = EMBED_API_COUNTS.uni;
+            setDynamicBadge(document.getElementById('embUniSrc'));
+        }
+
+        // 2) 真题
+        const examJson = await safeFetch('/api/exams?per_page=100');
+        if (examJson && Array.isArray(examJson.data)) {
+            EMBED_API_COUNTS.exam = examJson.total || examJson.data.length;
+            const examList = pickItems(examJson.data, 5).map(mapExam);
+            document.getElementById('embExamList').innerHTML = examList.map(fmtExam).join('');
+            document.getElementById('embExamTotal').textContent = EMBED_API_COUNTS.exam;
+            setDynamicBadge(document.getElementById('embExamSrc'));
+        }
+
+        // 3) 专题
+        const topicJson = await safeFetch('/api/topics');
+        if (topicJson && Array.isArray(topicJson.data)) {
+            EMBED_API_COUNTS.topic = topicJson.total || topicJson.data.length;
+            const topicList = pickItems(topicJson.data, 5).map(mapTopic);
+            document.getElementById('embTopicList').innerHTML = topicList.map(fmtTopic).join('');
+            document.getElementById('embTopicTotal').textContent = EMBED_API_COUNTS.topic;
+            setDynamicBadge(document.getElementById('embTopicSrc'));
+        }
+
+        // 4) 热点：优先拉 60s 公共实例的微博榜，失败则回退静态
+        const hotJson = await safeFetch('https://60s-api.viki.moe/v2/weibo', 4000);
+        if (hotJson && (Array.isArray(hotJson.data) || Array.isArray(hotJson))) {
+            const body = Array.isArray(hotJson) ? hotJson : hotJson.data;
+            const hotList = body.slice(0, 5).map(mapHot);
+            document.getElementById('embHotList').innerHTML = hotList.map(fmtHot).join('');
+            setDynamicBadge(document.getElementById('embHotSrc'));
+        }
+    }
+
+    function renderEmbed() {
+        // —— 1) 院校 ——
+        const uniUL = document.getElementById('embUniList');
+        const uniSrc = document.getElementById('embUniSrc');
+        let unis = EMBED_STATIC.unis.slice(0, 5);
+        try {
+            const favU = JSON.parse(localStorage.getItem('fav_universities') || '[]');
+            if (Array.isArray(favU) && favU.length > 0) {
+                uniSrc.textContent = '动态 · 收藏';
+                uniSrc.style.background = '#e3f6ec';
+                uniSrc.style.color = '#2c9e6e';
+                unis = favU.slice(0, 5).map(name => ({ name, level: '收藏', city: '—', score: '—', ratio: '—', tag: '★', tagClass: 'green' }));
+            }
+        } catch(e) {}
+        uniUL.innerHTML = unis.map(fmtUni).join('');
+
+        // —— 2) 真题 ——
+        const exUL = document.getElementById('embExamList');
+        const exSrc = document.getElementById('embExamSrc');
+        let exams = EMBED_STATIC.exams.slice();
+        try {
+            const favE = JSON.parse(localStorage.getItem('fav_exams') || '[]');
+            if (Array.isArray(favE) && favE.length > 0) {
+                exSrc.textContent = '动态 · 已练';
+                exSrc.style.background = '#e3f6ec';
+                exSrc.style.color = '#2c9e6e';
+                exams = favE.slice(0, 5).map(id => ({ univ: '收藏', year: '—', type: '真题', q: '题号 #' + id, meta: '点开查看详情与参考答案' }));
+            }
+        } catch(e) {}
+        exUL.innerHTML = exams.map(fmtExam).join('');
+
+        // —— 3) 热点 ——
+        const hotUL = document.getElementById('embHotList');
+        const hotSrc = document.getElementById('embHotSrc');
+        let hots = EMBED_STATIC.hots.slice();
+        try {
+            const recent = JSON.parse(localStorage.getItem('recent_hotspots') || '[]');
+            if (Array.isArray(recent) && recent.length > 0) {
+                hotSrc.textContent = '动态 · 最近浏览';
+                hotSrc.style.background = '#fff2e3';
+                hotSrc.style.color = '#d97b1e';
+                hots = recent.slice(0, 5).map((t, i) => ({ rank: i + 1, title: t, tag: '本地缓存', tagClass: 'orange' }));
+            }
+        } catch(e) {}
+        hotUL.innerHTML = hots.map(fmtHot).join('');
+
+        // —— 4) 专题 ——
+        const topUL = document.getElementById('embTopicList');
+        const topSrc = document.getElementById('embTopicSrc');
+        let tops = EMBED_STATIC.topics.slice();
+        try {
+            const favT = JSON.parse(localStorage.getItem('fav_topics') || '[]');
+            if (Array.isArray(favT) && favT.length > 0) {
+                topSrc.textContent = '动态 · 收藏';
+                topSrc.style.background = '#e3f6ec';
+                topSrc.style.color = '#2c9e6e';
+                tops = favT.slice(0, 5).map(name => ({ name, modules: '?', cases: '?', meta: '已收藏专题' }));
+            }
+        } catch(e) {}
+        topUL.innerHTML = tops.map(fmtTopic).join('');
+
+        // 后台异步拉取真实数据并刷新
+        loadEmbedData().catch(() => {});
+    }
+    renderEmbed();
+</script>
+    <script src="auth.js"></script>
+</body>
+</html>

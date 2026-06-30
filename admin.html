@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据管理后台 | 新传考研</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',sans-serif; background:#f4f7fc; color:#1e2f3e; padding-bottom:3rem; }
+.app-container { max-width:1400px; margin:0 auto; padding:1.5rem 2rem; }
+.topnav { display:flex; justify-content:space-between; align-items:center; background:white; border-radius:24px; padding:0.8rem 1.4rem; margin-bottom:1.6rem; box-shadow:0 4px 14px rgba(31,110,140,0.06); border:1px solid #e2edf2; flex-wrap:wrap; gap:12px; }
+.nav-logo { font-size:1.15rem; font-weight:800; background:linear-gradient(135deg,#1f6e8c,#2c9e6e); -webkit-background-clip:text; -webkit-text-fill-color:transparent; display:inline-flex; align-items:center; gap:8px; }
+.nav-logo i { color:#2c9e6e; -webkit-text-fill-color:initial; }
+.nav-links { display:flex; flex-wrap:wrap; gap:4px; }
+.nav-item { padding:0.45rem 0.85rem; border-radius:30px; font-size:0.82rem; font-weight:600; color:#4a6878; text-decoration:none; transition:0.15s; display:inline-flex; align-items:center; gap:6px; cursor:pointer; }
+.nav-item:hover { background:#eef6f9; color:#1f6e8c; }
+.nav-item.active { background:linear-gradient(135deg,#1f6e8c,#2c9e6e); color:white; box-shadow:0 4px 10px rgba(31,110,140,0.25); }
+
+/* Stats Cards */
+.stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin-bottom:1.6rem; }
+.stat-card { background:white; border-radius:20px; padding:1.5rem; text-align:center; border:1px solid #e2edf2; box-shadow:0 4px 14px rgba(31,110,140,0.06); transition:0.2s; }
+.stat-card:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(31,110,140,0.1); }
+.stat-card .icon { width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin:0 auto 0.6rem; }
+.stat-card .num { font-size:2rem; font-weight:800; }
+.stat-card .label { font-size:0.82rem; color:#7a8a96; margin-top:0.2rem; }
+
+/* Tabs */
+.tabs { display:flex; gap:4px; margin-bottom:1.2rem; background:white; border-radius:16px; padding:6px; border:1px solid #e2edf2; }
+.tab-btn { padding:0.6rem 1.2rem; border-radius:12px; font-size:0.85rem; font-weight:600; color:#4a6878; cursor:pointer; border:none; background:transparent; transition:0.15s; display:inline-flex; align-items:center; gap:6px; }
+.tab-btn:hover { background:#eef6f9; }
+.tab-btn.active { background:linear-gradient(135deg,#1f6e8c,#2c9e6e); color:white; }
+
+/* Table */
+.data-table { width:100%; border-collapse:collapse; background:white; border-radius:16px; overflow:hidden; border:1px solid #e2edf2; }
+.data-table th { background:#f0f5f8; padding:0.7rem 1rem; text-align:left; font-size:0.78rem; font-weight:700; color:#4a6878; text-transform:uppercase; letter-spacing:0.3px; }
+.data-table td { padding:0.65rem 1rem; font-size:0.85rem; border-top:1px solid #eef2f5; }
+.data-table tr:hover { background:#f8fbfd; }
+.badge { display:inline-block; padding:2px 8px; border-radius:8px; font-size:0.72rem; font-weight:600; }
+.badge-5 { background:#fde8e8; color:#e74c3c; }
+.badge-4 { background:#fff3e0; color:#f39c12; }
+.badge-3 { background:#e8f5e9; color:#27ae60; }
+.badge-2 { background:#e3f2fd; color:#2196f3; }
+.badge-1 { background:#f3e5f5; color:#9c27b0; }
+
+/* Buttons */
+.btn { padding:0.5rem 1rem; border-radius:10px; font-size:0.82rem; font-weight:600; cursor:pointer; border:none; transition:0.15s; display:inline-flex; align-items:center; gap:5px; }
+.btn-primary { background:linear-gradient(135deg,#1f6e8c,#2c9e6e); color:white; }
+.btn-primary:hover { opacity:0.9; transform:translateY(-1px); }
+.btn-danger { background:#fde8e8; color:#e74c3c; }
+.btn-danger:hover { background:#fcd5d5; }
+.btn-sm { padding:0.3rem 0.7rem; font-size:0.76rem; }
+.btn-ghost { background:transparent; border:1.5px solid #e2edf2; color:#4a6878; }
+.btn-ghost:hover { border-color:#1f6e8c; color:#1f6e8c; }
+
+/* Search */
+.search-bar { display:flex; gap:0.6rem; margin-bottom:1rem; flex-wrap:wrap; align-items:center; }
+.search-bar input, .search-bar select { padding:0.5rem 0.8rem; border:1.5px solid #e2edf2; border-radius:10px; font-size:0.85rem; outline:none; }
+.search-bar input:focus, .search-bar select:focus { border-color:#1f6e8c; }
+
+/* Modal */
+.modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; display:flex; align-items:center; justify-content:center; }
+.modal { background:white; border-radius:20px; padding:28px; width:560px; max-width:92vw; max-height:85vh; overflow-y:auto; box-shadow:0 20px 60px rgba(0,0,0,0.3); }
+.modal h2 { font-size:1.2rem; margin-bottom:16px; }
+.form-group { margin-bottom:12px; }
+.form-group label { display:block; font-size:0.8rem; font-weight:600; color:#4a6878; margin-bottom:4px; }
+.form-group input, .form-group textarea, .form-group select { width:100%; padding:8px 12px; border:1.5px solid #e2edf2; border-radius:10px; font-size:0.85rem; outline:none; font-family:inherit; }
+.form-group input:focus, .form-group textarea:focus { border-color:#1f6e8c; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+/* Login prompt */
+.login-prompt { text-align:center; padding:4rem 2rem; background:white; border-radius:20px; border:1px solid #e2edf2; }
+.login-prompt i { font-size:3rem; color:#b0c4d0; margin-bottom:1rem; }
+.login-prompt h2 { font-size:1.3rem; margin-bottom:0.5rem; }
+.login-prompt p { color:#7a8a96; margin-bottom:1.5rem; }
+
+.hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="app-container">
+    <!-- Nav -->
+    <nav class="topnav">
+        <div class="nav-logo"><i class="fas fa-database"></i> 数据管理后台</div>
+        <div class="nav-links">
+            <a class="nav-item" href="Index.html"><i class="fas fa-home"></i> 首页</a>
+            <a class="nav-item" href="universities.html"><i class="fas fa-school"></i> 院校</a>
+            <a class="nav-item" href="exams.html"><i class="fas fa-file-pen"></i> 真题</a>
+            <a class="nav-item" href="community.html"><i class="fas fa-comments"></i> 社区</a>
+            <a class="nav-item active" href="admin.html"><i class="fas fa-gear"></i> 管理</a>
+        </div>
+    </nav>
+
+    <!-- Login Gate -->
+    <div id="loginGate" class="login-prompt hidden">
+        <i class="fas fa-lock"></i>
+        <h2>需要管理员登录</h2>
+        <p>请使用管理员账号登录以管理数据</p>
+        <button class="btn btn-primary" onclick="XC_API.showLoginModal(checkLogin)"><i class="fas fa-sign-in-alt"></i> 登录</button>
+        <p style="margin-top:1rem;font-size:0.8rem;color:#aaa;">默认管理员: admin / admin123</p>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="hidden">
+        <!-- Stats -->
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="universities"><i class="fas fa-school"></i> 院校管理</button>
+            <button class="tab-btn" data-tab="exams"><i class="fas fa-file-pen"></i> 真题管理</button>
+            <button class="tab-btn" data-tab="topics"><i class="fas fa-layer-group"></i> 专题管理</button>
+            <button class="tab-btn" data-tab="posts"><i class="fas fa-comments"></i> 社区管理</button>
+        </div>
+
+        <!-- Tab: Universities -->
+        <div id="tab-universities">
+            <div class="search-bar">
+                <input id="univSearch" type="text" placeholder="搜索院校名称..." oninput="loadUniversities()">
+                <select id="univCity" onchange="loadUniversities()">
+                    <option value="">全部城市</option>
+                </select>
+                <select id="univDiff" onchange="loadUniversities()">
+                    <option value="">全部难度</option>
+                    <option value="5">★★★★★</option>
+                    <option value="4">★★★★</option>
+                    <option value="3">★★★</option>
+                    <option value="2">★★</option>
+                    <option value="1">★</option>
+                </select>
+                <button class="btn btn-primary" onclick="showUnivModal()"><i class="fas fa-plus"></i> 添加院校</button>
+            </div>
+            <table class="data-table">
+                <thead><tr><th>ID</th><th>院校名称</th><th>城市</th><th>分数线</th><th>报录比</th><th>难度</th><th>操作</th></tr></thead>
+                <tbody id="univTableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- Tab: Exams -->
+        <div id="tab-exams" class="hidden">
+            <div class="search-bar">
+                <select id="examUniv" onchange="loadExams()"><option value="">全部院校</option></select>
+                <select id="examType" onchange="loadExams()">
+                    <option value="">全部题型</option>
+                    <option value="名词解释">名词解释</option>
+                    <option value="简答">简答</option>
+                    <option value="论述">论述</option>
+                    <option value="实务">实务</option>
+                </select>
+                <input id="examKeyword" type="text" placeholder="搜索题目关键词..." oninput="loadExams()">
+                <button class="btn btn-primary" onclick="showExamModal()"><i class="fas fa-plus"></i> 添加真题</button>
+            </div>
+            <table class="data-table">
+                <thead><tr><th>ID</th><th>院校</th><th>题型</th><th>题目</th><th>操作</th></tr></thead>
+                <tbody id="examTableBody"></tbody>
+            </table>
+            <div id="examPagination" style="margin-top:1rem;text-align:center;"></div>
+        </div>
+
+        <!-- Tab: Topics -->
+        <div id="tab-topics" class="hidden">
+            <table class="data-table">
+                <thead><tr><th>ID</th><th>专题名称</th><th>副标题</th><th>进度</th><th>核心知识点</th><th>案例数</th></tr></thead>
+                <tbody id="topicTableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- Tab: Posts -->
+        <div id="tab-posts" class="hidden">
+            <table class="data-table">
+                <thead><tr><th>ID</th><th>标题</th><th>分类</th><th>浏览</th><th>点赞</th><th>评论</th><th>发布时间</th></tr></thead>
+                <tbody id="postTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script>
+let currentUser = null;
+let examPage = 1;
+
+// ---- 登录检查 ----
+async function checkLogin() {
+    if (!XC_API.isLoggedIn()) {
+        document.getElementById('loginGate').classList.remove('hidden');
+        document.getElementById('mainContent').classList.add('hidden');
+        return;
+    }
+    try {
+        currentUser = await XC_API.auth.me();
+        if (currentUser.role !== 'admin') {
+            alert('需要管理员权限');
+            document.getElementById('loginGate').classList.remove('hidden');
+            document.getElementById('mainContent').classList.add('hidden');
+            return;
+        }
+        document.getElementById('loginGate').classList.add('hidden');
+        document.getElementById('mainContent').classList.remove('hidden');
+        loadAll();
+    } catch (e) {
+        document.getElementById('loginGate').classList.remove('hidden');
+        document.getElementById('mainContent').classList.add('hidden');
+    }
+}
+
+// ---- Stats ----
+async function loadStats() {
+    const s = await XC_API.stats.get();
+    const cards = [
+        { icon:'fa-school', color:'#e3f0f6', num:s.universities, label:'院校' },
+        { icon:'fa-file-pen', color:'#e3f6ec', num:s.exams, label:'真题' },
+        { icon:'fa-layer-group', color:'#fbe3ed', num:s.topics, label:'专题' },
+        { icon:'fa-comments', color:'#fff3e0', num:s.posts, label:'帖子' },
+        { icon:'fa-sticky-note', color:'#f3e5f5', num:s.notes, label:'笔记' },
+        { icon:'fa-users', color:'#e8eaf6', num:s.users, label:'用户' }
+    ];
+    document.getElementById('statsGrid').innerHTML = cards.map(c => `
+        <div class="stat-card">
+            <div class="icon" style="background:${c.color};"><i class="fas ${c.icon}"></i></div>
+            <div class="num">${c.num}</div>
+            <div class="label">${c.label}</div>
+        </div>
+    `).join('');
+}
+
+// ---- Universities ----
+async function loadUniversities() {
+    const params = {};
+    const search = document.getElementById('univSearch').value;
+    const city = document.getElementById('univCity').value;
+    const diff = document.getElementById('univDiff').value;
+    if (city) params.city = city;
+    if (diff) params.difficulty = diff;
+
+    const data = await XC_API.universities.list(params);
+    let filtered = data.data;
+    if (search) filtered = filtered.filter(u => u.name.includes(search));
+
+    // Populate city filter
+    if (!document.getElementById('univCity').options.length > 1) {
+        const cities = [...new Set(data.data.map(u => u.city))].sort();
+        cities.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c; opt.textContent = c;
+            document.getElementById('univCity').appendChild(opt);
+        });
+    }
+
+    document.getElementById('univTableBody').innerHTML = filtered.map(u => `
+        <tr>
+            <td><code>${u.id}</code></td>
+            <td><strong>${u.name}</strong></td>
+            <td>${u.city}</td>
+            <td>${u.score_num || '-'}</td>
+            <td>${u.ratio || '-'}</td>
+            <td><span class="badge badge-${u.difficulty}">${'★'.repeat(u.difficulty)}</span></td>
+            <td>
+                <button class="btn btn-ghost btn-sm" onclick="showUnivModal('${u.id}')"><i class="fas fa-edit"></i></button>
+                <button class="btn btn-danger btn-sm" onclick="deleteUniv('${u.id}')"><i class="fas fa-trash"></i></button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+async function showUnivModal(id) {
+    let univ = { id:'', name:'', city:'', level:[], score_subject:'', score_num:0, ratio:'', difficulty:3, years:'', fee:'', plan:'', books:[], feature:'' };
+    if (id) {
+        univ = await XC_API.universities.get(id);
+    }
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.innerHTML = `
+        <div class="modal">
+            <h2>${id ? '编辑院校' : '添加院校'}</h2>
+            <div class="form-row">
+                <div class="form-group"><label>ID（英文缩写）</label><input id="f-id" value="${univ.id}" ${id?'readonly':''}></div>
+                <div class="form-group"><label>院校名称</label><input id="f-name" value="${univ.name}"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>城市</label><input id="f-city" value="${univ.city}"></div>
+                <div class="form-group"><label>难度 (1-5)</label><input id="f-diff" type="number" min="1" max="5" value="${univ.difficulty}"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>分数科目</label><input id="f-subj" value="${univ.score_subject||''}"></div>
+                <div class="form-group"><label>分数线</label><input id="f-score" type="number" value="${univ.score_num||0}"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>报录比</label><input id="f-ratio" value="${univ.ratio||''}"></div>
+                <div class="form-group"><label>学制</label><input id="f-years" value="${univ.years||''}"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>学费</label><input id="f-fee" value="${univ.fee||''}"></div>
+                <div class="form-group"><label>招生计划</label><input id="f-plan" value="${univ.plan||''}"></div>
+            </div>
+            <div class="form-group"><label>标签（逗号分隔）</label><input id="f-level" value="${(univ.level||[]).join(',')}"></div>
+            <div class="form-group"><label>参考书目（每行一本）</label><textarea id="f-books" rows="3">${(univ.books||[]).join('\n')}</textarea></div>
+            <div class="form-group"><label>院校特色</label><textarea id="f-feature" rows="3">${univ.feature||''}</textarea></div>
+            <div style="display:flex;gap:10px;margin-top:16px;">
+                <button class="btn btn-primary" onclick="saveUniv(${id?'\''+id+'\'':'null'})">保存</button>
+                <button class="btn btn-ghost" onclick="this.closest('.modal-overlay').remove()">取消</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+}
+
+async function saveUniv(id) {
+    const data = {
+        id: document.getElementById('f-id').value.trim(),
+        name: document.getElementById('f-name').value.trim(),
+        city: document.getElementById('f-city').value.trim(),
+        difficulty: parseInt(document.getElementById('f-diff').value),
+        score_subject: document.getElementById('f-subj').value.trim(),
+        score_num: parseInt(document.getElementById('f-score').value),
+        ratio: document.getElementById('f-ratio').value.trim(),
+        years: document.getElementById('f-years').value.trim(),
+        fee: document.getElementById('f-fee').value.trim(),
+        plan: document.getElementById('f-plan').value.trim(),
+        level: document.getElementById('f-level').value.split(',').map(s=>s.trim()).filter(Boolean),
+        books: document.getElementById('f-books').value.split('\n').map(s=>s.trim()).filter(Boolean),
+        feature: document.getElementById('f-feature').value.trim()
+    };
+    try {
+        if (id) {
+            await XC_API.universities.update(id, data);
+        } else {
+            await XC_API.universities.create(data);
+        }
+        document.querySelector('.modal-overlay').remove();
+        loadUniversities();
+        loadStats();
+    } catch (e) { alert(e.message); }
+}
+
+async function deleteUniv(id) {
+    if (!confirm('确定删除院校 ' + id + '？关联的真题也会被删除。')) return;
+    try {
+        await XC_API.universities.remove(id);
+        loadUniversities();
+        loadStats();
+    } catch (e) { alert(e.message); }
+}
+
+// ---- Exams ----
+async function loadExams() {
+    const params = { page: examPage, per_page: 15 };
+    const univ = document.getElementById('examUniv').value;
+    const type = document.getElementById('examType').value;
+    const kw = document.getElementById('examKeyword').value;
+    if (univ) params.university_id = univ;
+    if (type) params.type = type;
+    if (kw) params.keyword = kw;
+
+    const data = await XC_API.exams.list(params);
+
+    // Populate university filter
+    if (document.getElementById('examUniv').options.length <= 1) {
+        const allUniv = await XC_API.universities.list();
+        allUniv.data.forEach(u => {
+            const opt = document.createElement('option');
+            opt.value = u.id; opt.textContent = u.name;
+            document.getElementById('examUniv').appendChild(opt);
+        });
+    }
+
+    document.getElementById('examTableBody').innerHTML = data.data.map(e => `
+        <tr>
+            <td>${e.id}</td>
+            <td>${e.university_name || e.university_id}</td>
+            <td><span class="badge badge-${e.type==='论述'?'5':e.type==='简答'?'4':'3'}">${e.type}</span></td>
+            <td style="max-width:400px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${e.question.substring(0,60)}...</td>
+            <td>
+                <button class="btn btn-ghost btn-sm" onclick="viewExam(${e.id})"><i class="fas fa-eye"></i></button>
+                <button class="btn btn-danger btn-sm" onclick="deleteExam(${e.id})"><i class="fas fa-trash"></i></button>
+            </td>
+        </tr>
+    `).join('');
+
+    // Pagination
+    const totalPages = Math.ceil(data.total / data.per_page);
+    document.getElementById('examPagination').innerHTML = totalPages > 1 ? `
+        <button class="btn btn-ghost btn-sm" ${examPage<=1?'disabled':''} onclick="examPage--;loadExams()">上一页</button>
+        <span style="margin:0 12px;font-size:0.85rem;">第 ${examPage} / ${totalPages} 页（共 ${data.total} 题）</span>
+        <button class="btn btn-ghost btn-sm" ${examPage>=totalPages?'disabled':''} onclick="examPage++;loadExams()">下一页</button>
+    ` : `<span style="font-size:0.85rem;color:#888;">共 ${data.total} 题</span>`;
+}
+
+async function showExamModal() {
+    const allUniv = await XC_API.universities.list();
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.innerHTML = `
+        <div class="modal">
+            <h2>添加真题</h2>
+            <div class="form-group"><label>院校</label>
+                <select id="ef-univ">${allUniv.data.map(u=>`<option value="${u.id}">${u.name}</option>`).join('')}</select>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>题型</label>
+                    <select id="ef-type">
+                        <option value="名词解释">名词解释</option>
+                        <option value="简答">简答</option>
+                        <option value="论述">论述</option>
+                        <option value="实务">实务</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>年份</label><input id="ef-year" placeholder="如 2024 学硕"></div>
+            </div>
+            <div class="form-group"><label>题目</label><textarea id="ef-q" rows="3"></textarea></div>
+            <div class="form-group"><label>参考答案</label><textarea id="ef-a" rows="6"></textarea></div>
+            <div class="form-group"><label>来源</label><input id="ef-src" placeholder="如 xx大学真题集"></div>
+            <div class="form-group"><label>备注</label><input id="ef-notice" placeholder="如 真题偏理论深度"></div>
+            <div style="display:flex;gap:10px;margin-top:16px;">
+                <button class="btn btn-primary" onclick="saveExam()">保存</button>
+                <button class="btn btn-ghost" onclick="this.closest('.modal-overlay').remove()">取消</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+}
+
+async function saveExam() {
+    const data = {
+        university_id: document.getElementById('ef-univ').value,
+        type: document.getElementById('ef-type').value,
+        year: document.getElementById('ef-year').value.trim(),
+        question: document.getElementById('ef-q').value.trim(),
+        answer: document.getElementById('ef-a').value.trim(),
+        src: document.getElementById('ef-src').value.trim(),
+        notice: document.getElementById('ef-notice').value.trim()
+    };
+    if (!data.question || !data.answer) { alert('题目和答案不能为空'); return; }
+    try {
+        await XC_API.exams.create(data);
+        document.querySelector('.modal-overlay').remove();
+        loadExams();
+        loadStats();
+    } catch (e) { alert(e.message); }
+}
+
+function viewExam(id) {
+    window.open('exams.html', '_blank');
+}
+
+async function deleteExam(id) {
+    if (!confirm('确定删除这道真题？')) return;
+    // Note: delete exam API not yet in the frontend, use direct fetch
+    try {
+        const resp = await fetch('/api/exams/' + id, {
+            method: 'DELETE',
+            headers: { 'Authorization': 'Bearer ' + XC_API.getToken() }
+        });
+        if (resp.ok) { loadExams(); loadStats(); }
+        else { alert('删除失败'); }
+    } catch (e) { alert(e.message); }
+}
+
+// ---- Topics ----
+async function loadTopics() {
+    const data = await XC_API.topics.list();
+    document.getElementById('topicTableBody').innerHTML = data.data.map(t => `
+        <tr>
+            <td>${t.id}</td>
+            <td><strong>${t.name}</strong></td>
+            <td>${t.subtitle||'-'}</td>
+            <td>${t.progress}%</td>
+            <td>${(t.core||[]).length} 个</td>
+            <td>${(t.cases||[]).length} 个</td>
+        </tr>
+    `).join('');
+}
+
+// ---- Posts ----
+async function loadPosts() {
+    const data = await XC_API.posts.list();
+    document.getElementById('postTableBody').innerHTML = data.data.length ? data.data.map(p => `
+        <tr>
+            <td>${p.id}</td>
+            <td>${p.title.substring(0,30)}</td>
+            <td>${p.category}</td>
+            <td>${p.views}</td>
+            <td>${p.likes}</td>
+            <td>${p.comment_count||0}</td>
+            <td>${(p.created_at||'').substring(0,16)}</td>
+        </tr>
+    `).join('') : '<tr><td colspan="7" style="text-align:center;color:#aaa;padding:2rem;">暂无帖子</td></tr>';
+}
+
+// ---- Tab Switching ----
+document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('[id^="tab-"]').forEach(t => t.classList.add('hidden'));
+        document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+    };
+});
+
+// ---- Load All ----
+async function loadAll() {
+    await loadStats();
+    await loadUniversities();
+    await loadExams();
+    await loadTopics();
+    await loadPosts();
+}
+
+// ---- Init ----
+checkLogin();
+</script>
+    <script src="auth.js"></script>
+</body>
+</html>

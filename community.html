@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习社区 | 发呆大王ww · 新传考研</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f4f7fc; color: #1e2f3e; padding-bottom: 3rem; }
+        .app-container { max-width: 1400px; margin: 0 auto; padding: 1.5rem 2rem; }
+
+        .topnav { display: flex; justify-content: space-between; align-items: center;
+            background: white; border-radius: 24px; padding: 0.8rem 1.4rem;
+            margin-bottom: 1.6rem; box-shadow: 0 4px 14px rgba(31,110,140,0.06);
+            border: 1px solid #e2edf2; flex-wrap: wrap; gap: 12px; }
+        .nav-logo { font-size: 1.15rem; font-weight: 800; color: transparent;
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            background-clip: text; -webkit-background-clip: text;
+            display: inline-flex; align-items: center; gap: 8px; }
+        .nav-logo i { color: #2c9e6e; background: none; -webkit-text-fill-color: initial; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+        .nav-item { padding: 0.45rem 0.85rem; border-radius: 30px; font-size: 0.82rem;
+            font-weight: 600; color: #4a6878; transition: 0.15s;
+            display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .nav-item:hover { background: #eef6f9; color: #1f6e8c; }
+        .nav-item.active { background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            color: white; box-shadow: 0 4px 10px rgba(31,110,140,0.25); }
+        .nav-cta { background: #fff7e5; color: #b9761e !important; }
+        .nav-cta:hover { background: #ffe9b8; color: #b9761e !important; }
+        .nav-hamburger { display: none; background: none; border: none; font-size: 1.2rem; color: #1f6e8c; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links { display: none; width: 100%; flex-direction: column; }
+            .nav-links.open { display: flex; }
+            .nav-hamburger { display: inline-block; }
+        }
+
+        .page-header {
+            background: white; border-radius: 28px; padding: 1.8rem 2rem;
+            margin-bottom: 1.5rem; border: 1px solid #e2edf2;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 1rem;
+        }
+        .page-header h1 { font-size: 1.7rem; color: #1f6e8c; font-weight: 800; }
+        .page-header p { color: #5a7b8c; font-size: 0.9rem; margin-top: 4px; }
+        .community-stats {
+            display: flex; gap: 1.5rem; flex-wrap: wrap;
+        }
+        .cs-item { text-align: center; }
+        .cs-item strong {
+            display: block; font-size: 1.5rem;
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            background-clip: text; -webkit-background-clip: text; color: transparent;
+        }
+        .cs-item small { font-size: 0.7rem; color: #88aaba; }
+
+        /* 主体三栏 */
+        .comm-layout { display: grid; grid-template-columns: 240px 1fr 320px; gap: 1.5rem; }
+
+        /* 左侧导航 */
+        .comm-side {
+            background: white; border-radius: 22px; padding: 1.2rem 1.4rem;
+            border: 1px solid #e2edf2; height: fit-content;
+            position: sticky; top: 1rem;
+        }
+        .comm-side h3 { font-size: 0.95rem; color: #1f6e8c; margin-bottom: 0.8rem;
+            display: flex; align-items: center; gap: 8px; }
+        .side-nav { list-style: none; }
+        .side-nav li {
+            display: flex; align-items: center; gap: 10px;
+            padding: 0.6rem 0.8rem; border-radius: 14px;
+            cursor: pointer; transition: 0.15s; font-size: 0.85rem;
+            color: #4a6878; font-weight: 500;
+        }
+        .side-nav li:hover { background: #eef6f9; color: #1f6e8c; }
+        .side-nav li.active {
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            color: white;
+        }
+        .side-nav li .badge {
+            margin-left: auto; background: #e67e22; color: white;
+            font-size: 0.7rem; padding: 1px 8px; border-radius: 20px;
+        }
+        .side-nav li.active .badge { background: rgba(255,255,255,0.25); }
+
+        /* 中间：发布区 + 动态流 */
+        .post-area {
+            background: white; border-radius: 22px; padding: 1.2rem 1.5rem;
+            border: 1px solid #e2edf2; margin-bottom: 1.2rem;
+        }
+        .post-input {
+            display: flex; gap: 10px; align-items: flex-start;
+        }
+        .avatar {
+            width: 42px; height: 42px; border-radius: 50%;
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            color: white; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; flex-shrink: 0;
+        }
+        .post-input textarea {
+            flex: 1; border: 1px solid #cbdde6; border-radius: 16px;
+            padding: 0.7rem 1rem; font-family: inherit; font-size: 0.9rem;
+            min-height: 60px; resize: vertical; background: #fafeff; outline: none;
+        }
+        .post-input textarea:focus { border-color: #1f6e8c; background: white; }
+        .post-tools {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 0.8rem; flex-wrap: wrap; gap: 8px;
+        }
+        .post-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+        .post-tag {
+            background: #eef3f8; padding: 0.3rem 0.8rem; border-radius: 30px;
+            font-size: 0.75rem; color: #4a6878; cursor: pointer;
+            border: 1px solid transparent;
+        }
+        .post-tag:hover { background: #d3e4ec; }
+        .post-tag.active { background: #1f6e8c; color: white; border-color: #1f6e8c; }
+        .post-submit {
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            color: white; border: none; padding: 0.5rem 1.4rem;
+            border-radius: 30px; font-weight: 600; cursor: pointer; font-size: 0.85rem;
+        }
+        .post-submit:hover { transform: scale(1.03); }
+
+        /* 动态卡片 */
+        .post-card {
+            background: white; border-radius: 22px; padding: 1.4rem 1.5rem;
+            border: 1px solid #e2edf2; margin-bottom: 1rem;
+        }
+        .post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 0.8rem; }
+        .post-head .avatar { width: 38px; height: 38px; font-size: 0.9rem; }
+        .post-user { flex: 1; }
+        .post-user strong { color: #1f6e8c; font-size: 0.9rem; }
+        .post-user small { display: block; color: #88aaba; font-size: 0.72rem; }
+        .post-tag-display {
+            background: #eaf4f9; color: #1f6e8c;
+            padding: 2px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600;
+        }
+        .post-content {
+            color: #2c4b5c; font-size: 0.9rem; line-height: 1.7; margin: 0.4rem 0;
+            white-space: pre-wrap;
+        }
+        .post-image {
+            width: 100%; max-height: 200px; object-fit: cover;
+            border-radius: 14px; margin: 0.6rem 0;
+        }
+        .post-stats {
+            display: flex; gap: 1.2rem; padding-top: 0.6rem;
+            border-top: 1px dashed #e2edf2; margin-top: 0.6rem;
+        }
+        .ps-btn {
+            background: none; border: none; font-size: 0.8rem;
+            color: #88aaba; cursor: pointer; padding: 4px 8px;
+            border-radius: 20px; display: flex; align-items: center; gap: 4px;
+            transition: 0.15s;
+        }
+        .ps-btn:hover { background: #eef6f9; color: #1f6e8c; }
+        .ps-btn.liked { color: #c44569; }
+
+        /* 右侧：打卡 + 排行 + 研友 */
+        .right-area { display: flex; flex-direction: column; gap: 1.2rem; }
+        .punch-card {
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            color: white; border-radius: 22px; padding: 1.4rem;
+            text-align: center;
+        }
+        .punch-card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+        .punch-card p { font-size: 0.8rem; opacity: 0.9; }
+        .punch-btn {
+            background: white; color: #1f6e8c; border: none;
+            padding: 0.6rem 1.4rem; border-radius: 30px; font-weight: 700;
+            cursor: pointer; margin-top: 0.8rem; font-size: 0.9rem;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .punch-btn:hover { transform: scale(1.05); }
+        .punch-btn.done { background: #fff7e5; color: #b9761e; }
+        .punch-streak {
+            display: flex; gap: 4px; justify-content: center;
+            margin-top: 0.8rem;
+        }
+        .streak-day {
+            width: 28px; height: 28px; border-radius: 6px;
+            background: rgba(255,255,255,0.18); color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem; font-weight: 600;
+        }
+        .streak-day.done { background: white; color: #1f6e8c; }
+
+        .rank-card {
+            background: white; border-radius: 22px; padding: 1.2rem 1.4rem;
+            border: 1px solid #e2edf2;
+        }
+        .rank-card h3 {
+            color: #1f6e8c; font-size: 0.95rem; margin-bottom: 0.8rem;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .rank-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 0.5rem 0; border-bottom: 1px dashed #e2edf2;
+        }
+        .rank-item:last-child { border-bottom: none; }
+        .rank-num {
+            width: 22px; height: 22px; border-radius: 6px;
+            background: #eef3f8; color: #4a6878; font-size: 0.75rem; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .rank-num.gold { background: #f4b740; color: white; }
+        .rank-num.silver { background: #a8b8c0; color: white; }
+        .rank-num.bronze { background: #d99858; color: white; }
+        .rank-info { flex: 1; font-size: 0.8rem; }
+        .rank-info strong { color: #1f6e8c; }
+        .rank-info small { display: block; color: #88aaba; font-size: 0.7rem; }
+        .rank-score { color: #2c9e6e; font-weight: 700; font-size: 0.85rem; }
+
+        footer { text-align: center; margin-top: 2rem; font-size: 0.75rem; color: #8ba9bb; }
+
+        @media (max-width: 1100px) { .comm-layout { grid-template-columns: 1fr; } .comm-side { position: static; } }
+    </style>
+</head>
+<body>
+<div class="app-container">
+
+    <nav class="topnav">
+        <a href="Index.html" class="nav-logo"><i class="fas fa-brain"></i> 发呆大王ww</a>
+        <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+        <div class="nav-links">
+            <a href="Index.html" class="nav-item"><i class="fas fa-house"></i> 首页</a>
+            <a href="hub.html" class="nav-item"><i class="fas fa-compass"></i> 学习中心</a>
+            <a href="timeline.html" class="nav-item"><i class="fas fa-route"></i> 时间规划</a>
+            <a href="universities.html" class="nav-item"><i class="fas fa-graduation-cap"></i> 院校库</a>
+            <a href="topics.html" class="nav-item"><i class="fas fa-bookmark"></i> 专题突破</a>
+            <a href="exams.html" class="nav-item"><i class="fas fa-file-lines"></i> 真题库</a>
+            <a href="hotspot.html" class="nav-item"><i class="fas fa-fire"></i> 热点雷达</a>
+            <a href="community.html" class="nav-item active"><i class="fas fa-users"></i> 学习社区</a>
+            <a href="kaoyan.html" class="nav-item nav-cta"><i class="fas fa-rocket"></i> 学习舱</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div>
+            <h1>👥 学习社区 · 研友圈</h1>
+            <p>每日打卡 · 提问答疑 · 心得分享 · 找到一起上岸的同行者</p>
+        </div>
+        <div class="community-stats">
+            <div class="cs-item"><strong>2.3k</strong><small>研友在线</small></div>
+            <div class="cs-item"><strong>8.5k</strong><small>本周打卡</small></div>
+            <div class="cs-item"><strong>1.2k</strong><small>提问已答</small></div>
+        </div>
+    </div>
+
+    <div class="comm-layout">
+        <!-- 左侧 -->
+        <div class="comm-side">
+            <h3><i class="fas fa-compass" style="color:#1f6e8c;"></i> 社区导航</h3>
+            <ul class="side-nav" id="sideNav">
+                <li class="active" data-section="hot" onclick="switchSection('hot',this)"><i class="fas fa-fire"></i> 热门动态</li>
+                <li data-section="punch" onclick="switchSection('punch',this)"><i class="fas fa-bullhorn"></i> 我的打卡 <span class="badge">23</span></li>
+                <li data-section="qa" onclick="switchSection('qa',this)"><i class="fas fa-question-circle"></i> 提问专区</li>
+                <li data-section="share" onclick="switchSection('share',this)"><i class="fas fa-pen-fancy"></i> 心得分享</li>
+                <li data-section="friends" onclick="switchSection('friends',this)"><i class="fas fa-users"></i> 研友圈</li>
+                <li data-section="rank" onclick="switchSection('rank',this)"><i class="fas fa-medal"></i> 排行榜</li>
+                <li data-section="fav" onclick="switchSection('fav',this)"><i class="fas fa-bookmark"></i> 我的收藏</li>
+            </ul>
+
+            <h3 style="margin-top:1.2rem;"><i class="fas fa-filter" style="color:#2c9e6e;"></i> 话题筛选</h3>
+            <ul class="side-nav">
+                <li><i class="fas fa-hashtag"></i> 经验分享</li>
+                <li><i class="fas fa-hashtag"></i> 资料互换</li>
+                <li><i class="fas fa-hashtag"></i> 研友组队</li>
+                <li><i class="fas fa-hashtag"></i> 情绪树洞</li>
+                <li><i class="fas fa-hashtag"></i> 院校讨论</li>
+            </ul>
+        </div>
+
+        <!-- 中间 -->
+        <div id="mainColumn">
+            <!-- 频道标题（切换时动态更新） -->
+            <div id="sectionBanner" style="display:none;background:white;border-radius:22px;padding:1rem 1.5rem;border:1px solid #e2edf2;margin-bottom:1rem;display:flex;align-items:center;gap:10px;">
+                <span id="sectionIcon" style="font-size:1.4rem;"></span>
+                <div>
+                    <div id="sectionTitle" style="font-weight:800;color:#1f6e8c;font-size:1.1rem;"></div>
+                    <div id="sectionDesc" style="font-size:0.8rem;color:#88aaba;margin-top:2px;"></div>
+                </div>
+            </div>
+
+            <!-- 发布区（仅特定频道显示） -->
+            <div class="post-area" id="postArea">
+                <div class="post-input">
+                    <div class="avatar">我</div>
+                    <textarea id="postText" placeholder="分享你的备考心得、提问、资料…"></textarea>
+                </div>
+                <div class="post-tools">
+                    <div class="post-tags" id="postTags">
+                        <span class="post-tag" onclick="togglePostTag(this)">#经验分享</span>
+                        <span class="post-tag" onclick="togglePostTag(this)">#资料</span>
+                        <span class="post-tag" onclick="togglePostTag(this)">#提问</span>
+                        <span class="post-tag" onclick="togglePostTag(this)">#研友</span>
+                        <span class="post-tag" onclick="togglePostTag(this)">#院校</span>
+                    </div>
+                    <button class="post-submit" onclick="submitPost()"><i class="fas fa-paper-plane"></i> 发布</button>
+                </div>
+            </div>
+
+            <!-- 动态流 / 各频道主体内容 -->
+            <div id="postList"></div>
+        </div>
+
+        <!-- 右侧 -->
+        <div class="right-area">
+            <!-- 打卡 -->
+            <div class="punch-card">
+                <h3>📅 今日打卡 <span id="punchTodayDate" style="font-size:0.7rem;font-weight:500;color:#88aaba;margin-left:6px;"></span></h3>
+                <p id="punchStatus">坚持就是胜利！</p>
+                <button class="punch-btn" id="punchBtn" onclick="doPunch()">
+                    <i class="fas fa-check-circle"></i> <span id="punchText">打卡</span>
+                </button>
+                <div class="punch-streak" id="punchStreak"></div>
+                <div style="margin-top:0.8rem;padding-top:0.8rem;border-top:1px dashed #e2edf2;display:flex;align-items:center;gap:6px;">
+                    <span style="font-size:0.78rem;color:#4a6878;">⏱ 今日学时:</span>
+                    <input type="number" id="todayHoursInput" min="0" max="24" step="0.5" placeholder="0"
+                        style="flex:1;width:60px;padding:0.3rem 0.5rem;border:1.5px solid #d0e4ed;border-radius:8px;font-size:0.85rem;outline:none;color:#1f6e8c;font-weight:600;text-align:center;"
+                        oninput="updateTodayHours(this.value)">
+                    <span style="font-size:0.78rem;color:#4a6878;">小时</span>
+                </div>
+                <div style="margin-top:0.6rem;">
+                    <input type="text" id="todayNoteInput" placeholder="📝 今日学习内容..."
+                        style="width:100%;padding:0.4rem 0.6rem;border:1.5px solid #d0e4ed;border-radius:8px;font-size:0.8rem;outline:none;"
+                        maxlength="80" onblur="updateTodayNote(this.value)">
+                </div>
+            </div>
+
+            <!-- 排行榜 -->
+            <div class="rank-card">
+                <h3><i class="fas fa-trophy" style="color:#e67e22;"></i> 本周学习榜</h3>
+                <div class="rank-item">
+                    <div class="rank-num gold">1</div>
+                    <div class="rank-info"><strong>小羊爱学习</strong><small>打卡 7 天 · 学时 42h</small></div>
+                    <div class="rank-score">2980</div>
+                </div>
+                <div class="rank-item">
+                    <div class="rank-num silver">2</div>
+                    <div class="rank-info"><strong>新传小新</strong><small>打卡 7 天 · 学时 38h</small></div>
+                    <div class="rank-score">2750</div>
+                </div>
+                <div class="rank-item">
+                    <div class="rank-num bronze">3</div>
+                    <div class="rank-info"><strong>上岸小白</strong><small>打卡 6 天 · 学时 36h</small></div>
+                    <div class="rank-score">2620</div>
+                </div>
+                <div class="rank-item">
+                    <div class="rank-num">4</div>
+                    <div class="rank-info"><strong>发呆大王ww</strong><small>打卡 6 天 · 学时 32h</small></div>
+                    <div class="rank-score">2380</div>
+                </div>
+                <div class="rank-item">
+                    <div class="rank-num">5</div>
+                    <div class="rank-info"><strong>媒介素养家</strong><small>打卡 5 天 · 学时 28h</small></div>
+                    <div class="rank-score">2120</div>
+                </div>
+            </div>
+
+            <!-- 推荐研友 -->
+            <div class="rank-card">
+                <h3><i class="fas fa-user-friends" style="color:#1f6e8c;"></i> 推荐研友</h3>
+                <div class="rank-item">
+                    <div class="avatar" style="width:32px;height:32px;font-size:0.75rem;">羊</div>
+                    <div class="rank-info"><strong>小羊爱学习</strong><small>目标：人大 · 进度 78%</small></div>
+                    <button class="ps-btn" style="background:#1f6e8c;color:white;">+关注</button>
+                </div>
+                <div class="rank-item">
+                    <div class="avatar" style="width:32px;height:32px;font-size:0.75rem;background:linear-gradient(135deg,#c44569,#e67e22);">新</div>
+                    <div class="rank-info"><strong>新传小新</strong><small>目标：复旦 · 进度 65%</small></div>
+                    <button class="ps-btn" style="background:#1f6e8c;color:white;">+关注</button>
+                </div>
+                <div class="rank-item">
+                    <div class="avatar" style="width:32px;height:32px;font-size:0.75rem;background:linear-gradient(135deg,#6a4c93,#c44569);">白</div>
+                    <div class="rank-info"><strong>上岸小白</strong><small>目标：武大 · 进度 72%</small></div>
+                    <button class="ps-btn" style="background:#1f6e8c;color:white;">+关注</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>📚 发呆大王ww · 学习社区 · 一起上岸，一起成长</footer>
+</div>
+
+<!-- 打卡日期编辑弹窗 -->
+<div id="punchDayModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:white;border-radius:24px;padding:1.8rem 2.2rem;width:400px;max-width:95vw;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+        <h3 style="color:#1f6e8c;margin-bottom:1.2rem;font-size:1.05rem;">
+            <i class="fas fa-calendar-day"></i> <span id="pdm-date">编辑打卡</span>
+        </h3>
+        <label style="display:flex;align-items:center;gap:10px;padding:0.7rem 0.9rem;background:#f0f9f4;border-radius:12px;margin-bottom:1rem;cursor:pointer;">
+            <input type="checkbox" id="pdm-done" style="width:18px;height:18px;accent-color:#2c9e6e;cursor:pointer;">
+            <span style="font-size:0.9rem;color:#1f6e8c;font-weight:600;">✅ 今日已打卡（勾选表示完成）</span>
+        </label>
+        <label style="display:block;margin-bottom:1rem;">
+            <span style="font-size:0.82rem;color:#4a6878;font-weight:600;display:block;margin-bottom:4px;">⏱ 学习时长（小时）</span>
+            <input type="number" id="pdm-hours" min="0" max="24" step="0.5" placeholder="0"
+                style="width:100%;padding:0.55rem 0.8rem;border:1.5px solid #d0e4ed;border-radius:10px;font-size:0.9rem;outline:none;color:#1e2f3e;">
+        </label>
+        <label style="display:block;margin-bottom:1.4rem;">
+            <span style="font-size:0.82rem;color:#4a6878;font-weight:600;display:block;margin-bottom:4px;">📝 当日学习内容</span>
+            <textarea id="pdm-note" rows="3" maxlength="200" placeholder="今日学了什么？可记录重点、收获、疑问..."
+                style="width:100%;padding:0.55rem 0.8rem;border:1.5px solid #d0e4ed;border-radius:10px;font-size:0.88rem;outline:none;color:#1e2f3e;resize:vertical;font-family:inherit;"></textarea>
+        </label>
+        <div style="display:flex;gap:10px;">
+            <button onclick="savePunchDay()" style="flex:1;padding:0.7rem;background:linear-gradient(135deg,#1f6e8c,#2c9e6e);color:white;border:none;border-radius:12px;font-weight:700;cursor:pointer;font-size:0.9rem;">保存</button>
+            <button onclick="closePunchDayModal()" style="flex:1;padding:0.7rem;background:#f0f4f8;color:#4a6878;border:none;border-radius:12px;font-weight:600;cursor:pointer;font-size:0.9rem;">取消</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    //  频道元数据：每个 section 的 icon、标题、描述、是否显示发布框
+    // ============================================================
+    const SECTIONS = {
+        hot:     { icon:'🔥', title:'热门动态', desc:'全社区最新最热内容，实时更新', showPost:true,  filter: p => true },
+        punch:   { icon:'📅', title:'我的打卡', desc:'记录每一天的坚持，连续打卡解锁成就', showPost:false, filter: p => p.user === '发呆大王ww' },
+        qa:      { icon:'❓', title:'提问专区', desc:'有疑问就来这里，学长学姐 24h 答疑', showPost:true,  filter: p => p.tag === '#提问' },
+        share:   { icon:'✍️', title:'心得分享', desc:'备考经验、方法论、错题复盘，一起进步', showPost:true,  filter: p => p.tag === '#经验分享' },
+        friends: { icon:'👥', title:'研友圈', desc:'找到同频的研友，一起自习、互相监督', showPost:true,  filter: p => p.tag === '#研友' },
+        rank:    { icon:'🏆', title:'排行榜', desc:'本周学习时长 Top 50，努力就会被看见', showPost:false, filter: p => false },
+        fav:     { icon:'⭐', title:'我的收藏', desc:'你收藏的精华帖都在这里', showPost:false, filter: p => p.user === '上岸小白' }
+    };
+
+    let currentSection = 'hot';
+
+    // ============================================================
+    //  帖子数据库
+    // ============================================================
+    const posts = [
+        { id:1, user:'小羊爱学习', avatar:'羊', time:'2 小时前', tag:'#经验分享',
+          content:'📚 今日完成《传播学教程》第 8 章，重点整理了"沉默的螺旋"理论的当代发展。\n\n学习心得：\n1. 一定要先建框架，再填细节\n2. 每个理论配 2-3 个真实案例\n3. 每周做一次复盘\n\n研友们一起加油！💪', like:24, comment:8, liked:false },
+        { id:2, user:'新传小新', avatar:'新', time:'5 小时前', tag:'#提问',
+          content:'❓ 求教：论述题"AIGC 对新闻业的影响"该怎么破题？\n\n我的思路：定义 → 正面影响（效率提升）→ 挑战（真实性、版权）→ 应对策略\n\n但是感觉太平淡，没有亮点。学长学姐们有没有什么高阶答题框架可以分享？🙏', like:12, comment:15, liked:true },
+        { id:3, user:'上岸小白', avatar:'白', time:'昨天 22:30', tag:'#资料',
+          content:'📖 分享一份超全的《新传考研核心词条 500 题》PDF\n\n包含：\n✅ 传播学核心概念 150 题\n✅ 新闻学高频考点 100 题\n✅ 网络传播前沿 80 题\n✅ 马新观 50 题\n✅ 媒介伦理 60 题\n✅ 研究方法 60 题\n\n需要的小伙伴回复扣 1，我私发链接～', like:89, comment:42, liked:false },
+        { id:4, user:'发呆大王ww', avatar:'呆', time:'昨天 18:00', tag:'#研友',
+          content:'👋 寻找考中传/北师大的研友！\n\n本人情况：\n- 二战考生，目标中国传媒大学\n- 每天 8:00-22:00 自习\n- 想要找个能一起视频自习、相互监督的伙伴\n\n要求：\n- 认真备考，不要三天打鱼两天晒网\n- 每周至少 5 天在线\n- 遇到问题能一起讨论\n\n有意者私信我～', like:18, comment:6, liked:false },
+        { id:5, user:'媒介素养家', avatar:'媒', time:'2 天前', tag:'#院校',
+          content:'🎓 择校经验分享：如何从自身实力出发选对学校？\n\n核心建议：\n1. 先评估 3-6 个月备考能提升的分数空间\n2. 选比自己本科高 1-2 个层级的院校最合理\n3. 一定要看近 3 年真题风格是否适合自己\n4. 报录比不是越高越难，要看复录比\n5. 地理位置也很重要，影响就业\n\n欢迎评论区交流你的择校故事~', like:67, comment:23, liked:false }
+    ];
+
+    let currentPosts = [...posts];
+
+    // ============================================================
+    //  打卡数据模型：以 YYYY-MM-DD 为键的日志
+    //  { '2026-06-17': { done: true, hours: 7, note: '复习传播学第3章' } }
+    // ============================================================
+    const PUNCH_LOG_KEY = 'punch_log_v2';
+    const PUNCH_STREAK_KEY = 'punch_streak_v2';
+
+    function todayKey() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+
+    function loadPunchLog() {
+        try { return JSON.parse(localStorage.getItem(PUNCH_LOG_KEY) || '{}'); }
+        catch(e) { return {}; }
+    }
+    function savePunchLog(log) {
+        localStorage.setItem(PUNCH_LOG_KEY, JSON.stringify(log));
+    }
+
+    function getPunch(dateKey) {
+        const log = loadPunchLog();
+        return log[dateKey] || { done: false, hours: 0, note: '' };
+    }
+    function setPunch(dateKey, data) {
+        const log = loadPunchLog();
+        log[dateKey] = Object.assign({ done: false, hours: 0, note: '' }, log[dateKey] || {}, data);
+        // 清理 365 天前数据
+        const keys = Object.keys(log).sort();
+        if (keys.length > 400) {
+            const oldKeys = keys.slice(0, keys.length - 400);
+            oldKeys.forEach(k => delete log[k]);
+        }
+        savePunchLog(log);
+    }
+
+    // 计算连续打卡天数（截至今日）
+    function calcStreak() {
+        const log = loadPunchLog();
+        let streak = 0;
+        const d = new Date();
+        while (true) {
+            const key = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+            const p = log[key];
+            if (p && p.done) {
+                streak++;
+                d.setDate(d.getDate()-1);
+            } else break;
+        }
+        return streak;
+    }
+
+    // 本月打卡总览
+    function getMonthSummary(year, month) {
+        const log = loadPunchLog();
+        const prefix = year+'-'+String(month+1).padStart(2,'0')+'-';
+        const days = Object.keys(log).filter(k => k.startsWith(prefix) && log[k].done);
+        const totalHours = days.reduce((sum, k) => sum + (log[k].hours || 0), 0);
+        return { punchDays: days.length, totalHours: Math.round(totalHours*10)/10, dates: days };
+    }
+
+    // 兼容旧的 punchDays / punchedToday（首次访问时初始化）
+    let punchDays = JSON.parse(localStorage.getItem('punch_days') || '[0,0,0,0,0,0,0]');
+    let punchedToday = JSON.parse(localStorage.getItem('punched_today') || 'false');
+
+    // ============================================================
+    //  频道切换主函数
+    // ============================================================
+    function switchSection(key, liEl) {
+        currentSection = key;
+        // 1. 更新左侧 active 样式
+        document.querySelectorAll('#sideNav li').forEach(li => li.classList.remove('active'));
+        liEl.classList.add('active');
+
+        const sec = SECTIONS[key];
+
+        // 2. 更新频道 Banner（非 hot 才显示）
+        const banner = document.getElementById('sectionBanner');
+        if (key === 'hot') {
+            banner.style.display = 'none';
+        } else {
+            banner.style.display = 'flex';
+            document.getElementById('sectionIcon').textContent = sec.icon;
+            document.getElementById('sectionTitle').textContent = sec.title;
+            document.getElementById('sectionDesc').textContent = sec.desc;
+        }
+
+        // 3. 控制发布区显隐
+        document.getElementById('postArea').style.display = sec.showPost ? '' : 'none';
+
+        // 4. 渲染内容
+        if (key === 'rank') {
+            renderRankSection();
+        } else if (key === 'punch') {
+            renderPunchSection();
+        } else if (key === 'friends') {
+            renderFriendsSection();
+        } else {
+            renderPosts();
+        }
+
+        // 5. 滚到主列顶部
+        document.getElementById('mainColumn').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ============================================================
+    //  各频道渲染函数
+    // ============================================================
+    function renderPosts() {
+        const sec = SECTIONS[currentSection];
+        const list = sec ? currentPosts.filter(sec.filter) : currentPosts;
+        if (!list.length) {
+            document.getElementById('postList').innerHTML =
+                '<div style="text-align:center;padding:3rem;color:#88aaba;">' +
+                '<i class="fas fa-inbox" style="font-size:2rem;display:block;margin-bottom:0.6rem;color:#b8d4e0;"></i>' +
+                '暂无内容，快来发布第一篇吧！</div>';
+            return;
+        }
+        const html = list.map(p => `
+            <div class="post-card">
+                <div class="post-head">
+                    <div class="avatar">${p.avatar}</div>
+                    <div class="post-user">
+                        <strong>${p.user}</strong>
+                        <small>${p.time}</small>
+                    </div>
+                    <span class="post-tag-display">${p.tag}</span>
+                </div>
+                <div class="post-content">${p.content}</div>
+                <div class="post-stats">
+                    <button class="ps-btn ${p.liked?'liked':''}" onclick="toggleLike(${p.id}, this)">
+                        <i class="fa${p.liked?'s':'r'} fa-heart"></i> ${p.like + (p.liked?1:0)}
+                    </button>
+                    <button class="ps-btn" onclick="alert('💬 评论功能开发中')">
+                        <i class="far fa-comment"></i> ${p.comment}
+                    </button>
+                    <button class="ps-btn" onclick="alert('🔗 链接已复制')">
+                        <i class="fas fa-share"></i> 分享
+                    </button>
+                    <button class="ps-btn" style="margin-left:auto;" onclick="alert('⭐ 已收藏')">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('postList').innerHTML = html;
+    }
+
+    function renderRankSection() {
+        const rankData = [
+            { rank:1, name:'小羊爱学习', detail:'打卡 7 天 · 学时 42h', score:2980, medal:'gold' },
+            { rank:2, name:'新传小新',   detail:'打卡 7 天 · 学时 38h', score:2750, medal:'silver' },
+            { rank:3, name:'上岸小白',   detail:'打卡 6 天 · 学时 36h', score:2620, medal:'bronze' },
+            { rank:4, name:'发呆大王ww', detail:'打卡 6 天 · 学时 32h', score:2380, medal:'' },
+            { rank:5, name:'媒介素养家', detail:'打卡 5 天 · 学时 28h', score:2120, medal:'' },
+            { rank:6, name:'传播小达人', detail:'打卡 5 天 · 学时 25h', score:1980, medal:'' },
+            { rank:7, name:'新闻理论控', detail:'打卡 4 天 · 学时 22h', score:1760, medal:'' },
+            { rank:8, name:'院校研究员', detail:'打卡 4 天 · 学时 20h', score:1640, medal:'' },
+            { rank:9, name:'考研小帮手', detail:'打卡 3 天 · 学时 18h', score:1420, medal:'' },
+            { rank:10, name:'阅读打卡王', detail:'打卡 3 天 · 学时 16h', score:1280, medal:'' },
+        ];
+        const html = `
+            <div class="rank-card" style="border-radius:22px;padding:1.4rem 1.6rem;">
+                <h3 style="color:#1f6e8c;font-size:1.15rem;margin-bottom:1rem;display:flex;align-items:center;gap:8px;">
+                    <i class="fas fa-crown" style="color:#f4b740;"></i> 本周学习时长排行榜
+                    <small style="color:#88aaba;font-weight:400;font-size:0.75rem;margin-left:auto;">每周一 00:00 重置</small>
+                </h3>
+                <div style="display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:0.3rem 1rem;padding:0.5rem 0;border-bottom:2px solid #e2edf2;font-size:0.75rem;color:#88aaba;font-weight:600;">
+                    <span>排名</span><span>学员</span><span>积分</span>
+                </div>
+                ${rankData.map(r => `
+                <div class="rank-item" style="display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:0.3rem 1rem;padding:0.7rem 0;">
+                    <div class="rank-num ${r.medal}" style="margin:0;">${r.rank}</div>
+                    <div class="rank-info" style="flex:none;">
+                        <strong>${r.name}</strong>
+                        <small>${r.detail}</small>
+                    </div>
+                    <div class="rank-score">${r.score}</div>
+                </div>`).join('')}
+                <div style="text-align:center;padding:1rem 0 0.2rem;color:#b8d4e0;font-size:0.78rem;">
+                    <i class="fas fa-info-circle"></i> 积分 = 打卡天数×200 + 学时×50，每天最高 800 分
+                </div>
+            </div>`;
+        document.getElementById('postList').innerHTML = html;
+    }
+
+    function renderPunchSection() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const todayDate = now.getDate();
+        const todayK = todayKey();
+        const log = loadPunchLog();
+
+        // 本月日历：根据真实 log 渲染
+        const daysInMonth = new Date(year, month+1, 0).getDate();
+        const firstWeekday = new Date(year, month, 1).getDay();
+        const summary = getMonthSummary(year, month);
+        const streak = calcStreak();
+
+        let calCells = '';
+        // 留白前置
+        for (let i=0; i<firstWeekday; i++) {
+            calCells += '<div style="width:38px;height:38px;"></div>';
+        }
+        for (let d=1; d<=daysInMonth; d++) {
+            const key = year+'-'+String(month+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+            const p = log[key];
+            const isDone = p && p.done;
+            const isToday = d === todayDate;
+            const isFuture = d > todayDate;
+            const hasHours = p && p.hours > 0;
+            calCells += `
+                <div onclick="openPunchDayModal('${key}')"
+                    title="${isDone?'已打卡'+(hasHours?' · '+p.hours+'h':''):'点击打卡/补卡'}"
+                    style="width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+                        font-size:0.78rem;font-weight:600;cursor:${isFuture?'default':'pointer'};position:relative;
+                        background:${isDone ? 'linear-gradient(135deg,#1f6e8c,#2c9e6e)' : isFuture ? '#f8fafc' : '#f0f4f7'};
+                        color:${isDone ? 'white' : isFuture ? '#c8d4dc' : '#88aaba'};
+                        border:${isToday ? '2px solid #e67e22' : '2px solid transparent'};
+                        ${isToday ? 'box-shadow:0 2px 8px rgba(230,126,34,0.3);' : ''}
+                        transition:transform 0.15s;"
+                    onmouseover="if(!${isFuture}) this.style.transform='scale(1.08)'"
+                    onmouseout="this.style.transform='scale(1)'">
+                    ${d}
+                    ${hasHours ? '<div style="position:absolute;bottom:2px;right:2px;width:5px;height:5px;background:'+(isDone?'#fff':'#2c9e6e')+';border-radius:50%;"></div>' : ''}
+                </div>
+            `;
+        }
+
+        // 本月学习小时明细（按打卡日记倒序）
+        const monthKeys = Object.keys(log)
+            .filter(k => k.startsWith(year+'-'+String(month+1).padStart(2,'0')) && log[k].done)
+            .sort().reverse()
+            .slice(0, 12);
+        const logHtml = monthKeys.length === 0
+            ? '<div style="text-align:center;padding:1.2rem;color:#8ba9bb;font-size:0.85rem;">本月还没有打卡记录，点击日历格补卡～</div>'
+            : monthKeys.map(k => {
+                const p = log[k];
+                const [yy,mm,dd] = k.split('-');
+                return `
+                <div style="display:flex;align-items:center;gap:10px;padding:0.6rem 0;border-bottom:1px dashed #e2edf2;">
+                    <div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#1f6e8c,#2c9e6e);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;flex-direction:column;line-height:1.1;">
+                        <div style="font-size:0.65rem;opacity:0.85;">${parseInt(mm)}月</div>
+                        <div style="font-size:1.05rem;">${parseInt(dd)}</div>
+                    </div>
+                    <div style="flex:1;min-width:0;">
+                        <div style="font-size:0.88rem;color:#1f6e8c;font-weight:600;">⏱ ${p.hours || 0} 小时</div>
+                        <div style="font-size:0.78rem;color:#5a7b8c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.note || '（无备注）'}</div>
+                    </div>
+                    <div style="display:flex;gap:4px;">
+                        <button onclick="openPunchDayModal('${k}')" title="编辑"
+                            style="background:#eaf4f9;border:none;color:#1f6e8c;width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:0.78rem;">
+                            <i class="fas fa-pen"></i>
+                        </button>
+                        <button onclick="deletePunchDay('${k}')" title="删除"
+                            style="background:#fbe3ed;border:none;color:#c44569;width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:0.78rem;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+
+        const html = `
+            <div style="background:white;border-radius:22px;padding:1.4rem 1.6rem;border:1px solid #e2edf2;margin-bottom:1rem;">
+                <h3 style="color:#1f6e8c;font-size:1.1rem;margin-bottom:1rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <i class="fas fa-calendar-check" style="color:#2c9e6e;"></i> ${month+1}月打卡日历
+                    <span style="margin-left:auto;font-size:0.74rem;font-weight:500;color:#88aaba;">点击任意日期可补卡/取消</span>
+                </h3>
+                <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:0.8rem;">
+                    ${['日','一','二','三','四','五','六'].map(d => '<div style="text-align:center;font-size:0.7rem;color:#88aaba;font-weight:600;padding:4px 0;">'+d+'</div>').join('')}
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;">${calCells}</div>
+                <div style="margin-top:1.2rem;padding:0.9rem 1rem;background:linear-gradient(135deg,#f0f9f4,#eaf4f9);border-radius:14px;display:flex;gap:1.5rem;flex-wrap:wrap;">
+                    <div style="text-align:center;flex:1;min-width:90px;">
+                        <div style="font-size:1.6rem;font-weight:800;color:#2c9e6e;">${summary.punchDays}</div>
+                        <div style="font-size:0.72rem;color:#88aaba;">本月打卡天数</div>
+                    </div>
+                    <div style="text-align:center;flex:1;min-width:90px;">
+                        <div style="font-size:1.6rem;font-weight:800;color:#1f6e8c;">${streak}</div>
+                        <div style="font-size:0.72rem;color:#88aaba;">连续打卡天数</div>
+                    </div>
+                    <div style="text-align:center;flex:1;min-width:90px;">
+                        <div style="font-size:1.6rem;font-weight:800;color:#e67e22;">${summary.totalHours}</div>
+                        <div style="font-size:0.72rem;color:#88aaba;">累计学习小时</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background:white;border-radius:22px;padding:1.4rem 1.6rem;border:1px solid #e2edf2;margin-bottom:1rem;">
+                <h3 style="color:#1f6e8c;font-size:1.1rem;margin-bottom:0.8rem;display:flex;align-items:center;gap:8px;">
+                    <i class="fas fa-tasks" style="color:#e67e22;"></i> 本周打卡详情
+                </h3>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    ${(() => {
+                        const dayLabels = ['周日','周一','周二','周三','周四','周五','周六'];
+                        const todayDow = now.getDay();
+                        // 本周(周日为开始)的7天日期
+                        const weekStart = new Date(now);
+                        weekStart.setDate(now.getDate() - todayDow);
+                        return dayLabels.map((d, i) => {
+                            const wd = new Date(weekStart);
+                            wd.setDate(weekStart.getDate() + i);
+                            const wk = wd.getFullYear()+'-'+String(wd.getMonth()+1).padStart(2,'0')+'-'+String(wd.getDate()).padStart(2,'0');
+                            const wp = log[wk] || { done:false, hours:0 };
+                            const isToday = i === todayDow;
+                            const isFuture = wd > now;
+                            return `
+                                <div onclick="${isFuture ? '' : `openPunchDayModal('${wk}')`}"
+                                    style="flex:1;min-width:60px;text-align:center;padding:0.7rem 0.3rem;border-radius:14px;
+                                    background:${wp.done ? 'linear-gradient(135deg,#1f6e8c,#2c9e6e)' : '#f4f7fc'};
+                                    color:${wp.done ? 'white' : '#88aaba'};
+                                    border:2px solid ${isToday ? '#e67e22' : 'transparent'};
+                                    cursor:${isFuture ? 'default' : 'pointer'};">
+                                    <div style="font-size:0.7rem;margin-bottom:2px;">${d}</div>
+                                    <div style="font-size:0.65rem;opacity:0.85;margin-bottom:4px;">${wd.getMonth()+1}/${wd.getDate()}</div>
+                                    <div style="font-size:1.2rem;">${wp.done ? '✅' : isFuture ? '·' : '○'}</div>
+                                    <div style="font-size:0.65rem;margin-top:2px;">${wp.done ? (wp.hours||0)+'h' : (isFuture ? '未来' : '未打卡')}</div>
+                                </div>
+                            `;
+                        }).join('');
+                    })()}
+                </div>
+            </div>
+
+            <div style="background:white;border-radius:22px;padding:1.4rem 1.6rem;border:1px solid #e2edf2;margin-bottom:1rem;">
+                <h3 style="color:#1f6e8c;font-size:1.1rem;margin-bottom:0.8rem;display:flex;align-items:center;gap:8px;">
+                    <i class="fas fa-book-open" style="color:#6a4c93;"></i> 本月打卡记录（${monthKeys.length}）
+                </h3>
+                <div>${logHtml}</div>
+            </div>
+
+            <div style="text-align:center;margin-top:0.5rem;">
+                <button onclick="switchSection('hot', document.querySelector('[data-section=hot]'))"
+                    style="background:linear-gradient(135deg,#1f6e8c,#2c9e6e);color:white;border:none;
+                    padding:0.6rem 1.6rem;border-radius:30px;font-weight:600;cursor:pointer;font-size:0.85rem;">
+                    <i class="fas fa-home"></i> 返回社区主页
+                </button>
+            </div>`;
+        document.getElementById('postList').innerHTML = html;
+    }
+
+    // ============================================================
+    //  打卡日期编辑弹窗
+    // ============================================================
+    let editingPunchDate = null;
+
+    function openPunchDayModal(dateKey) {
+        editingPunchDate = dateKey;
+        const p = getPunch(dateKey);
+        const [y,m,d] = dateKey.split('-');
+        const isFuture = new Date(dateKey) > new Date();
+        const weekday = ['日','一','二','三','四','五','六'][new Date(dateKey).getDay()];
+
+        document.getElementById('pdm-date').textContent = `${y}年${parseInt(m)}月${parseInt(d)}日 · 周${weekday}`;
+        document.getElementById('pdm-done').checked = !!p.done;
+        document.getElementById('pdm-hours').value = p.hours || '';
+        document.getElementById('pdm-note').value  = p.note || '';
+        const modal = document.getElementById('punchDayModal');
+        modal.style.display = 'flex';
+    }
+
+    function closePunchDayModal() {
+        document.getElementById('punchDayModal').style.display = 'none';
+        editingPunchDate = null;
+    }
+
+    function savePunchDay() {
+        if (!editingPunchDate) return;
+        const done  = document.getElementById('pdm-done').checked;
+        const hours = parseFloat(document.getElementById('pdm-hours').value) || 0;
+        const note  = document.getElementById('pdm-note').value.trim();
+        setPunch(editingPunchDate, { done, hours, note });
+        // 同步到今日卡片输入
+        if (editingPunchDate === todayKey()) {
+            const today = new Date().getDay();
+            punchDays[today] = done ? 1 : 0;
+            localStorage.setItem('punch_days', JSON.stringify(punchDays));
+            localStorage.setItem('punched_today', JSON.stringify(done));
+            punchedToday = done;
+            updatePunchUI();
+        }
+        renderPunchSection();
+        closePunchDayModal();
+    }
+
+    function deletePunchDay(dateKey) {
+        if (!confirm('确认删除 ' + dateKey + ' 的打卡记录？')) return;
+        const log = loadPunchLog();
+        delete log[dateKey];
+        savePunchLog(log);
+        if (dateKey === todayKey()) {
+            const today = new Date().getDay();
+            punchDays[today] = 0;
+            localStorage.setItem('punch_days', JSON.stringify(punchDays));
+            localStorage.setItem('punched_today', 'false');
+            punchedToday = false;
+            updatePunchUI();
+        }
+        renderPunchSection();
+    }
+
+    function renderFriendsSection() {
+        const friends = [
+            { name:'小羊爱学习', avatar:'羊', target:'人民大学', progress:78, tag:'二战', color:'linear-gradient(135deg,#1f6e8c,#2c9e6e)', status:'在线', note:'沉默的螺旋理论大神 · 每天必打卡' },
+            { name:'新传小新',   avatar:'新', target:'复旦大学', progress:65, tag:'应届', color:'linear-gradient(135deg,#c44569,#e67e22)', status:'学习中', note:'擅长写作 · 求组视频自习伙伴' },
+            { name:'上岸小白',   avatar:'白', target:'武汉大学', progress:72, tag:'二战', color:'linear-gradient(135deg,#6a4c93,#c44569)', status:'在线', note:'资料王 · 有超多资源可交换' },
+            { name:'媒介素养家', avatar:'媒', target:'中国传媒大学', progress:55, tag:'应届', color:'linear-gradient(135deg,#2c9e6e,#1f6e8c)', status:'离线', note:'专注媒介研究 · 每周视频答疑' },
+            { name:'传播小达人', avatar:'达', target:'北京师范大学', progress:60, tag:'应届', color:'linear-gradient(135deg,#e67e22,#c44569)', status:'在线', note:'传播理论超强 · 寻找打卡监督' },
+            { name:'新闻理论控', avatar:'控', target:'清华大学', progress:45, tag:'二战', color:'linear-gradient(135deg,#1f6e8c,#6a4c93)', status:'离线', note:'新闻理论深度好 · 可交换笔记' },
+        ];
+        const html = `
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                ${friends.map(f => `
+                <div class="post-card" style="margin:0;">
+                    <div style="display:flex;gap:10px;align-items:center;margin-bottom:0.8rem;">
+                        <div class="avatar" style="width:44px;height:44px;background:${f.color};font-size:1rem;">${f.avatar}</div>
+                        <div style="flex:1;">
+                            <div style="display:flex;align-items:center;gap:6px;">
+                                <strong style="color:#1f6e8c;font-size:0.9rem;">${f.name}</strong>
+                                <span style="background:#eaf4f9;color:#1f6e8c;padding:1px 8px;border-radius:20px;font-size:0.68rem;font-weight:600;">${f.tag}</span>
+                            </div>
+                            <small style="color:#88aaba;font-size:0.72rem;">目标：${f.target}</small>
+                        </div>
+                        <span style="font-size:0.7rem;padding:2px 8px;border-radius:20px;
+                            background:${f.status==='在线'?'#e3f6ec':f.status==='学习中'?'#fff4e0':'#f0f4f7'};
+                            color:${f.status==='在线'?'#2c9e6e':f.status==='学习中'?'#e67e22':'#88aaba'};">
+                            ${f.status==='在线'?'🟢':f.status==='学习中'?'📖':'⚫'} ${f.status}
+                        </span>
+                    </div>
+                    <div style="background:#f4f7fc;border-radius:10px;padding:0.5rem 0.7rem;margin-bottom:0.7rem;">
+                        <div style="font-size:0.72rem;color:#4a6878;margin-bottom:4px;">备考进度</div>
+                        <div style="background:#e2edf2;border-radius:4px;height:6px;overflow:hidden;">
+                            <div style="width:${f.progress}%;height:100%;background:linear-gradient(90deg,#1f6e8c,#2c9e6e);border-radius:4px;"></div>
+                        </div>
+                        <div style="font-size:0.7rem;color:#88aaba;margin-top:2px;text-align:right;">${f.progress}%</div>
+                    </div>
+                    <div style="font-size:0.78rem;color:#5a7b8c;margin-bottom:0.7rem;line-height:1.5;">${f.note}</div>
+                    <button onclick="alert('💌 已发送关注请求～')" 
+                        style="width:100%;background:linear-gradient(135deg,#1f6e8c,#2c9e6e);color:white;border:none;
+                        padding:0.45rem;border-radius:20px;font-weight:600;cursor:pointer;font-size:0.8rem;">
+                        <i class="fas fa-user-plus"></i> 加好友
+                    </button>
+                </div>`).join('')}
+            </div>`;
+        document.getElementById('postList').innerHTML = html;
+    }
+
+    // ============================================================
+    //  通用交互函数
+    // ============================================================
+    function toggleLike(id, btn) {
+        const p = currentPosts.find(x => x.id === id);
+        if (p) {
+            p.liked = !p.liked;
+            btn.classList.toggle('liked');
+            btn.innerHTML = `<i class="fa${p.liked?'s':'r'} fa-heart"></i> ${p.like + (p.liked?1:0)}`;
+        }
+    }
+
+    function submitPost() {
+        const text = document.getElementById('postText').value.trim();
+        const activeTag = document.querySelector('.post-tag.active');
+        if (!text) { alert('请输入内容'); return; }
+        if (!activeTag) { alert('请选择话题标签'); return; }
+        const newPost = {
+            id: Date.now(),
+            user: '发呆大王ww',
+            avatar: '呆',
+            time: '刚刚',
+            tag: activeTag.textContent,
+            content: text,
+            like: 0, comment: 0, liked: false
+        };
+        currentPosts.unshift(newPost);
+        renderPosts();
+        document.getElementById('postText').value = '';
+        document.querySelectorAll('.post-tag').forEach(t => t.classList.remove('active'));
+        alert('✅ 发布成功！');
+    }
+
+    function togglePostTag(el) {
+        document.querySelectorAll('.post-tag').forEach(t => t.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    function doPunch() {
+        const key = todayKey();
+        const cur = getPunch(key);
+        if (cur.done) {
+            if (!confirm('今日已打卡，要取消吗？')) return;
+            setPunch(key, { done: false });
+        } else {
+            setPunch(key, { done: true });
+        }
+        // 同步旧字段
+        const today = new Date().getDay();
+        const newP = getPunch(key);
+        punchDays[today] = newP.done ? 1 : 0;
+        localStorage.setItem('punch_days', JSON.stringify(punchDays));
+        localStorage.setItem('punched_today', JSON.stringify(newP.done));
+        punchedToday = newP.done;
+        updatePunchUI();
+        // 如果当前在打卡频道，刷新内部视图
+        if (currentSection === 'punch') renderPunchSection();
+        if (newP.done) alert('🎉 打卡成功！连续打卡 +1');
+    }
+
+    function updateTodayHours(val) {
+        const v = parseFloat(val);
+        if (isNaN(v) || v < 0) return;
+        setPunch(todayKey(), { hours: v });
+        if (currentSection === 'punch') renderPunchSection();
+    }
+
+    function updateTodayNote(val) {
+        setPunch(todayKey(), { note: val });
+        if (currentSection === 'punch') renderPunchSection();
+    }
+
+    function updatePunchUI() {
+        const dayLabels = ['日','一','二','三','四','五','六'];
+        const today = new Date().getDay();
+        const streakHTML = dayLabels.map((d, i) => `
+            <div class="streak-day ${punchDays[i]?'done':''} ${i===today?'active':''}">${d}</div>
+        `).join('');
+        document.getElementById('punchStreak').innerHTML = streakHTML;
+
+        // 同步今日日期显示
+        const tDate = new Date();
+        const dateStr = (tDate.getMonth()+1) + '月' + tDate.getDate() + '日';
+        const dateEl = document.getElementById('punchTodayDate');
+        if (dateEl) dateEl.textContent = '· ' + dateStr;
+
+        // 同步今日学时和备注输入
+        const todayP = getPunch(todayKey());
+        const hoursInput = document.getElementById('todayHoursInput');
+        const noteInput  = document.getElementById('todayNoteInput');
+        if (hoursInput && document.activeElement !== hoursInput) {
+            hoursInput.value = todayP.hours || '';
+        }
+        if (noteInput && document.activeElement !== noteInput) {
+            noteInput.value = todayP.note || '';
+        }
+
+        const btn = document.getElementById('punchBtn');
+        if (punchedToday) {
+            btn.classList.add('done');
+            document.getElementById('punchText').textContent = '已打卡';
+            const hoursTxt = todayP.hours > 0 ? ' · 今日 ' + todayP.hours + 'h' : '';
+            document.getElementById('punchStatus').textContent = '🎉 今日已打卡，明日继续！' + hoursTxt;
+        } else {
+            btn.classList.remove('done');
+            document.getElementById('punchText').textContent = '打卡';
+            document.getElementById('punchStatus').textContent = '坚持就是胜利！';
+        }
+    }
+
+    // 弹窗外部点击关闭
+    document.getElementById('punchDayModal').addEventListener('click', function(e) {
+        if (e.target === this) closePunchDayModal();
+    });
+
+    // 跨天后自动重置 punchedToday 状态
+    const lastPunchDate = localStorage.getItem('last_punch_date');
+    const todayStr = new Date().toDateString();
+    if (lastPunchDate !== todayStr) {
+        localStorage.setItem('punched_today', 'false');
+        punchedToday = false;
+        localStorage.setItem('last_punch_date', todayStr);
+    }
+
+    // 同步 punchDays / punchedToday 与 punch_log_v2 一致
+    function syncPunchFromLog() {
+        const log = loadPunchLog();
+        const tk = todayKey();
+        // 本周数组
+        const today = new Date();
+        const dow = today.getDay();
+        const weekStart = new Date(today);
+        weekStart.setDate(today.getDate() - dow);
+        for (let i=0; i<7; i++) {
+            const wd = new Date(weekStart); wd.setDate(weekStart.getDate()+i);
+            const k = wd.getFullYear()+'-'+String(wd.getMonth()+1).padStart(2,'0')+'-'+String(wd.getDate()).padStart(2,'0');
+            punchDays[i] = (log[k] && log[k].done) ? 1 : 0;
+        }
+        localStorage.setItem('punch_days', JSON.stringify(punchDays));
+        // 今日
+        const tp = log[tk];
+        if (tp) {
+            punchedToday = !!tp.done;
+            localStorage.setItem('punched_today', JSON.stringify(punchedToday));
+        }
+    }
+    syncPunchFromLog();
+
+    // ============================================================
+    //  初始化
+    // ============================================================
+    renderPosts();
+    updatePunchUI();
+</script>
+    <script src="auth.js"></script>
+</body>
+</html>

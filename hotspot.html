@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>热点雷达 | 发呆大王ww · 新传考研</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f4f7fc; color: #1e2f3e; padding-bottom: 3rem; }
+        .app-container { max-width: 1400px; margin: 0 auto; padding: 1.5rem 2rem; }
+
+        .topnav { display: flex; justify-content: space-between; align-items: center;
+            background: white; border-radius: 24px; padding: 0.8rem 1.4rem;
+            margin-bottom: 1.6rem; box-shadow: 0 4px 14px rgba(31,110,140,0.06);
+            border: 1px solid #e2edf2; flex-wrap: wrap; gap: 12px; }
+        .nav-logo { font-size: 1.15rem; font-weight: 800; color: transparent;
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            background-clip: text; -webkit-background-clip: text;
+            display: inline-flex; align-items: center; gap: 8px; }
+        .nav-logo i { color: #2c9e6e; background: none; -webkit-text-fill-color: initial; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+        .nav-item { padding: 0.45rem 0.85rem; border-radius: 30px; font-size: 0.82rem;
+            font-weight: 600; color: #4a6878; transition: 0.15s;
+            display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .nav-item:hover { background: #eef6f9; color: #1f6e8c; }
+        .nav-item.active { background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            color: white; box-shadow: 0 4px 10px rgba(31,110,140,0.25); }
+        .nav-cta { background: #fff7e5; color: #b9761e !important; }
+        .nav-cta:hover { background: #ffe9b8; color: #b9761e !important; }
+        .nav-hamburger { display: none; background: none; border: none; font-size: 1.2rem; color: #1f6e8c; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links { display: none; width: 100%; flex-direction: column; }
+            .nav-links.open { display: flex; }
+            .nav-hamburger { display: inline-block; }
+        }
+
+        .page-header {
+            background: linear-gradient(135deg,#e67e22 0%,#c44569 100%);
+            border-radius: 28px; padding: 2rem 2rem; color: white;
+            margin-bottom: 1.5rem; position: relative; overflow: hidden;
+        }
+        .page-header::before {
+            content: ''; position: absolute; top: -50%; right: -10%;
+            width: 400px; height: 400px; background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+        .page-header h1 { font-size: 1.8rem; font-weight: 800; }
+        .page-header p { opacity: 0.9; margin-top: 0.4rem; }
+        .header-info {
+            display: flex; gap: 1.2rem; margin-top: 1.2rem; flex-wrap: wrap;
+            position: relative; z-index: 2;
+        }
+        .h-info {
+            background: rgba(255,255,255,0.2); backdrop-filter: blur(8px);
+            padding: 0.5rem 1rem; border-radius: 30px; font-size: 0.8rem;
+            font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .live-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #fff; animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        /* 平台切换 */
+        .platform-tabs {
+            display: flex; gap: 8px; background: white; padding: 0.8rem;
+            border-radius: 22px; border: 1px solid #e2edf2; margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .platform-tab {
+            padding: 0.5rem 1.2rem; border-radius: 30px; font-size: 0.85rem;
+            font-weight: 600; background: transparent; border: none; color: #4a6878;
+            cursor: pointer; transition: 0.15s;
+        }
+        .platform-tab:hover { background: #eef6f9; }
+        .platform-tab.active { background: #1f6e8c; color: white; }
+
+        /* 主布局 */
+        .hot-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; }
+        .hot-list-section {
+            background: white; border-radius: 22px; padding: 1.4rem 1.6rem;
+            border: 1px solid #e2edf2;
+        }
+        .section-head {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1rem; padding-bottom: 0.8rem;
+            border-bottom: 2px solid #e2edf2;
+        }
+        .section-head h2 { color: #1f6e8c; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+
+        /* 热点卡片 */
+        .hot-item {
+            display: flex; gap: 14px; padding: 1rem 1.1rem;
+            background: #fafeff; border-radius: 16px; margin-bottom: 10px;
+            border-left: 5px solid #8fc1d4; transition: 0.15s;
+            cursor: pointer;
+        }
+        .hot-item:hover { border-left-color: #2c9e6e; transform: translateX(2px); }
+        .hot-item.top1 { border-left-color: #e67e22; }
+        .hot-item.top2 { border-left-color: #c44569; }
+        .hot-item.top3 { border-left-color: #6a4c93; }
+        .hot-rank {
+            font-weight: 800; font-size: 1.4rem;
+            color: #7c9bad; width: 36px; text-align: center;
+            font-family: 'Inter', sans-serif;
+        }
+        .hot-item.top1 .hot-rank { color: #e67e22; }
+        .hot-item.top2 .hot-rank { color: #c44569; }
+        .hot-item.top3 .hot-rank { color: #6a4c93; }
+        .hot-body { flex: 1; }
+        .hot-title { font-size: 0.95rem; font-weight: 600; color: #1e3e4a; margin-bottom: 4px; line-height: 1.4; }
+        .hot-meta { display: flex; gap: 8px; font-size: 0.72rem; color: #88aaba; align-items: center; flex-wrap: wrap; }
+        .hot-tag {
+            background: #eaf4f9; color: #1f6e8c; padding: 1px 8px;
+            border-radius: 20px; font-weight: 600;
+        }
+        .hot-tag.hot { background: #fbe3ed; color: #c44569; }
+        .hot-action {
+            display: flex; align-items: center; gap: 6px; margin-left: auto;
+        }
+        .hot-action button {
+            background: none; border: none; font-size: 0.78rem;
+            color: #4a6878; cursor: pointer; padding: 4px 8px;
+            border-radius: 20px; transition: 0.15s;
+        }
+        .hot-action button:hover { background: #eef6f9; color: #1f6e8c; }
+
+        /* 考点拆解面板 */
+        .analysis-panel {
+            background: white; border-radius: 22px; padding: 1.4rem 1.6rem;
+            border: 1px solid #e2edf2; margin-bottom: 1.2rem;
+        }
+        .analysis-panel h2 { color: #1f6e8c; font-size: 1.2rem; margin-bottom: 1rem;
+            display: flex; align-items: center; gap: 8px; }
+        .analysis-content {
+            background: linear-gradient(135deg, #ebf7f2 0%, #e3f0f6 100%);
+            border-radius: 18px; padding: 1.2rem 1.4rem; margin-bottom: 1rem;
+        }
+        .analysis-content h3 { color: #1f6e8c; font-size: 1rem; margin-bottom: 0.4rem; }
+        .analysis-content p { color: #4a6878; font-size: 0.85rem; line-height: 1.7; }
+
+        .argument-list { margin-top: 1rem; }
+        .arg-item {
+            display: flex; gap: 10px; padding: 0.6rem 0;
+            border-bottom: 1px dashed #e2edf2;
+        }
+        .arg-item:last-child { border-bottom: none; }
+        .arg-icon {
+            width: 30px; height: 30px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            background: #e3f6ec; color: #2c9e6e; font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+        .arg-text { flex: 1; font-size: 0.85rem; color: #4a6878; line-height: 1.5; }
+        .arg-text strong { color: #1f6e8c; }
+
+        /* 论据素材库 */
+        .material-card {
+            background: white; border-radius: 18px; padding: 1.2rem 1.4rem;
+            border: 1px solid #e2edf2; margin-bottom: 1rem;
+        }
+        .material-card h3 { color: #1f6e8c; font-size: 1rem; margin-bottom: 0.6rem;
+            display: flex; align-items: center; gap: 8px; }
+        .material-card .quote {
+            background: #fff7e5; border-left: 3px solid #e67e22;
+            padding: 0.8rem 1rem; border-radius: 12px; margin: 0.6rem 0;
+            font-size: 0.88rem; color: #4a6878; line-height: 1.6;
+            font-style: italic;
+        }
+        .material-card .quote-author { text-align: right; font-size: 0.75rem; color: #88aaba; margin-top: 4px; }
+
+        /* 模态框 */
+        .modal-mask {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px); display: flex; align-items: center;
+            justify-content: center; z-index: 1000;
+            visibility: hidden; opacity: 0; transition: 0.2s;
+        }
+        .modal-mask.active { visibility: visible; opacity: 1; }
+        .modal-container {
+            background: white; max-width: 720px; width: 92%;
+            border-radius: 28px; padding: 2rem; max-height: 88vh;
+            overflow-y: auto; box-shadow: 0 30px 40px rgba(0,0,0,0.2);
+        }
+        .modal-container h2 { color: #1f6e8c; margin-bottom: 1rem; }
+        .modal-close {
+            background: #1f6e8c; color: white; border: none;
+            padding: 0.6rem 1.6rem; border-radius: 60px;
+            font-weight: 600; cursor: pointer; margin-top: 1rem;
+        }
+
+        footer { text-align: center; margin-top: 2rem; font-size: 0.75rem; color: #8ba9bb; }
+
+        @media (max-width: 1000px) { .hot-layout { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="app-container">
+
+    <nav class="topnav">
+        <a href="Index.html" class="nav-logo"><i class="fas fa-brain"></i> 发呆大王ww</a>
+        <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+        <div class="nav-links">
+            <a href="Index.html" class="nav-item"><i class="fas fa-house"></i> 首页</a>
+            <a href="hub.html" class="nav-item"><i class="fas fa-compass"></i> 学习中心</a>
+            <a href="timeline.html" class="nav-item"><i class="fas fa-route"></i> 时间规划</a>
+            <a href="universities.html" class="nav-item"><i class="fas fa-graduation-cap"></i> 院校库</a>
+            <a href="topics.html" class="nav-item"><i class="fas fa-bookmark"></i> 专题突破</a>
+            <a href="exams.html" class="nav-item"><i class="fas fa-file-lines"></i> 真题库</a>
+            <a href="hotspot.html" class="nav-item active"><i class="fas fa-fire"></i> 热点雷达</a>
+            <a href="community.html" class="nav-item"><i class="fas fa-users"></i> 学习社区</a>
+            <a href="kaoyan.html" class="nav-item nav-cta"><i class="fas fa-rocket"></i> 学习舱</a>
+        </div>
+    </nav>
+
+    <!-- 头部 -->
+    <div class="page-header">
+        <h1>🔥 热点雷达 · 新传考点速递</h1>
+        <p>每日更新全网热点 + 考点拆解 + 论据素材，让你的论述题有话可说</p>
+        <div class="header-info">
+            <div class="h-info"><span class="live-dot"></span> 实时同步中</div>
+            <div class="h-info">📅 2026年6月16日 周二</div>
+            <div class="h-info">📊 今日更新 24 条</div>
+        </div>
+    </div>
+
+    <!-- 平台切换 -->
+    <div class="platform-tabs">
+        <button class="platform-tab active" onclick="switchPlatform('weibo', this)">🔥 微博热搜</button>
+        <button class="platform-tab" onclick="switchPlatform('zhihu', this)">🧠 知乎热榜</button>
+        <button class="platform-tab" onclick="switchPlatform('douyin', this)">🎵 抖音热点</button>
+        <button class="platform-tab" onclick="switchPlatform('news', this)">📰 每日要闻</button>
+    </div>
+
+    <div class="hot-layout">
+        <div>
+            <div class="hot-list-section">
+                <div class="section-head">
+                    <h2><i class="fas fa-fire" style="color:#e67e22;"></i> <span id="platTitle">微博热搜</span></h2>
+                    <button onclick="refreshHot()" style="background:none;border:none;color:#1f6e8c;cursor:pointer;font-size:0.85rem;font-weight:600;">
+                        <i class="fas fa-sync-alt"></i> 刷新
+                    </button>
+                </div>
+                <div id="hotList"></div>
+            </div>
+
+            <!-- 今日精选深度分析（动态从专题案例抽取） -->
+            <div class="analysis-panel" style="margin-top:1.2rem;" id="todayAnalysis">
+                <h2><i class="fas fa-lightbulb" style="color:#e67e22;"></i> 今日精选 · 考点深度拆解 <span class="badge" id="analysisSrcBadge">静态</span></h2>
+                <div class="analysis-content">
+                    <h3>🎯 热点事件：AIGC 生成新闻第一案宣判</h3>
+                    <p>2024年某 AI 公司利用大模型自动生成新闻内容引发著作权纠纷，法院最终认定 AI 生成内容不构成"作品"，但需对引用源进行明确标注。这一判决对未来 AIGC 在新闻业的应用产生深远影响。</p>
+                </div>
+                <h3 style="font-size:0.95rem;color:#1f6e8c;margin-bottom:0.6rem;">📌 关联考点（多角度切入）</h3>
+                <div class="argument-list">
+                    <div class="arg-item">
+                        <div class="arg-icon"><i class="fas fa-gavel"></i></div>
+                        <div class="arg-text"><strong>法规伦理视角：</strong>AIGC 著作权归属、署名权、引用规范、平台责任边界</div>
+                    </div>
+                    <div class="arg-item">
+                        <div class="arg-icon"><i class="fas fa-robot"></i></div>
+                        <div class="arg-text"><strong>技术应用视角：</strong>人机协同生产模式、新闻自动化、把关人重构</div>
+                    </div>
+                    <div class="arg-item">
+                        <div class="arg-icon"><i class="fas fa-industry"></i></div>
+                        <div class="arg-text"><strong>行业影响视角：</strong>传统新闻业转型、记者职业危机、新型生产关系</div>
+                    </div>
+                    <div class="arg-item">
+                        <div class="arg-icon"><i class="fas fa-users"></i></div>
+                        <div class="arg-text"><strong>受众认知视角：</strong>信息真实性、深度伪造、受众媒介素养</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧：素材库 -->
+        <div>
+            <div class="material-card">
+                <h3><i class="fas fa-quote-left" style="color:#e67e22;"></i> 论述金句库</h3>
+                <div class="quote">
+                    "当 AI 能够以假乱真地生成内容时，真实反而成为最珍贵的稀缺资源。"
+                </div>
+                <div class="quote-author">—— 彭兰（清华大学新闻学院教授）</div>
+
+                <div class="quote">
+                    "在算法时代，媒体的责任不是追逐流量，而是守护真相。"
+                </div>
+                <div class="quote-author">—— 喻国明（中国人民大学新闻学院教授）</div>
+
+                <div class="quote">
+                    "建设性新闻不是回避冲突，而是为冲突寻找解决方案。"
+                </div>
+                <div class="quote-author">—— 凯瑟琳·吉尔登（建设性新闻提出者）</div>
+            </div>
+
+            <div class="material-card">
+                <h3><i class="fas fa-book-open" style="color:#1f6e8c;"></i> 必读论文/书目 <span class="badge" id="readingSrcBadge">静态</span></h3>
+                <div id="readingList">
+                    <div class="arg-item">
+                        <div class="arg-icon"><i class="fas fa-file-alt"></i></div>
+                        <div class="arg-text"><strong>《数字劳动与平台资本主义》</strong><br><small>刘海龙，新闻与传播研究，2023</small></div>
+                    </div>
+                    <div class="arg-item">
+                        <div class="arg-icon"><i class="fas fa-file-alt"></i></div>
+                        <div class="arg-text"><strong>《AIGC 对新闻业的冲击与重塑》</strong><br><small>彭兰，国际新闻界，2024</small></div>
+                    </div>
+                    <div class="arg-item">
+                        <div class="arg-icon"><i class="fas fa-file-alt"></i></div>
+                        <div class="arg-text"><strong>《媒介融合的中国实践》</strong><br><small>喻国明，现代传播，2023</small></div>
+                    </div>
+                    <div class="arg-item">
+                        <div class="arg-icon"><i class="fas fa-file-alt"></i></div>
+                        <div class="arg-text"><strong>《算法推荐与信息茧房》</strong><br><small>张志安，新闻大学，2024</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="material-card" style="background:linear-gradient(135deg,#1f6e8c,#2c9e6e);color:white;border:none;">
+                <h3 style="color:white;"><i class="fas fa-bullseye"></i> 热点话题库 <span class="badge" id="topicTagSrcBadge" style="background:rgba(255,255,255,0.25);color:white;">静态</span></h3>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:0.4rem;" id="topicTagCloud">
+                    <span class="hot-tag" style="background:rgba(255,255,255,0.2);color:white;">AIGC</span>
+                    <span class="hot-tag" style="background:rgba(255,255,255,0.2);color:white;">Deepfake</span>
+                    <span class="hot-tag" style="background:rgba(255,255,255,0.2);color:white;">媒介审判</span>
+                    <span class="hot-tag" style="background:rgba(255,255,255,0.2);color:white;">算法歧视</span>
+                    <span class="hot-tag" style="background:rgba(255,255,255,0.2);color:white;">饭圈治理</span>
+                    <span class="hot-tag" style="background:rgba(255,255,255,0.2);color:white;">平台经济</span>
+                    <span class="hot-tag" style="background:rgba(255,255,255,0.2);color:white;">县级融媒</span>
+                    <span class="hot-tag" style="background:rgba(255,255,255,0.2);color:white;">国际传播</span>
+                    <span class="hot-tag" style="background:rgba(255,255,255,0.2);color:white;">数据隐私</span>
+                    <span class="hot-tag" style="background:rgba(255,255,255,0.2);color:white;">人机协同</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>📚 发呆大王ww · 热点数据来源于公开 API · 仅供学习参考</footer>
+</div>
+
+<!-- 详情模态框 -->
+<div id="hotModal" class="modal-mask">
+    <div class="modal-container" id="modalContent"></div>
+</div>
+
+<script>
+    /* ============================================================
+     * 🔥 热点雷达 · 实时数据层
+     * 数据源：vikiboss/60s 公共实例（双轨：本地 4399 → 公共实例）
+     * 实时策略：页面加载即拉 → 5min 自动轮询 → 切回前台刷新
+     * 缓存策略：localStorage 10 分钟内复用，避免狂点打爆公共实例
+     * ============================================================ */
+
+    const HOT_API = {
+        weibo:    { title:'微博热搜', endpoints:[
+            'http://localhost:4399/v2/weibo', 'https://60s-api.viki.moe/v2/weibo'
+        ]},
+        zhihu:    { title:'知乎热榜', endpoints:[
+            'http://localhost:4399/v2/zhihu', 'https://60s-api.viki.moe/v2/zhihu'
+        ]},
+        douyin:   { title:'抖音热点', endpoints:[
+            'http://localhost:4399/v2/douyin', 'https://60s-api.viki.moe/v2/douyin'
+        ]},
+        news:     { title:'每日要闻', endpoints:[
+            'http://localhost:4399/v2/60s', 'https://60s-api.viki.moe/v2/60s'
+        ]}
+    };
+
+    // 通用 fetch：超时 + 多源回退
+    async function fetchJson(urls, timeout=6000) {
+        for (const url of urls) {
+            try {
+                const ctrl = new AbortController();
+                const tid = setTimeout(() => ctrl.abort(), timeout);
+                const r = await fetch(url, { signal: ctrl.signal });
+                clearTimeout(tid);
+                if (!r.ok) continue;
+                return await r.json();
+            } catch (e) { /* try next */ }
+        }
+        return null;
+    }
+
+    // 把各平台原始数据标准化为 {rank, title, source, tag, summary, argument, isHot, _raw}
+    // 60s 公共实例统一返回 envelope：{code, message, data: ...}
+    //   - 平台榜：data 是 [{title, hot_value, link}, ...] 数组
+    //   - /v2/60s：data 是 {news: [字符串...], tip, cover, link, date, ...} 对象
+    function normalize(plat, raw) {
+        if (!raw) return [];
+        // 统一剥 envelope：兼容旧逻辑（数据直接是数组）
+        const body = Array.isArray(raw) ? raw : (raw.data || raw.list || raw);
+
+        let arr = [];
+        let newsMeta = null;
+        if (plat === 'news') {
+            // /v2/60s：body 形如 {news: [str...], tip, cover, link, date, day_of_week, ...}
+            if (Array.isArray(body)) {
+                arr = body;
+            } else {
+                arr = body.news || body.data || [];
+                newsMeta = body;
+            }
+        } else {
+            arr = Array.isArray(body) ? body : (body.data || body.list || []);
+        }
+
+        return arr.slice(0, 20).map((it, i) => {
+            const title = typeof it === 'string' ? it
+                : (it.title || it.word || it.name || it.text || '');
+            const hot = it && typeof it === 'object'
+                ? (it.hot || it.heat || it.score || it.num || it.hot_value)
+                : null;
+            const summary = it && typeof it === 'object'
+                ? (it.desc || it.summary || it.content || '')
+                : '';
+            const url = it && typeof it === 'object'
+                ? (it.url || it.link || (newsMeta && newsMeta.link) || '#')
+                : (newsMeta && newsMeta.link) || '#';
+
+            // 60s 要闻没有热度值，用序号标记；其他平台有热度就展示
+            const sourceTxt = plat === 'news'
+                ? '每日要闻 · ' + (newsMeta && newsMeta.date ? newsMeta.date : '今日')
+                : HOT_API[plat].title + (hot
+                    ? ' · 🔥' + (typeof hot === 'number'
+                        ? (hot > 1e4 ? (hot/1e4).toFixed(1) + 'w' : hot)
+                        : hot)
+                    : '');
+
+            return {
+                rank: i + 1,
+                title: String(title).trim(),
+                source: sourceTxt,
+                tag: plat.toUpperCase(),
+                isHot: i < 3,
+                summary: String(summary).trim(),
+                argument: plat === 'news' ? [
+                    '<b>题型：</b>重大主题报道 / 政策解读 / 舆论引导',
+                    '<b>考点：</b>议程设置 · 主流媒体舆论引导力 · 主题报道创新',
+                    '<b>切入：</b>从"发生了什么→为何重要→如何报道"三层拆解'
+                ] : [],
+                url,
+                _raw: it
+            };
+        }).filter(x => x.title);
+    }
+
+    // 全局数据缓存：{plat: {data, ts}}
+    const HOT_LIVE = {};
+    const CACHE_TS_KEY = 'hot_live_cache_v1';
+    const CACHE_TTL = 10 * 60 * 1000;  // 10 分钟
+
+    function loadFromCache(plat) {
+        try {
+            const all = JSON.parse(localStorage.getItem(CACHE_TS_KEY) || '{}');
+            const c = all[plat];
+            if (c && Date.now() - c.ts < CACHE_TTL) return c.data;
+        } catch {}
+        return null;
+    }
+    function saveToCache(plat, data) {
+        try {
+            const all = JSON.parse(localStorage.getItem(CACHE_TS_KEY) || '{}');
+            all[plat] = { data, ts: Date.now() };
+            localStorage.setItem(CACHE_TS_KEY, JSON.stringify(all));
+        } catch {}
+    }
+
+    async function loadPlatform(plat, force=false) {
+        // 1. 优先用未过期缓存
+        if (!force) {
+            const cached = loadFromCache(plat);
+            if (cached) { HOT_LIVE[plat] = cached; return cached; }
+        }
+        // 2. 实时拉
+        const raw = await fetchJson(HOT_API[plat].endpoints);
+        if (raw === null) return null;  // 全失败
+        const data = normalize(plat, raw);
+        HOT_LIVE[plat] = data;
+        saveToCache(plat, data);
+        return data;
+    }
+
+    async function loadAllPlatforms(force=false) {
+        const promises = Object.keys(HOT_API).map(async plat => {
+            const data = await loadPlatform(plat, force);
+            if (data === null) {
+                // 拉取失败：用过期缓存兜底
+                try {
+                    const all = JSON.parse(localStorage.getItem(CACHE_TS_KEY) || '{}');
+                    if (all[plat]) HOT_LIVE[plat] = all[plat].data;
+                } catch {}
+            }
+        });
+        await Promise.allSettled(promises);
+    }
+
+    let currentPlatform = 'weibo';
+    let favHotSet = JSON.parse(localStorage.getItem('fav_hot') || '[]');
+    let lastUpdateAt = null;
+
+    function renderHot() {
+        const data = HOT_LIVE[currentPlatform] || [];
+        document.getElementById('platTitle').textContent = HOT_API[currentPlatform].title;
+        const infoBar = document.querySelector('.header-info');
+        if (infoBar) {
+            const updateTxt = lastUpdateAt ? '· ' + lastUpdateAt : '· 拉取中…';
+            infoBar.querySelectorAll('.h-info.dynamic').forEach(n => n.remove());
+            const d1 = document.createElement('div');
+            d1.className = 'h-info dynamic';
+            d1.textContent = '📊 ' + data.length + ' 条 ' + updateTxt;
+            infoBar.appendChild(d1);
+        }
+        if (!data.length) {
+            document.getElementById('hotList').innerHTML =
+                '<div style="text-align:center;padding:3rem 1rem;color:#8ba9bb;">' +
+                '<i class="fas fa-satellite-dish" style="font-size:2rem;display:block;margin-bottom:0.6rem;color:#b8d4e0;"></i>' +
+                '暂未拉到该平台数据，<br>请检查本机 60s 容器 (localhost:4399) 或稍后重试。<br>' +
+                '<small style="color:#aac3cf;">启动容器：<code>docker run -d --name 60s -p 4399:4399 vikiboss/60s:latest</code></small>' +
+                '</div>';
+            return;
+        }
+        const html = data.map(item => `
+            <div class="hot-item ${item.rank<=3?'top'+item.rank:''}" onclick="showDetail('${currentPlatform}', ${item.rank})">
+                <div class="hot-rank">${item.rank<=9?'0'+item.rank:item.rank}</div>
+                <div class="hot-body">
+                    <div class="hot-title">${item.title.replace(/</g,'&lt;')}</div>
+                    <div class="hot-meta">
+                        <span class="hot-tag ${item.isHot?'hot':''}">#${item.tag}</span>
+                        <span>📡 ${item.source}</span>
+                    </div>
+                </div>
+                <div class="hot-action">
+                    <button onclick="event.stopPropagation();toggleFavHot('${currentPlatform}-${item.rank}', this)" title="收藏">
+                        <i class="fa${favHotSet.includes(currentPlatform+'-'+item.rank)?'s':'r'} fa-bookmark"></i>
+                    </button>
+                    <button onclick="event.stopPropagation();showDetail('${currentPlatform}', ${item.rank})" title="考点拆解">
+                        <i class="fas fa-lightbulb"></i>
+                    </button>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('hotList').innerHTML = html;
+    }
+
+    function showDetail(plat, rank) {
+        const data = HOT_LIVE[plat] || [];
+        const item = data.find(d => d.rank === rank);
+        if (!item) return;
+        const summaryHtml = item.summary ? `
+            <h4>📌 热点概述</h4>
+            <p style="background:#f0f7f9;border-left:4px solid #1f6e8c;padding:0.8rem 1rem;border-radius:8px;line-height:1.7;color:#2d4a5a;font-size:0.9rem;">
+                ${item.summary.replace(/</g,'&lt;')}
+            </p>
+        ` : '';
+        const argumentHtml = item.argument && item.argument.length ? `
+            <h4>🎯 论述要点（必背金句）</h4>
+            <ul style="color:#4a6878;line-height:1.8;font-size:0.88rem;padding-left:1.4rem;">
+                ${item.argument.map(a=>'<li>'+a+'</li>').join('')}
+            </ul>
+        ` : `
+            <h4>🎯 新传考研 · 通用答题框架</h4>
+            <p style="color:#88aaba;font-size:0.82rem;margin-bottom:0.6rem;">实时热点未带官方论述要点，建议按以下框架自主拆解：</p>
+            <ul style="color:#4a6878;line-height:1.85;font-size:0.88rem;padding-left:1.4rem;">
+                <li><b>议题属性：</b>争议性 / 情绪性 / 公共性 / 国际性</li>
+                <li><b>传播主体：</b>媒体 / KOL / 平台 / 网民 / 官方</li>
+                <li><b>传播渠道与周期：</b>首发 → 发酵 → 峰值 → 长尾</li>
+                <li><b>理论映射：</b>议程设置 / 沉默的螺旋 / 框架理论 / 风险社会 / 数字劳工 / 平台资本主义</li>
+                <li><b>多维分析：</b>法规伦理 / 技术应用 / 行业影响 / 受众认知 / 国际传播</li>
+                <li><b>结尾升华：</b>行业意义 / 社会价值 / 未来趋势</li>
+            </ul>
+        `;
+        const linkBtn = item.url && item.url !== '#' ?
+            `<a href="${item.url}" target="_blank" rel="noopener" class="modal-close" style="background:#e67e22;text-decoration:none;display:inline-block;margin-right:0.5rem;">🔗 打开原链接</a>` : '';
+        document.getElementById('modalContent').innerHTML = `
+            <h2>📰 热点详情</h2>
+            <p style="background:#fafeff;padding:1rem;border-radius:14px;color:#1e3e4a;font-weight:500;line-height:1.6;">
+                ${item.title.replace(/</g,'&lt;')}
+            </p>
+            <p style="color:#88aaba;font-size:0.78rem;margin:0.3rem 0 0.6rem;">📡 ${item.source} | 🏷️ #${item.tag} | 🕐 ${lastUpdateAt||'刚刚'}</p>
+            ${summaryHtml}
+            ${argumentHtml}
+            <h4>💡 通用答题思路</h4>
+            <ol style="color:#4a6878;line-height:1.8;font-size:0.9rem;padding-left:1.4rem;">
+                <li>简要描述事件背景（200字内）</li>
+                <li>引入 2-3 个相关理论</li>
+                <li>结合事件进行多维分析</li>
+                <li>提出建设性反思或建议</li>
+                <li>结尾升华（行业意义/社会价值）</li>
+            </ol>
+            <h4>📚 推荐引用文献</h4>
+            <ul style="color:#4a6878;line-height:1.8;font-size:0.88rem;padding-left:1.4rem;">
+                <li>彭兰：《AIGC 对新闻业的冲击与重塑》</li>
+                <li>刘海龙：《数字劳动与平台资本主义》</li>
+                <li>喻国明：《媒介融合的中国实践》</li>
+            </ul>
+            <div style="display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap;">
+                ${linkBtn}
+                <button class="modal-close" onclick="document.getElementById('hotModal').classList.remove('active')">关闭</button>
+            </div>
+        `;
+        document.getElementById('hotModal').classList.add('active');
+    }
+
+    function toggleFavHot(key, btn) {
+        if (favHotSet.includes(key)) {
+            favHotSet = favHotSet.filter(x => x !== key);
+            btn.innerHTML = '<i class="far fa-bookmark"></i>';
+        } else {
+            favHotSet.push(key);
+            btn.innerHTML = '<i class="fas fa-bookmark"></i>';
+        }
+        localStorage.setItem('fav_hot', JSON.stringify(favHotSet));
+    }
+
+    function switchPlatform(plat, btn) {
+        currentPlatform = plat;
+        document.querySelectorAll('.platform-tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        renderHot();
+    }
+
+    async function refreshHot() {
+        const btn = (typeof event !== 'undefined' && event.target) ? event.target.closest('button') : null;
+        const icon = btn ? btn.querySelector('i') : null;
+        if (icon) icon.style.animation = 'pulse 0.6s';
+        await loadAllPlatforms(true);
+        lastUpdateAt = new Date().toLocaleTimeString('zh-CN', {hour12:false});
+        renderHot();
+        if (icon) setTimeout(() => { icon.style.animation = ''; }, 600);
+    }
+
+    document.getElementById('hotModal').addEventListener('click', e => {
+        if (e.target.id === 'hotModal') e.target.classList.remove('active');
+    });
+
+    /* ===== 启动流程 ===== */
+    (async function bootstrap() {
+        // 1. 立即用缓存渲染，避免空白
+        Object.keys(HOT_API).forEach(plat => {
+            const c = loadFromCache(plat);
+            if (c) HOT_LIVE[plat] = c;
+        });
+        renderHot();
+        // 2. 后台异步拉最新
+        await loadAllPlatforms();
+        lastUpdateAt = new Date().toLocaleTimeString('zh-CN', {hour12:false});
+        renderHot();
+        // 3. 5 分钟自动轮询
+        setInterval(async () => {
+            await loadAllPlatforms();
+            lastUpdateAt = new Date().toLocaleTimeString('zh-CN', {hour12:false});
+            if (document.visibilityState === 'visible') renderHot();
+        }, 5 * 60 * 1000);
+        // 4. 切回前台立即刷新
+        document.addEventListener('visibilitychange', async () => {
+            if (document.visibilityState === 'visible') {
+                await loadAllPlatforms();
+                lastUpdateAt = new Date().toLocaleTimeString('zh-CN', {hour12:false});
+                renderHot();
+            }
+        });
+    })();
+
+    /* ===== 从专题库补充右侧素材（今日精选、必读论文、话题标签） ===== */
+    async function safeFetch(url, timeout = 5000) {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), timeout);
+        try {
+            const r = await fetch(url, { signal: ctrl.signal });
+            clearTimeout(tid);
+            if (!r.ok) return null;
+            return await r.json();
+        } catch(e) { clearTimeout(tid); return null; }
+    }
+    async function loadTopicMaterials() {
+        const json = await safeFetch('/api/topics');
+        if (!json || !Array.isArray(json.data) || json.data.length === 0) return;
+        const topics = json.data;
+
+        // 1. 热点话题库：聚合所有 keywords 去重
+        const allKws = [...new Set(topics.flatMap(t => Array.isArray(t.keywords) ? t.keywords : []))].filter(Boolean);
+        if (allKws.length > 0) {
+            const cloud = document.getElementById('topicTagCloud');
+            if (cloud) {
+                cloud.innerHTML = allKws.slice(0, 20).map(kw =>
+                    `<span class="hot-tag" style="background:rgba(255,255,255,0.2);color:white;">${kw}</span>`
+                ).join('');
+            }
+            const badge = document.getElementById('topicTagSrcBadge');
+            if (badge) { badge.textContent = '专题'; badge.style.background = 'rgba(255,255,255,0.4)'; }
+        }
+
+        // 2. 必读论文：聚合 reading 字段
+        const allReadings = [...new Set(topics.flatMap(t => Array.isArray(t.reading) ? t.reading : []))].filter(Boolean);
+        if (allReadings.length > 0) {
+            const list = document.getElementById('readingList');
+            if (list) {
+                list.innerHTML = allReadings.slice(0, 6).map(r => `
+                    <div class="arg-item">
+                        <div class="arg-icon"><i class="fas fa-file-alt"></i></div>
+                        <div class="arg-text"><strong>${r}</strong></div>
+                    </div>
+                `).join('');
+            }
+            const badge = document.getElementById('readingSrcBadge');
+            if (badge) { badge.textContent = '专题'; badge.style.background = '#e3f6ec'; badge.style.color = '#2c9e6e'; }
+        }
+
+        // 3. 今日精选：随机选一个专题的案例
+        const topic = topics[Math.floor(Math.random() * topics.length)];
+        const cases = Array.isArray(topic.cases) ? topic.cases : [];
+        if (cases.length > 0) {
+            const c = cases[Math.floor(Math.random() * cases.length)];
+            const panel = document.getElementById('todayAnalysis');
+            if (panel) {
+                const title = (c.title || '专题案例精选').replace(/^[🎯📖✍️🔥]+\s*/, '');
+                const content = (c.content || '').replace(/\n/g, '<br>');
+                const kws = (Array.isArray(topic.keywords) ? topic.keywords : []).slice(0, 4);
+                panel.innerHTML = `
+                    <h2><i class="fas fa-lightbulb" style="color:#e67e22;"></i> 今日精选 · 考点深度拆解 <span class="badge" style="background:#e3f6ec;color:#2c9e6e;">来自「${topic.name}」</span></h2>
+                    <div class="analysis-content">
+                        <h3>🎯 ${title}</h3>
+                        <p>${content}</p>
+                    </div>
+                    <h3 style="font-size:0.95rem;color:#1f6e8c;margin-bottom:0.6rem;">📌 关联考点</h3>
+                    <div class="argument-list">
+                        ${kws.map(k => `
+                            <div class="arg-item">
+                                <div class="arg-icon"><i class="fas fa-tag"></i></div>
+                                <div class="arg-text"><strong>${k}</strong>：${topic.name}核心考点，可结合案例展开论述</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+    }
+    loadTopicMaterials().catch(() => {});
+</script>
+    <script src="auth.js"></script>
+</body>
+</html>

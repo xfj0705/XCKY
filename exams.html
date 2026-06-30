@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>真题库 | 发呆大王ww · 新传考研</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f4f7fc; color: #1e2f3e; padding-bottom: 3rem; }
+        .app-container { max-width: 1400px; margin: 0 auto; padding: 1.5rem 2rem; }
+
+        .topnav {
+            display: flex; justify-content: space-between; align-items: center;
+            background: white; border-radius: 24px; padding: 0.8rem 1.4rem;
+            margin-bottom: 1.6rem; box-shadow: 0 4px 14px rgba(31,110,140,0.06);
+            border: 1px solid #e2edf2; flex-wrap: wrap; gap: 12px;
+        }
+        .nav-logo { font-size: 1.15rem; font-weight: 800; color: transparent;
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            background-clip: text; -webkit-background-clip: text;
+            display: inline-flex; align-items: center; gap: 8px; }
+        .nav-logo i { color: #2c9e6e; background: none; -webkit-text-fill-color: initial; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+        .nav-item { padding: 0.45rem 0.85rem; border-radius: 30px; font-size: 0.82rem;
+            font-weight: 600; color: #4a6878; transition: 0.15s;
+            display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .nav-item:hover { background: #eef6f9; color: #1f6e8c; }
+        .nav-item.active { background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            color: white; box-shadow: 0 4px 10px rgba(31,110,140,0.25); }
+        .nav-cta { background: #fff7e5; color: #b9761e !important; }
+        .nav-cta:hover { background: #ffe9b8; color: #b9761e !important; }
+        .nav-hamburger { display: none; background: none; border: none; font-size: 1.2rem; color: #1f6e8c; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links { display: none; width: 100%; flex-direction: column; }
+            .nav-links.open { display: flex; }
+            .nav-hamburger { display: inline-block; }
+        }
+
+        .page-header {
+            background: white; border-radius: 28px; padding: 1.8rem 2rem;
+            margin-bottom: 1.5rem; border: 1px solid #e2edf2;
+        }
+        .page-header h1 { font-size: 1.7rem; color: #1f6e8c; font-weight: 800; }
+        .page-header p { color: #5a7b8c; font-size: 0.9rem; margin-top: 4px; }
+        .header-stats {
+            display: flex; gap: 1.5rem; margin-top: 1rem; flex-wrap: wrap;
+        }
+        .h-stat { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #4a6878; }
+        .h-stat strong { color: #1f6e8c; font-size: 1.1rem; }
+
+        /* 左右双栏布局 */
+        .exam-layout { display: grid; grid-template-columns: 1fr 380px; gap: 1.5rem; }
+        .exam-main { display: flex; flex-direction: column; gap: 1.2rem; }
+        .exam-side { display: flex; flex-direction: column; gap: 1.2rem; }
+
+        /* 题型筛选 */
+        .filter-card {
+            background: white; border-radius: 22px; padding: 1.2rem 1.5rem;
+            border: 1px solid #e2edf2;
+        }
+        .filter-label {
+            font-size: 0.75rem; font-weight: 700; color: #88aaba;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.6rem;
+        }
+        .type-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+        .type-tab {
+            padding: 0.4rem 0.9rem; border-radius: 30px; font-size: 0.78rem;
+            font-weight: 600; background: #eef3f8; color: #4a6878;
+            cursor: pointer; border: none; transition: 0.15s;
+        }
+        .type-tab:hover { background: #d3e4ec; }
+        .type-tab.active { background: #2c9e6e; color: white; }
+
+        /* 真题卡片 */
+        .exam-card {
+            background: white; border-radius: 22px; padding: 1.4rem 1.6rem;
+            border: 1px solid #e2edf2; box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+            transition: 0.15s; cursor: pointer; position: relative;
+        }
+        .exam-card:hover { border-color: #1f6e8c; box-shadow: 0 8px 18px rgba(31,110,140,0.1); }
+        .exam-meta {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 0.8rem; flex-wrap: wrap; gap: 8px;
+        }
+        .exam-source {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 0.8rem; color: #4a6878; font-weight: 600;
+        }
+        .exam-source .univ-tag {
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            color: white; padding: 3px 10px; border-radius: 30px; font-size: 0.7rem;
+        }
+        .exam-type {
+            font-size: 0.7rem; padding: 3px 10px; border-radius: 30px;
+            font-weight: 600;
+        }
+        .type-名词解释 { background: #e3f0f6; color: #1f6e8c; }
+        .type-简答 { background: #e3f6ec; color: #2c9e6e; }
+        .type-论述 { background: #fbe3ed; color: #c44569; }
+        .type-实务 { background: #feeee0; color: #e67e22; }
+        .type-案例分析 { background: #ece6f6; color: #6a4c93; }
+        .type-综合 { background: #d9f0ec; color: #0a7c6e; }
+
+        .exam-question {
+            font-size: 1rem; font-weight: 600; color: #1e2f3e;
+            line-height: 1.6; margin: 0.6rem 0;
+        }
+        .exam-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 0.6rem; }
+        .exam-tags span {
+            font-size: 0.68rem; padding: 2px 8px; border-radius: 30px;
+            background: #eaf4f9; color: #1f6e8c; font-weight: 500;
+        }
+        .exam-actions {
+            display: flex; gap: 8px; margin-top: 1rem;
+            padding-top: 0.8rem; border-top: 1px dashed #e2edf2;
+        }
+        .exam-action {
+            background: none; border: none; padding: 4px 10px;
+            font-size: 0.75rem; color: #4a6878; cursor: pointer;
+            border-radius: 20px; font-weight: 500;
+        }
+        .exam-action:hover { background: #eef6f9; color: #1f6e8c; }
+        .exam-action.primary { background: #1f6e8c; color: white; }
+        .exam-action.primary:hover { background: #155270; }
+
+        /* 答题面板 */
+        .answer-panel {
+            background: white; border-radius: 22px; padding: 1.4rem 1.6rem;
+            border: 1px solid #e2edf2; max-height: 0; overflow: hidden;
+            transition: 0.3s;
+        }
+        .answer-panel.show { max-height: 800px; margin-top: 1rem; }
+        .answer-panel h4 { color: #2c9e6e; margin-bottom: 0.6rem; font-size: 0.95rem; }
+        .answer-panel p { color: #4a6878; font-size: 0.88rem; line-height: 1.7; margin-bottom: 0.6rem; }
+        .answer-panel .key-point {
+            background: #ebf7f2; padding: 0.6rem 0.8rem; border-radius: 14px;
+            font-size: 0.82rem; margin-top: 0.4rem;
+        }
+
+        /* 侧栏卡片 */
+        .side-card {
+            background: white; border-radius: 22px; padding: 1.3rem 1.5rem;
+            border: 1px solid #e2edf2;
+        }
+        .side-card h3 {
+            font-size: 1.05rem; color: #1f6e8c; margin-bottom: 1rem;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .stat-num {
+            font-size: 2rem; font-weight: 800;
+            background: linear-gradient(135deg,#1f6e8c,#2c9e6e);
+            background-clip: text; -webkit-background-clip: text; color: transparent;
+        }
+        .stat-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.5rem 0; font-size: 0.85rem; color: #4a6878;
+            border-bottom: 1px dashed #e2edf2;
+        }
+        .stat-row:last-child { border-bottom: none; }
+        .stat-row strong { color: #1f6e8c; }
+
+        /* 收藏夹 */
+        .fav-item {
+            background: #f9fdfe; padding: 0.6rem 0.8rem; border-radius: 14px;
+            margin-bottom: 8px; font-size: 0.78rem; color: #4a6878;
+            border-left: 3px solid #8fc1d4; line-height: 1.5;
+        }
+        .fav-item small { display: block; color: #88aaba; margin-top: 4px; font-size: 0.7rem; }
+
+        .empty-tip { text-align: center; color: #88aaba; padding: 1rem; font-size: 0.85rem; }
+
+        /* 模态框 */
+        .modal-mask {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px); display: flex; align-items: center;
+            justify-content: center; z-index: 1000;
+            visibility: hidden; opacity: 0; transition: 0.2s;
+        }
+        .modal-mask.active { visibility: visible; opacity: 1; }
+        .modal-container {
+            background: white; max-width: 760px; width: 92%;
+            border-radius: 28px; padding: 2rem; max-height: 88vh;
+            overflow-y: auto; box-shadow: 0 30px 40px rgba(0,0,0,0.2);
+        }
+        .modal-container h2 { color: #1f6e8c; margin-bottom: 0.5rem; }
+        .modal-container .q-text { font-size: 1.1rem; color: #1e2f3e; font-weight: 600;
+            background: #f9fdfe; padding: 1rem; border-radius: 14px; margin: 1rem 0; }
+        .modal-container h4 { color: #2c9e6e; margin-top: 1rem; margin-bottom: 0.4rem; }
+        .modal-container ol, .modal-container ul { padding-left: 1.4rem;
+            color: #4a6878; line-height: 1.8; font-size: 0.9rem; }
+        .modal-container textarea {
+            width: 100%; min-height: 100px; padding: 0.6rem;
+            border: 1px solid #cbdde6; border-radius: 12px;
+            font-family: inherit; font-size: 0.9rem; resize: vertical;
+        }
+        .modal-close {
+            background: #1f6e8c; color: white; border: none;
+            padding: 0.6rem 1.6rem; border-radius: 60px;
+            font-weight: 600; cursor: pointer; margin-top: 1rem;
+        }
+
+        footer { text-align: center; margin-top: 2rem; font-size: 0.75rem; color: #8ba9bb; }
+
+        @media (max-width: 1000px) {
+            .exam-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+
+    <nav class="topnav">
+        <a href="Index.html" class="nav-logo"><i class="fas fa-brain"></i> 发呆大王ww</a>
+        <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+        <div class="nav-links">
+            <a href="Index.html" class="nav-item"><i class="fas fa-house"></i> 首页</a>
+            <a href="hub.html" class="nav-item"><i class="fas fa-compass"></i> 学习中心</a>
+            <a href="timeline.html" class="nav-item"><i class="fas fa-route"></i> 时间规划</a>
+            <a href="universities.html" class="nav-item"><i class="fas fa-graduation-cap"></i> 院校库</a>
+            <a href="topics.html" class="nav-item"><i class="fas fa-bookmark"></i> 专题突破</a>
+            <a href="exams.html" class="nav-item active"><i class="fas fa-file-lines"></i> 真题库</a>
+            <a href="hotspot.html" class="nav-item"><i class="fas fa-fire"></i> 热点雷达</a>
+            <a href="community.html" class="nav-item"><i class="fas fa-users"></i> 学习社区</a>
+            <a href="kaoyan.html" class="nav-item nav-cta"><i class="fas fa-rocket"></i> 学习舱</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>📝 真题库 · 破题训练场</h1>
+        <p>近 5 年 38 校真题分类汇编 · 破题思路 + 参考答案 + 高分模板</p>
+        <div class="header-stats">
+            <div class="h-stat">📚 <strong id="statTotalExams">—</strong> 道真题</div>
+            <div class="h-stat">🏫 <strong id="statUnivExams">—</strong> 所院校</div>
+            <div class="h-stat">📅 <strong id="statYears">数据库</strong> 年</div>
+            <div class="h-stat">✍️ <strong id="statTypes">—</strong> 种题型</div>
+        </div>
+    </div>
+
+    <div class="exam-layout">
+        <div class="exam-main">
+            <!-- 筛选 -->
+            <div class="filter-card">
+                <div class="filter-label">📂 按题型筛选</div>
+                <div class="type-tabs" id="typeTabs">
+                    <button class="type-tab active" data-type="all">全部</button>
+                    <button class="type-tab" data-type="名词解释">名词解释</button>
+                    <button class="type-tab" data-type="简答">简答题</button>
+                    <button class="type-tab" data-type="论述">论述题</button>
+                    <button class="type-tab" data-type="实务">实务题</button>
+                    <button class="type-tab" data-type="案例分析">案例分析</button>
+                    <button class="type-tab" data-type="综合">综合题</button>
+                </div>
+                <div style="margin-top:0.8rem;">
+                    <input type="text" id="searchExam" placeholder="🔍 搜索关键词、院校、知识点..."
+                        style="width:100%;padding:0.6rem 1rem;border:1px solid #cbdde6;border-radius:30px;font-size:0.85rem;outline:none;background:#fafeff;">
+                </div>
+            </div>
+
+            <!-- 真题列表 -->
+            <div id="examList"></div>
+        </div>
+
+        <!-- 侧栏 -->
+        <div class="exam-side">
+            <div class="side-card">
+                <h3><i class="fas fa-chart-bar"></i> 练习统计</h3>
+                <div style="text-align:center;margin:1rem 0;">
+                    <div class="stat-num" id="practiceCount">0</div>
+                    <div style="font-size:0.8rem;color:#88aaba;">已练真题（道）</div>
+                </div>
+                <div class="stat-row"><span>📖 名词解释</span><strong id="cnt1">0</strong></div>
+                <div class="stat-row"><span>✍️ 简答题</span><strong id="cnt2">0</strong></div>
+                <div class="stat-row"><span>📝 论述题</span><strong id="cnt3">0</strong></div>
+                <div class="stat-row"><span>🎬 实务题</span><strong id="cnt4">0</strong></div>
+                <div class="stat-row"><span>📊 案例分析</span><strong id="cnt5">0</strong></div>
+                <div class="stat-row"><span>📚 综合题</span><strong id="cnt6">0</strong></div>
+            </div>
+
+            <div class="side-card">
+                <h3><i class="fas fa-bookmark" style="color:#e67e22;"></i> 我的收藏</h3>
+                <div id="favList"></div>
+            </div>
+
+            <div class="side-card" style="background:linear-gradient(135deg,#1f6e8c,#2c9e6e);color:white;border:none;">
+                <h3 style="color:white;"><i class="fas fa-bullseye"></i> 每日一题</h3>
+                <p style="font-size:0.85rem;opacity:0.95;line-height:1.7;">
+                    <strong id="dailyTip">坚持每天 1 道论述题，30 天后你的答题速度会提升 50%</strong>
+                </p>
+                <button onclick="randomExam()" style="background:white;color:#1f6e8c;border:none;padding:0.5rem 1rem;border-radius:30px;margin-top:0.6rem;cursor:pointer;font-weight:600;font-size:0.8rem;">
+                    <i class="fas fa-random"></i> 抽一题
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>📚 发呆大王ww · 真题来源于各院校研究生院官网及公开资料 · 仅供参考</footer>
+</div>
+
+<!-- 答题模态框 -->
+<div id="answerModal" class="modal-mask">
+    <div class="modal-container" id="answerModalContent"></div>
+</div>
+
+<script src="exams_data.js"></script>
+<script>
+    // ==================== 真题数据：优先后端 API，失败使用本地静态数据 ====================
+    let exams = [];
+
+    function normalizeExam(r) {
+        return {
+            id: r.id,
+            univ: r.university_name || r.university_id || '未知院校',
+            year: r.year || '',
+            type: r.type || '综合',
+            q: r.question || '',
+            answer: r.answer || '',
+            points: r.points || [],
+            tags: r.tags || []
+        };
+    }
+
+    function loadStaticExams() {
+        if (typeof window.STATIC_EXAMS !== 'undefined' && window.STATIC_EXAMS.length) {
+            exams = window.STATIC_EXAMS;
+            updateExamStats();
+            renderExams();
+            console.log('已回退到本地静态真题数据，共', exams.length, '道');
+        } else {
+            document.getElementById('examList').innerHTML = '<div class="empty-tip">⚠️ 数据库连接失败，且未找到本地静态数据</div>';
+        }
+    }
+
+    async function loadExams() {
+        try {
+            const params = new URLSearchParams();
+            params.append('per_page', '300');
+            const resp = await fetch('/api/exams?' + params.toString());
+            const json = await resp.json();
+            exams = (json.data || []).map(normalizeExam);
+            updateExamStats();
+            renderExams();
+        } catch (err) {
+            console.error('加载真题失败，回退到本地静态数据', err);
+            loadStaticExams();
+        }
+    }
+
+
+    function updateExamStats() {
+        document.getElementById('statTotalExams').textContent = exams.length;
+        const univSet = new Set(exams.map(e => e.univ));
+        document.getElementById('statUnivExams').textContent = univSet.size;
+        const typeSet = new Set(exams.map(e => e.type));
+        document.getElementById('statTypes').textContent = typeSet.size;
+    }
+
+    loadExams();
+
+let currentType = 'all';
+    let favExamSet = JSON.parse(localStorage.getItem('fav_exams') || '[]');
+    let practiceSet = JSON.parse(localStorage.getItem('practice_exams') || '[]');
+
+    function renderExams() {
+        const search = document.getElementById('searchExam').value.toLowerCase().trim();
+        const list = exams.filter(e => {
+            if (currentType !== 'all' && e.type !== currentType) return false;
+            if (search && !(e.q.toLowerCase().includes(search) || e.univ.toLowerCase().includes(search) || e.tags.join('').toLowerCase().includes(search))) return false;
+            return true;
+        });
+
+        const html = list.map(e => `
+            <div class="exam-card" data-id="${e.id}">
+                <div class="exam-meta">
+                    <div class="exam-source">
+                        <span class="univ-tag">${e.univ}</span>
+                        <span>${e.year} 年</span>
+                    </div>
+                    <span class="exam-type type-${e.type}">${e.type}</span>
+                </div>
+                <div class="exam-question">${e.q}</div>
+                <div class="exam-tags">
+                    ${e.tags.map(t=>`<span>#${t}</span>`).join('')}
+                </div>
+                <div class="exam-actions">
+                    <button class="exam-action" onclick="toggleAnswer(${e.id})"><i class="fas fa-lightbulb"></i> ${practiceSet.includes(e.id)?'收起破题':'破题思路'}</button>
+                    <button class="exam-action" onclick="toggleFavExam(${e.id})"><i class="fa${favExamSet.includes(e.id)?'s':'r'} fa-bookmark"></i> ${favExamSet.includes(e.id)?'已收藏':'收藏'}</button>
+                    <button class="exam-action" onclick="markPractice(${e.id})" ${practiceSet.includes(e.id)?'style="color:#2c9e6e;"':''}><i class="fa${practiceSet.includes(e.id)?'s':'r'} fa-check-circle"></i> ${practiceSet.includes(e.id)?'已练习':'标记练习'}</button>
+                    <button class="exam-action primary" onclick="openFull(${e.id})"><i class="fas fa-pen"></i> 模拟作答</button>
+                </div>
+                <div class="answer-panel" id="ans-${e.id}">
+                    <h4>💡 破题思路</h4>
+                    <p><strong>题型识别：</strong>${e.type === '名词解释' ? '答出定义、提出者、核心内容、延伸意义' : e.type === '简答' ? '列出要点 + 简要说明' : e.type === '论述' ? '提出观点 + 多维论证 + 案例支撑 + 总结升华' : e.type === '实务' ? '掌握格式 + 实际操作能力' : '综合运用多个理论'}</p>
+                    <h4>📌 核心知识点</h4>
+                    <ul style="padding-left:1.4rem;color:#4a6878;font-size:0.85rem;line-height:1.7;">
+                        ${e.points.map(p=>`<li>${p}</li>`).join('')}
+                    </ul>
+                    <div class="key-point">
+                        <strong>⚡ 应试提示：</strong>${e.type==='论述' ? '务必结合 2-3 个真实案例，善用"理论-案例-反思"三段论' : e.type==='实务' ? '格式规范是基础分，要做到零错误' : '先框架后细节，开头结尾要出彩'}
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        document.getElementById('examList').innerHTML = html || '<div class="empty-tip">未找到匹配真题</div>';
+        renderStats();
+    }
+
+    function renderStats() {
+        document.getElementById('practiceCount').textContent = practiceSet.length;
+        document.getElementById('cnt1').textContent = practiceSet.filter(id=>exams.find(e=>e.id===id&&e.type==='名词解释')).length;
+        document.getElementById('cnt2').textContent = practiceSet.filter(id=>exams.find(e=>e.id===id&&e.type==='简答')).length;
+        document.getElementById('cnt3').textContent = practiceSet.filter(id=>exams.find(e=>e.id===id&&e.type==='论述')).length;
+        document.getElementById('cnt4').textContent = practiceSet.filter(id=>exams.find(e=>e.id===id&&e.type==='实务')).length;
+        document.getElementById('cnt5').textContent = practiceSet.filter(id=>exams.find(e=>e.id===id&&e.type==='案例分析')).length;
+        document.getElementById('cnt6').textContent = practiceSet.filter(id=>exams.find(e=>e.id===id&&e.type==='综合')).length;
+        renderFavList();
+    }
+
+    function renderFavList() {
+        const favExams = exams.filter(e => favExamSet.includes(e.id));
+        if (favExams.length === 0) {
+            document.getElementById('favList').innerHTML = '<div class="empty-tip">还没有收藏题目<br>点击 ⭐ 收藏高频考点</div>';
+            return;
+        }
+        document.getElementById('favList').innerHTML = favExams.map(e => `
+            <div class="fav-item" onclick="toggleAnswer(${e.id}); document.querySelector('[data-id=&quot;${e.id}&quot;]').scrollIntoView({behavior:'smooth'});">
+                ${e.q}
+                <small>${e.univ} · ${e.year} · ${e.type}</small>
+            </div>
+        `).join('');
+    }
+
+    function toggleAnswer(id) {
+        const panel = document.getElementById('ans-' + id);
+        panel.classList.toggle('show');
+    }
+    function toggleFavExam(id) {
+        if (favExamSet.includes(id)) favExamSet = favExamSet.filter(x=>x!==id);
+        else favExamSet.push(id);
+        localStorage.setItem('fav_exams', JSON.stringify(favExamSet));
+        renderExams();
+    }
+    function markPractice(id) {
+        if (practiceSet.includes(id)) practiceSet = practiceSet.filter(x=>x!==id);
+        else practiceSet.push(id);
+        localStorage.setItem('practice_exams', JSON.stringify(practiceSet));
+        renderExams();
+    }
+    function openFull(id) {
+        const e = exams.find(x=>x.id===id);
+        // 作答相关数据存到当前题目 id 上，供提交按钮读取
+        window.__currentExam = e;
+        const lockedAnswer = e.answer ? `
+            <div id="answerLockBox" style="background:#fff7e5;border:1px dashed #b9761e;border-radius:10px;padding:0.9rem 1rem;color:#7a4f0e;font-size:0.85rem;display:flex;align-items:center;gap:8px;">
+                <i class="fas fa-lock"></i>
+                <span>参考答案已隐藏。请先在下方作答区写完内容，再点击「提交并查看答案」解锁。</span>
+            </div>
+            <div id="answerRevealBox" style="display:none;">
+                <h4 style="margin-top:1rem;">📖 参考答案（提交后解锁）</h4>
+                <div class="answer-box" style="background:#f0f7f9;border-left:4px solid #1f6e8c;padding:1rem;border-radius:8px;line-height:1.8;color:#2d4a5a;font-size:0.88rem;">${e.answer}</div>
+            </div>
+        ` : '';
+        const tip = e.type==='论述' ? '总-分-总结构 + 案例支撑（建议 1500 字）'
+                   : e.type==='简答' ? '突出核心要点（建议 500-800 字）'
+                   : e.type==='案例分析' ? '案例 + 理论结合（建议 1000 字）'
+                   : e.type==='实务' ? '操作流程 + 数据 / 渠道 + 复盘（建议 800 字）'
+                   : '300-500 字';
+        document.getElementById('answerModalContent').innerHTML = `
+            <h2>${e.univ} · ${e.year} · ${e.type}</h2>
+            <div style="margin:0.4rem 0 0.8rem;display:flex;flex-wrap:wrap;gap:6px;">${e.tags.map(t=>'<span class="type-tag" style="background:#e8f3f7;color:#1f6e8c;">#'+t+'</span>').join('')}</div>
+            <div class="q-text">${e.q}</div>
+            <h4>📌 核心知识点 / 破题思路</h4>
+            <ul>${e.points.map(p=>'<li>'+p+'</li>').join('')}</ul>
+            ${lockedAnswer}
+            <h4>✍️ 模拟作答区</h4>
+            <textarea id="answerTextarea" placeholder="开始你的作答...&#10;&#10;提示：${tip}" style="min-height:200px;width:100%;border-radius:10px;border:1px solid #d6e3ea;padding:0.8rem;font-family:inherit;font-size:0.9rem;line-height:1.7;resize:vertical;"></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.4rem;font-size:0.78rem;color:#88aaba;flex-wrap:wrap;gap:6px;">
+                <span><i class="fas fa-pen-nib"></i> 字数：<strong id="wordCount" style="color:#1f6e8c;">0</strong>（不含空格）</span>
+                <span style="color:#7a8a92;">目标：${tip}</span>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:0.8rem;flex-wrap:wrap;">
+                <button class="modal-close" style="background:#1f6e8c;color:white;" onclick="submitAndReveal()"><i class="fas fa-check"></i> 提交并查看答案</button>
+                <button class="modal-close" onclick="markPractice(${e.id});this.textContent='✅ 已标记练习'">标记为已练</button>
+                <button class="modal-close" style="background:#2c9e6e;" onclick="document.getElementById('answerModal').classList.remove('active')">关闭</button>
+            </div>
+            <div id="submitTip" style="display:none;margin-top:0.6rem;color:#c0392b;font-size:0.82rem;background:#fdecea;border-radius:8px;padding:0.5rem 0.8rem;"></div>
+        `;
+        document.getElementById('answerModal').classList.add('active');
+        // 绑定字数统计
+        const ta = document.getElementById('answerTextarea');
+        const wc = document.getElementById('wordCount');
+        const updateCount = () => { wc.textContent = (ta.value.replace(/\s+/g,'').length); };
+        ta.addEventListener('input', updateCount);
+        updateCount();
+    }
+    function submitAndReveal() {
+        const ta = document.getElementById('answerTextarea');
+        const text = (ta && ta.value || '').replace(/\s+/g,'');
+        if (text.length === 0) {
+            const tip = document.getElementById('submitTip');
+            tip.style.display = 'block';
+            tip.innerHTML = '<i class="fas fa-exclamation-circle"></i> 作答区为空，请先写出你的思路再查看参考答案。';
+            ta.focus();
+            return;
+        }
+        const tip = document.getElementById('submitTip');
+        tip.style.display = 'block';
+        tip.style.background = '#e8f5ee';
+        tip.style.color = '#1f6e3c';
+        tip.innerHTML = '<i class="fas fa-check-circle"></i> 已提交，本次作答共 <strong>' + text.length + '</strong> 字。参考答案已解锁，请对照查漏补缺。';
+        const box = document.getElementById('answerRevealBox');
+        const lock = document.getElementById('answerLockBox');
+        if (box) box.style.display = 'block';
+        if (lock) lock.style.display = 'none';
+        // 滚动到答案区
+        if (box) box.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    function randomExam() {
+        const e = exams[Math.floor(Math.random() * exams.length)];
+        document.querySelector(`[data-id="${e.id}"]`).scrollIntoView({behavior:'smooth', block:'center'});
+        toggleAnswer(e.id);
+    }
+
+    // 事件绑定
+    document.querySelectorAll('#typeTabs .type-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#typeTabs .type-tab').forEach(t=>t.classList.remove('active'));
+            btn.classList.add('active');
+            currentType = btn.dataset.type;
+            renderExams();
+        });
+    });
+    document.getElementById('searchExam').addEventListener('input', renderExams);
+    document.getElementById('answerModal').addEventListener('click', e => {
+        if (e.target.id === 'answerModal') e.target.classList.remove('active');
+    });
+
+    renderExams();
+</script>
+    <script src="auth.js"></script>
+</body>
+</html>

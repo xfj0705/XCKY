@@ -1,0 +1,14 @@
+[Unit]
+Description=新传考研网站 Flask 服务
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/xinchuan-kaoyan
+ExecStart=/opt/xinchuan-kaoyan/start.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
